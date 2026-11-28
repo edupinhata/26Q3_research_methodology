@@ -1,0 +1,270 @@
+{
+  "python": "3.9.6",
+  "generator_version": "0.1.0",
+  "instances": [
+    {
+      "arquivo": "instances/pequena_seed42_r0.json",
+      "sha256": "705c4fd63086645ba8054439b2a52cc57a0e14b7d13979b69f6fcd9770b72132",
+      "seed": 42,
+      "atraso": 0,
+      "config": {
+        "graficas": 3,
+        "regioes": 3,
+        "cartoes": 3,
+        "operadores": 3,
+        "periodos": 5,
+        "atraso": 0,
+        "fracao_minima": 0.8,
+        "nivel_servico": 0.9,
+        "perda_receita_dia": 0.02,
+        "razao_capacidade": 1.25,
+        "densidade_producao": 0.8,
+        "densidade_rotas": 0.7,
+        "fornecedores_minimos": 1,
+        "volume_minimo_operador": 1,
+        "lote_fracao": 0.1,
+        "media_demanda_min": 10.0,
+        "media_demanda_max": 80.0,
+        "cv_demanda_min": 0.2,
+        "cv_demanda_max": 0.8,
+        "multiplicadores_receita": [
+          1.0,
+          1.07,
+          1.18
+        ],
+        "multiplicadores_frete": [
+          1.0,
+          1.6,
+          2.5
+        ]
+      },
+      "diagnostico": {
+        "viabilidade": "nao_certificada",
+        "avisos_necessarios_nao_exaustivos": [],
+        "demanda_total": 1789,
+        "demanda_minima_total": 1451,
+        "capacidade_diaria_total": 448
+      }
+    },
+    {
+      "arquivo": "instances/pequena_seed42_r2.json",
+      "sha256": "36f5a2cdfc7bf94464b39dfd4e156d4d5c04fa8d0f3abb911bad8f8de8b81e3e",
+      "seed": 42,
+      "atraso": 2,
+      "config": {
+        "graficas": 3,
+        "regioes": 3,
+        "cartoes": 3,
+        "operadores": 3,
+        "periodos": 5,
+        "atraso": 2,
+        "fracao_minima": 0.8,
+        "nivel_servico": 0.9,
+        "perda_receita_dia": 0.02,
+        "razao_capacidade": 1.25,
+        "densidade_producao": 0.8,
+        "densidade_rotas": 0.7,
+        "fornecedores_minimos": 1,
+        "volume_minimo_operador": 1,
+        "lote_fracao": 0.1,
+        "media_demanda_min": 10.0,
+        "media_demanda_max": 80.0,
+        "cv_demanda_min": 0.2,
+        "cv_demanda_max": 0.8,
+        "multiplicadores_receita": [
+          1.0,
+          1.07,
+          1.18
+        ],
+        "multiplicadores_frete": [
+          1.0,
+          1.6,
+          2.5
+        ]
+      },
+      "diagnostico": {
+        "viabilidade": "nao_certificada",
+        "avisos_necessarios_nao_exaustivos": [],
+        "demanda_total": 1789,
+        "demanda_minima_total": 1451,
+        "capacidade_diaria_total": 448
+      }
+    },
+    {
+      "arquivo": "instances/pequena_seed43_r0.json",
+      "sha256": "abbbf1c9f29aed6ee45f3379c1c3646d7fd4e4fee1f8c6808e807d8a1d798ce5",
+      "seed": 43,
+      "atraso": 0,
+      "config": {
+        "graficas": 3,
+        "regioes": 3,
+        "cartoes": 3,
+        "operadores": 3,
+        "periodos": 5,
+        "atraso": 0,
+        "fracao_minima": 0.8,
+        "nivel_servico": 0.9,
+        "perda_receita_dia": 0.02,
+        "razao_capacidade": 1.25,
+        "densidade_producao": 0.8,
+        "densidade_rotas": 0.7,
+        "fornecedores_minimos": 1,
+        "volume_minimo_operador": 1,
+        "lote_fracao": 0.1,
+        "media_demanda_min": 10.0,
+        "media_demanda_max": 80.0,
+        "cv_demanda_min": 0.2,
+        "cv_demanda_max": 0.8,
+        "multiplicadores_receita": [
+          1.0,
+          1.07,
+          1.18
+        ],
+        "multiplicadores_frete": [
+          1.0,
+          1.6,
+          2.5
+        ]
+      },
+      "diagnostico": {
+        "viabilidade": "nao_certificada",
+        "avisos_necessarios_nao_exaustivos": [],
+        "demanda_total": 1676,
+        "demanda_minima_total": 1356,
+        "capacidade_diaria_total": 420
+      }
+    },
+    {
+      "arquivo": "instances/pequena_seed43_r2.json",
+      "sha256": "7afa7001b902b0815877414ae3585197e946db53973bc9b29cc240a4147cb6e2",
+      "seed": 43,
+      "atraso": 2,
+      "config": {
+        "graficas": 3,
+        "regioes": 3,
+        "cartoes": 3,
+        "operadores": 3,
+        "periodos": 5,
+        "atraso": 2,
+        "fracao_minima": 0.8,
+        "nivel_servico": 0.9,
+        "perda_receita_dia": 0.02,
+        "razao_capacidade": 1.25,
+        "densidade_producao": 0.8,
+        "densidade_rotas": 0.7,
+        "fornecedores_minimos": 1,
+        "volume_minimo_operador": 1,
+        "lote_fracao": 0.1,
+        "media_demanda_min": 10.0,
+        "media_demanda_max": 80.0,
+        "cv_demanda_min": 0.2,
+        "cv_demanda_max": 0.8,
+        "multiplicadores_receita": [
+          1.0,
+          1.07,
+          1.18
+        ],
+        "multiplicadores_frete": [
+          1.0,
+          1.6,
+          2.5
+        ]
+      },
+      "diagnostico": {
+        "viabilidade": "nao_certificada",
+        "avisos_necessarios_nao_exaustivos": [],
+        "demanda_total": 1676,
+        "demanda_minima_total": 1356,
+        "capacidade_diaria_total": 420
+      }
+    },
+    {
+      "arquivo": "instances/pequena_seed44_r0.json",
+      "sha256": "606bb30b0a24eaf74c7b2620b8265491f75bb21726525f85b38c0ff4c005167b",
+      "seed": 44,
+      "atraso": 0,
+      "config": {
+        "graficas": 3,
+        "regioes": 3,
+        "cartoes": 3,
+        "operadores": 3,
+        "periodos": 5,
+        "atraso": 0,
+        "fracao_minima": 0.8,
+        "nivel_servico": 0.9,
+        "perda_receita_dia": 0.02,
+        "razao_capacidade": 1.25,
+        "densidade_producao": 0.8,
+        "densidade_rotas": 0.7,
+        "fornecedores_minimos": 1,
+        "volume_minimo_operador": 1,
+        "lote_fracao": 0.1,
+        "media_demanda_min": 10.0,
+        "media_demanda_max": 80.0,
+        "cv_demanda_min": 0.2,
+        "cv_demanda_max": 0.8,
+        "multiplicadores_receita": [
+          1.0,
+          1.07,
+          1.18
+        ],
+        "multiplicadores_frete": [
+          1.0,
+          1.6,
+          2.5
+        ]
+      },
+      "diagnostico": {
+        "viabilidade": "nao_certificada",
+        "avisos_necessarios_nao_exaustivos": [],
+        "demanda_total": 1785,
+        "demanda_minima_total": 1447,
+        "capacidade_diaria_total": 447
+      }
+    },
+    {
+      "arquivo": "instances/pequena_seed44_r2.json",
+      "sha256": "49eb02960f03b5c7432f20d341a37e04b21cee8643c94367e899a8899159751d",
+      "seed": 44,
+      "atraso": 2,
+      "config": {
+        "graficas": 3,
+        "regioes": 3,
+        "cartoes": 3,
+        "operadores": 3,
+        "periodos": 5,
+        "atraso": 2,
+        "fracao_minima": 0.8,
+        "nivel_servico": 0.9,
+        "perda_receita_dia": 0.02,
+        "razao_capacidade": 1.25,
+        "densidade_producao": 0.8,
+        "densidade_rotas": 0.7,
+        "fornecedores_minimos": 1,
+        "volume_minimo_operador": 1,
+        "lote_fracao": 0.1,
+        "media_demanda_min": 10.0,
+        "media_demanda_max": 80.0,
+        "cv_demanda_min": 0.2,
+        "cv_demanda_max": 0.8,
+        "multiplicadores_receita": [
+          1.0,
+          1.07,
+          1.18
+        ],
+        "multiplicadores_frete": [
+          1.0,
+          1.6,
+          2.5
+        ]
+      },
+      "diagnostico": {
+        "viabilidade": "nao_certificada",
+        "avisos_necessarios_nao_exaustivos": [],
+        "demanda_total": 1785,
+        "demanda_minima_total": 1447,
+        "capacidade_diaria_total": 447
+      }
+    }
+  ]
+}

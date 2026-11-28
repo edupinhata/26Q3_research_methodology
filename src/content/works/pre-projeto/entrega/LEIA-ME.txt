@@ -1,0 +1,11 @@
+Versão atual de entrega: main.pdf, compilada de main.tex com bibliografia.bib.
+PDF conferido: 6 páginas A4, 10 pt, margens e entrelinha do template; resumo com 9 linhas.
+E-mail, local e declaração pessoal de IA preenchidos. Data preservada em 27/11/2026.
+Referências: BibTeX plain, 11 entradas numeradas; localizadores preservados no documento separado de auditoria.
+Detalhes e verificações em conformidade-entrega.txt.
+A cópia pre-projeto-entrega.md é editorial e está desatualizada; usar o .tex e o .bib para edições finais.
+Conferir paginação após mudanças: máximo de 6 páginas incluindo referências e IA.
+Auditoria bibliográfica anterior: ../references/auditoria-rastreabilidade/auditoria-rastreabilidade.txt.
+Confirmar prazo/canal de submissão e agenda individual da defesa.
+
+Citações simplificadas em 28/11/2026: estado da arte somente com números; seções e páginas mantidas na auditoria, incluindo registro exato do texto anterior. PDF recompilado e inspecionado, com 6 páginas e sem citações indefinidas.

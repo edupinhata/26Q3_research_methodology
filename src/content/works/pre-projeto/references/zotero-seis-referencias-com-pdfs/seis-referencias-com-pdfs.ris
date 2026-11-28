@@ -1,0 +1,108 @@
+TY  - JOUR
+ID  - daros
+TI  - Large Language Models for Combinatorial Optimization: A Systematic Review
+AU  - Da Ros, Francesca
+AU  - Soprano, Michael
+AU  - Di Gaspero, Luca
+AU  - Roitero, Kevin
+PY  - 2026
+JO  - ACM Computing Surveys
+VL  - 58
+IS  - 11
+UR  - https://doi.org/10.1145/3801961
+DO  - 10.1145/3801961
+N1  - Artigo 272.
+KW  - Pré-projeto
+KW  - LLM Optimization
+L1  - internal-pdf://daros.pdf
+ER  - 
+
+TY  - CPAPER
+ID  - eoh
+TI  - Evolution of Heuristics: Towards Efficient Automatic Algorithm Design Using Large Language Model
+AU  - Liu, Fei
+AU  - Tong, Xialiang
+AU  - Yuan, Mingxuan
+AU  - Lin, Xi
+AU  - Luo, Fu
+AU  - Wang, Zhenkun
+AU  - Lu, Zhichao
+AU  - Zhang, Qingfu
+PY  - 2024
+T2  - International Conference on Machine Learning
+VL  - 235
+SP  - 32201
+EP  - 32223
+UR  - https://proceedings.mlr.press/v235/liu24bs.html
+KW  - Pré-projeto
+KW  - LLM Optimization
+L1  - internal-pdf://eoh.pdf
+ER  - 
+
+TY  - CPAPER
+ID  - reevo
+TI  - ReEvo: Large Language Models as Hyper-Heuristics with Reflective Evolution
+AU  - Ye, Haoran
+AU  - Wang, Jiarui
+AU  - Cao, Zhiguang
+AU  - Berto, Federico
+AU  - Hua, Chuanbo
+AU  - Kim, Haeyeon
+AU  - Park, Jinkyoo
+AU  - Song, Guojie
+PY  - 2024
+T2  - Advances in Neural Information Processing Systems
+VL  - 37
+UR  - https://proceedings.neurips.cc/paper_files/paper/2024/hash/4ced59d480e07d290b6f29fc8798f195-Abstract.html
+KW  - Pré-projeto
+KW  - LLM Optimization
+L1  - internal-pdf://reevo.pdf
+ER  - 
+
+TY  - CPAPER
+ID  - krempser
+TI  - Adaptive Operator Selection at the Hyper-level
+AU  - Krempser, Eduardo
+AU  - Fialho, Álvaro
+AU  - Barbosa, Helio J. C.
+PY  - 2012
+T2  - Parallel Problem Solving from Nature — PPSN XII
+VL  - 7492
+SP  - 378
+EP  - 387
+UR  - https://www.cmap.polytechnique.fr/~nikolaus.hansen/proceedings/2012/PPSN/papers/7492/74920378.pdf
+KW  - Pré-projeto
+KW  - LLM Optimization
+L1  - internal-pdf://krempser.pdf
+ER  - 
+
+TY  - THES
+ID  - amaral
+TI  - Métodos de Solução para um Problema de Planejamento da Produção e Distribuição de Cartões
+AU  - Amaral, João Victor Duda do
+PY  - 2025
+PB  - ICMC, Universidade de São Paulo
+UR  - https://doi.org/10.11606/D.55.2025.tde-29062026-134959
+DO  - 10.11606/D.55.2025.tde-29062026-134959
+M3  - Dissertação de mestrado
+N1  - Disponibilizada em 2026.
+KW  - Pré-projeto
+KW  - LLM Optimization
+L1  - internal-pdf://amaral.pdf
+ER  - 
+
+TY  - THES
+ID  - pinto
+TI  - Modelos Matemáticos para Redução de Custos com Manufatura e Distribuição de Cartões de Crédito
+AU  - Pinto, Lucas Thomaz Januario
+PY  - 2022
+PB  - ICMC, Universidade de São Paulo
+CY  - São Carlos
+UR  - https://doi.org/10.11606/D.55.2022.tde-04042023-100559
+DO  - 10.11606/D.55.2022.tde-04042023-100559
+M3  - Dissertação de mestrado
+N1  - Versão revisada consultada de 2023.
+KW  - Pré-projeto
+KW  - LLM Optimization
+L1  - internal-pdf://pinto.pdf
+ER  - 

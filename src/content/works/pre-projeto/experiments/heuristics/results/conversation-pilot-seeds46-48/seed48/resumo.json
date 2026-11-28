@@ -1,0 +1,52 @@
+[
+  {
+    "policy": "llm_conversa",
+    "action": {
+      "action_id": "periodos_4_5"
+    },
+    "gain": -1.1641532182693481e-10,
+    "intervention_gain": 0.0,
+    "valid": true,
+    "recovered": false,
+    "external_selection_seconds": 19.8482723236084,
+    "optimizer_branch_seconds": 3.2559945,
+    "total_seconds": 23.1042668236084
+  },
+  {
+    "policy": "sem_intervencao",
+    "action": null,
+    "gain": -1.1641532182693481e-10,
+    "intervention_gain": 0.0,
+    "valid": true,
+    "recovered": false,
+    "external_selection_seconds": 0,
+    "optimizer_branch_seconds": 3.1297130000000024,
+    "total_seconds": 3.1297130000000024
+  },
+  {
+    "policy": "aleatoria",
+    "action": {
+      "action_id": "periodos_4_5"
+    },
+    "gain": -1.1641532182693481e-10,
+    "intervention_gain": 0.0,
+    "valid": true,
+    "recovered": false,
+    "external_selection_seconds": 0,
+    "optimizer_branch_seconds": 3.2515112919999964,
+    "total_seconds": 3.2515112919999964
+  },
+  {
+    "policy": "adaptativa",
+    "action": {
+      "action_id": "periodos_6_8"
+    },
+    "gain": -1.1641532182693481e-10,
+    "intervention_gain": 0.0,
+    "valid": true,
+    "recovered": false,
+    "external_selection_seconds": 0,
+    "optimizer_branch_seconds": 3.0017565420000025,
+    "total_seconds": 3.0017565420000025
+  }
+]

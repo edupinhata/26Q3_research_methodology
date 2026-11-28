@@ -1,0 +1,66 @@
+{
+  "instance": "g4_m8_c8_o3_t10_r2_seed43.json",
+  "sha256": "73da83f80e8c4c489d2ac08dece6b0061ac0f9e30a332960137d701c0f7773fc",
+  "implementation": "0.1.0",
+  "python": "3.9.6",
+  "scipy": "1.13.1",
+  "solver": "HiGHS via scipy.optimize.milp",
+  "configuration": {
+    "rf_seconds": 10,
+    "fo_seconds": 10,
+    "axis": "periodos",
+    "rf_block": 3,
+    "fo_block": 5,
+    "passes": 1,
+    "direct_seconds": 20,
+    "mip_rel_gap": 0.001
+  },
+  "model": {
+    "variables": 39642,
+    "constraints": 4670,
+    "binary_variables": 530,
+    "build_seconds": 0.10185995900000222
+  },
+  "relax_and_fix": {
+    "method": "relax_and_fix",
+    "status": "sem_solucao_viavel",
+    "seconds": 2.572175833000003,
+    "history": [
+      {
+        "partition": 1,
+        "fixed_binary_count": 0,
+        "relaxed_binary_count": 371,
+        "status": "limite",
+        "objective": null,
+        "upper_bound_subproblem": null,
+        "seconds": 2.571982250000005,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is At lower/fixed bound)"
+      }
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "vetor ausente, inválido ou não finito"
+      ]
+    },
+    "solution": null
+  },
+  "fix_and_optimize": {
+    "status": "nao_executado_sem_inicial_viavel"
+  },
+  "direct": {
+    "status": "limite",
+    "objective": null,
+    "upper_bound_subproblem": null,
+    "seconds": 20.348132083000003,
+    "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is At lower/fixed bound)",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "vetor ausente, inválido ou não finito"
+      ]
+    },
+    "solution": null
+  },
+  "total_seconds": 23.022641792
+}

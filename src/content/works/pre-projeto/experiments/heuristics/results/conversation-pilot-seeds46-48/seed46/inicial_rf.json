@@ -1,0 +1,24 @@
+{
+  "method": "relax_and_fix",
+  "status": "sem_solucao_viavel",
+  "seconds": 5.402544333,
+  "history": [
+    {
+      "partition": 1,
+      "fixed_binary_count": 0,
+      "relaxed_binary_count": 135,
+      "status": "limite",
+      "objective": null,
+      "upper_bound_subproblem": null,
+      "seconds": 5.402477834,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is At lower/fixed bound)"
+    }
+  ],
+  "validation": {
+    "valid": false,
+    "errors": [
+      "vetor ausente, inválido ou não finito"
+    ]
+  },
+  "solution": null
+}

@@ -1,0 +1,329 @@
+Fonte: ccm-002-instrucoes-preprojeto-2026.3 (1).pdf
+Extração em 27/11/2026 com pdftotext -layout.
+
+=== Página 1 ===
+CCM-002
+
+
+
+
+  PRÉ-PROJETO
+   Da proposta preliminar à defesa em banca
+
+
+   Uma experiência completa de concepção,
+   escrita, feedback e apresentação de um
+   projeto de pesquisa preliminar.
+
+
+
+
+   Metodologia de Pesquisa em Ciência da Computação • 2026.3
+
+CCM-002 • METODOLOGIA DE PESQUISA                              Carlos A. Kamienski • Jesús P. Mena-Chalco
+
+=== Página 2 ===
+OBJETIVO                                                                                                                CCM
+
+                                                                                                                       002
+Objetivo do Pré-Projeto
+Aprender fazendo: construir um projeto de pesquisa ainda em estágio preliminar
+
+
+
+                                                                1    PROBLEMA             2   JUSTIFICATIVA
+      EXPERIÊNCIA
+                                                                     Definir o que se         Explicar por
+                                                                     pretende                 que a questão
+      Criar um projeto de                                            investigar.              é relevante.
+
+      pesquisa preliminar
+                                                                3    PLANO                4   COMUNICAÇÃO
+      O foco é vivenciar o processo de
+                                                                     Propor uma               Escrever e
+      transformar uma ideia em uma proposta                                                   defender as
+      de pesquisa clara e defensável.                                estratégia inicial       escolhas
+                                                                     de investigação.         realizadas.
+
+
+
+
+CCM-002 • METODOLOGIA DE PESQUISA                                                             Carlos A. Kamienski • Jesús P. Mena-Chalco
+
+=== Página 3 ===
+E TA PA S                                                                                                              CCM
+
+                                                                                                                      002
+O caminho do Pré-Projeto
+A atividade evolui em etapas, com feedback antes da versão final
+
+
+
+
+                  1                            2                             3                             4
+
+
+
+            PROPOSTA                       FEEDBACK                  RELATÓRIO FINAL                 DEFESA
+
+                                                                   Versão consolidada que
+     Documento curto que            Comentários para orientar                               Apresentação para a
+                                                                         incorpora o
+    apresenta a ideia inicial          o refinamento da                                     turma diante de uma
+                                                                     amadurecimento do
+          do projeto.                      proposta.                                              banca.
+                                                                           projeto.
+
+                   A proposta não é a versão final. Ela existe para que o aluno possa receber feedback
+                                quando ainda há tempo de mudar e melhorar o projeto.
+
+CCM-002 • METODOLOGIA DE PESQUISA                                                            Carlos A. Kamienski • Jesús P. Mena-Chalco
+
+=== Página 4 ===
+ENTREGA 1                                                                                                                                        CCM
+
+                                                                                                                                                002
+Proposta do Pré-Projeto
+Primeira versão para receber feedback e orientar o desenvolvimento
+
+
+
+
+           2
+                                    FUNÇÃO                                               FEEDBACK
+
+                                    Apresentar a ideia inicial de maneira                A proposta receberá comentários. O relatório
+                                    suficientemente clara para que ela possa ser
+                                    discutida e aprimorada.                              final deve considerar esse feedback.
+      PÁGINAS NO
+        MÁXIMO
+
+
+
+                                    CONTEÚDO                                             LIMITE DE PÁGINAS
+
+
+                                    Deixar claro o problema, a motivação, os             As 2 páginas incluem as referências
+                                    objetivos e uma estratégia inicial de pesquisa.      e a declaração de uso de IA.
+
+
+
+                                                      25/10 • prazo da proposta, conforme o cronograma da disciplina
+
+
+
+
+CCM-002 • METODOLOGIA DE PESQUISA                                                                                      Carlos A. Kamienski • Jesús P. Mena-Chalco
+
+=== Página 5 ===
+ENTREGA 2                                                                                                                                       CCM
+
+                                                                                                                                               002
+Relatório Final do Pré-Projeto
+Versão consolidada do projeto, já amadurecida pelo feedback recebido
+
+
+
+
+           6
+                                    EVOLUÇÃO                                              FEEDBACK
+
+
+                                    Não é apenas uma versão maior da proposta.            Incorpore, quando pertinente, os
+                                    Deve refletir o amadurecimento do projeto.            comentários recebidos na etapa anterior.
+      PÁGINAS NO
+        MÁXIMO
+
+
+
+                                    PROJETO PRELIMINAR                                    LIMITE DE PÁGINAS
+
+                                    O trabalho ainda pode ter questões abertas. O         As 6 páginas incluem as referências
+                                    importante é apresentar decisões justificadas e
+                                    um plano coerente.                                    e a declaração de uso de IA.
+
+
+
+                                                   22/11 • prazo do relatório final, conforme o cronograma da disciplina
+
+
+
+
+CCM-002 • METODOLOGIA DE PESQUISA                                                                                     Carlos A. Kamienski • Jesús P. Mena-Chalco
+
+=== Página 6 ===
+DEFESA                                                                                                                       CCM
+
+                                                                                                                            002
+Objetivo da Defesa
+Vivenciar a experiência de apresentar e discutir um projeto de pesquisa diante de uma banca
+
+
+
+
+       A defesa é parte do aprendizado, não apenas uma etapa de avaliação.
+
+
+
+         1     APRESENTAR                        2   RESPONDER                            3   DISCUTIR
+
+
+               Explicar o projeto com                Ouvir perguntas,                         Usar a banca como
+               clareza e dentro do                   justificar escolhas e                    oportunidade de
+               tempo disponível.                     reconhecer limitações.                   refinar a pesquisa.
+
+
+       O aluno também aprende ao participar das bancas dos colegas, formulando perguntas e observando diferentes
+                                   formas de apresentar e defender uma proposta.
+
+CCM-002 • METODOLOGIA DE PESQUISA                                                                  Carlos A. Kamienski • Jesús P. Mena-Chalco
+
+=== Página 7 ===
+P R O C E D I M E N TO S                                                                                                         CCM
+
+                                                                                                                                002
+Procedimentos da Defesa
+Regras gerais para apresentação e participação nas bancas
+
+
+          1      APRESENTAÇÃO OBRIGATÓRIA                               2   PARTICIPAÇÃO OBRIGATÓRIA
+
+
+                 A apresentação do Pré-Projeto é                            A participação nas bancas dos Pré-Projetos
+                 obrigatória para todos os alunos.                          dos outros alunos também é obrigatória.
+
+
+
+          3      UMA SEMANA DE ANTECEDÊNCIA                             4   LEITURA PRÉVIA
+
+
+                 As bancas serão definidas com uma                          Os membros da banca receberão o
+                                                                            documento previamente para estudar o
+                 semana de antecedência.                                    projeto e preparar perguntas pertinentes.
+
+
+
+                            30/11 a 09/12 • apresentações em aula | 14 e 16/12 • reposição, se necessário
+
+
+
+CCM-002 • METODOLOGIA DE PESQUISA                                                                      Carlos A. Kamienski • Jesús P. Mena-Chalco
+
+=== Página 8 ===
+BANCA                                                                                                                                         CCM
+
+                                                                                                                                             002
+Composição e Dinâmica da Banca
+Cada banca terá três membros e duração total de aproximadamente 15 a 20 minutos
+
+
+  3 MEMBROS                                              15 A 20 MINUTOS
+
+                                                                   APRESENTAÇÃO
+      PRESIDENTE                                           1
+
+      Coordena a banca e controla os tempos.
+                                                                   Exposição breve do Pré-Projeto.
+
+
+                                                                   PERGUNTAS
+      MEMBRO 1                                             2
+
+      Faz perguntas e comentários sobre o Pré-Projeto.
+                                                                   Tempo distribuído entre os membros.
+
+
+                                                                   RESPOSTAS
+                                                           3
+      MEMBRO 2
+                                                                   Tempo controlado para responder e discutir.
+      Faz perguntas e comentários sobre o Pré-Projeto.
+
+
+
+                                                           Cabe ao presidente equilibrar apresentação, perguntas, respostas e discussão.
+
+
+
+
+CCM-002 • METODOLOGIA DE PESQUISA                                                                                   Carlos A. Kamienski • Jesús P. Mena-Chalco
+
+=== Página 9 ===
+IA                                                                                                                                 CCM
+
+                                                                                                                                  002
+Uso de IA nas Entregas
+A declaração de uso de IA faz parte do limite de páginas
+
+
+
+
+         Toda entrega deve declarar como a IA foi usada, ou informar explicitamente que não foi usada.
+
+
+
+
+          PROPOSTA                                                       RELATÓRIO FINAL
+
+
+          Máximo de 2 páginas, incluindo referências                     Máximo de 6 páginas, incluindo referências
+          e declaração de uso de IA.                                     e declaração de uso de IA.
+
+
+      A declaração deve ser breve e objetiva. O aluno continua responsável pela verificação, coerência e autoria intelectual do
+                                                        conteúdo entregue.
+
+
+CCM-002 • METODOLOGIA DE PESQUISA                                                                        Carlos A. Kamienski • Jesús P. Mena-Chalco
+
+=== Página 10 ===
+RESUMO                                                                                                                                          CCM
+
+                                                                                                                                               002
+Resumo das Entregas
+O Pré-Projeto combina escrita, feedback e apresentação oral
+
+
+
+
+         25/10                      PROPOSTA                      até 2 páginas                inclui referências e declaração de IA
+
+
+
+
+         22/11                      RELATÓRIO FINAL               até 6 páginas                inclui referências e declaração de IA
+
+
+
+
+                                                                  apresentação em              participação dos colegas também é
+         30/11 a 09/12              DEFESA
+                                                                  banca                        obrigatória
+
+
+                       Objetivo final: vivenciar o ciclo de criação, refinamento e defesa de um projeto de pesquisa preliminar.
+
+
+
+CCM-002 • METODOLOGIA DE PESQUISA                                                                                     Carlos A. Kamienski • Jesús P. Mena-Chalco
+
+=== Página 11 ===
+CCM-002
+
+
+
+
+  FIM
+   Pré-Projeto
+
+
+
+
+   Da proposta preliminar à defesa em banca.
+
+
+
+
+   Metodologia de Pesquisa em Ciência da Computação • 2026.3
+
+CCM-002 • METODOLOGIA DE PESQUISA                              Carlos A. Kamienski • Jesús P. Mena-Chalco

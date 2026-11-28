@@ -1,0 +1,66 @@
+{
+  "instance": "pequena_seed44_r0.json",
+  "sha256": "606bb30b0a24eaf74c7b2620b8265491f75bb21726525f85b38c0ff4c005167b",
+  "implementation": "0.1.0",
+  "python": "3.9.6",
+  "scipy": "1.13.1",
+  "solver": "HiGHS via scipy.optimize.milp",
+  "configuration": {
+    "rf_seconds": 3,
+    "fo_seconds": 3,
+    "axis": "periodos",
+    "rf_block": 3,
+    "fo_block": 2,
+    "passes": 1,
+    "direct_seconds": 6,
+    "mip_rel_gap": 0.001
+  },
+  "model": {
+    "variables": 780,
+    "constraints": 435,
+    "binary_variables": 75,
+    "build_seconds": 0.00210512499999993
+  },
+  "relax_and_fix": {
+    "method": "relax_and_fix",
+    "status": "sem_solucao_viavel",
+    "seconds": 0.0037357080000002263,
+    "history": [
+      {
+        "partition": 1,
+        "fixed_binary_count": 0,
+        "relaxed_binary_count": 30,
+        "status": "inviavel",
+        "objective": null,
+        "upper_bound_subproblem": null,
+        "seconds": 0.0037137920000001046,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)"
+      }
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "vetor ausente, inválido ou não finito"
+      ]
+    },
+    "solution": null
+  },
+  "fix_and_optimize": {
+    "status": "nao_executado_sem_inicial_viavel"
+  },
+  "direct": {
+    "status": "inviavel",
+    "objective": null,
+    "upper_bound_subproblem": null,
+    "seconds": 0.0033397909999997033,
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "vetor ausente, inválido ou não finito"
+      ]
+    },
+    "solution": null
+  },
+  "total_seconds": 0.009911207999999672
+}

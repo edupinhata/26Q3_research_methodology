@@ -1,0 +1,5 @@
+policy,action,gain,intervention_gain,valid,recovered,external_selection_seconds,optimizer_branch_seconds,total_seconds
+llm_conversa,periodos_2_3,0.0,0.0,True,False,12.15820598602295,3.011886625,15.170092611022948
+sem_intervencao,,0.0,0.0,True,False,0,3.100268333,3.100268333
+aleatoria,cartoes_3_4,0.0,0.0,True,False,0,3.0496815,3.0496815
+adaptativa,periodos_4_6,0.0,0.0,True,False,0,3.0269080000000006,3.0269080000000006

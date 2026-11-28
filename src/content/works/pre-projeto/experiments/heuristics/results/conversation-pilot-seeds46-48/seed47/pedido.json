@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "task": "Escolha exatamente uma ação para tentar recuperar a melhoria.",
+  "response_schema": {
+    "action_id": "identificador exato do catálogo"
+  },
+  "objective": "maximizar receita menos custos e perda por atraso",
+  "current_objective": 320585.46846000006,
+  "trigger": {
+    "round": 1,
+    "round_gain": 0.0,
+    "threshold": 0.0032058546846,
+    "criterion": "uma_rodada_completa_sem_melhoria_significativa",
+    "elapsed_seconds": 2.1042099159999985
+  },
+  "history": [
+    {
+      "round": 1,
+      "action_id": "periodos_1_2",
+      "axis": "periodos",
+      "entities": [
+        1,
+        2
+      ],
+      "objective_before": 320585.46846,
+      "objective_after": 320585.46846,
+      "gain": 0.0,
+      "candidate_valid": true,
+      "accepted": false,
+      "status": "otimo_tolerancia",
+      "objective": 320585.46846,
+      "upper_bound_subproblem": 320585.46846000006,
+      "seconds": 0.2934817910000014,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "round": 1,
+      "action_id": "periodos_3_4",
+      "axis": "periodos",
+      "entities": [
+        3,
+        4
+      ],
+      "objective_before": 320585.46846,
+      "objective_after": 320585.46846,
+      "gain": 0.0,
+      "candidate_valid": false,
+      "accepted": false,
+      "status": "limite",
+      "objective": null,
+      "upper_bound_subproblem": null,
+      "seconds": 1.2261457920000005,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is At lower/fixed bound)"
+    },
+    {
+      "round": 1,
+      "action_id": "periodos_5_6",
+      "axis": "periodos",
+      "entities": [
+        5,
+        6
+      ],
+      "objective_before": 320585.46846,
+      "objective_after": 320585.46846,
+      "gain": 0.0,
+      "candidate_valid": true,
+      "accepted": false,
+      "status": "otimo_tolerancia",
+      "objective": 320585.46846,
+      "upper_bound_subproblem": 320585.47038,
+      "seconds": 0.25502641699999984,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "round": 1,
+      "action_id": "periodos_7_8",
+      "axis": "periodos",
+      "entities": [
+        7,
+        8
+      ],
+      "objective_before": 320585.46846,
+      "objective_after": 320585.46846,
+      "gain": 0.0,
+      "candidate_valid": true,
+      "accepted": false,
+      "status": "otimo_tolerancia",
+      "objective": 320585.46846,
+      "upper_bound_subproblem": 320585.46846000006,
+      "seconds": 0.2716364579999997,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    }
+  ],
+  "actions": [
+    {
+      "id": "periodos_1_2",
+      "axis": "periodos",
+      "entities": [
+        1,
+        2
+      ],
+      "free_binary_count": 56
+    },
+    {
+      "id": "periodos_2_3",
+      "axis": "periodos",
+      "entities": [
+        2,
+        3
+      ],
+      "free_binary_count": 56
+    },
+    {
+      "id": "periodos_3_4",
+      "axis": "periodos",
+      "entities": [
+        3,
+        4
+      ],
+      "free_binary_count": 56
+    },
+    {
+      "id": "periodos_4_5",
+      "axis": "periodos",
+      "entities": [
+        4,
+        5
+      ],
+      "free_binary_count": 56
+    },
+    {
+      "id": "periodos_5_6",
+      "axis": "periodos",
+      "entities": [
+        5,
+        6
+      ],
+      "free_binary_count": 56
+    },
+    {
+      "id": "periodos_6_7",
+      "axis": "periodos",
+      "entities": [
+        6,
+        7
+      ],
+      "free_binary_count": 56
+    },
+    {
+      "id": "periodos_7_8",
+      "axis": "periodos",
+      "entities": [
+        7,
+        8
+      ],
+      "free_binary_count": 56
+    },
+    {
+      "id": "periodos_1_3",
+      "axis": "periodos",
+      "entities": [
+        1,
+        2,
+        3
+      ],
+      "free_binary_count": 84
+    },
+    {
+      "id": "periodos_2_4",
+      "axis": "periodos",
+      "entities": [
+        2,
+        3,
+        4
+      ],
+      "free_binary_count": 84
+    },
+    {
+      "id": "periodos_3_5",
+      "axis": "periodos",
+      "entities": [
+        3,
+        4,
+        5
+      ],
+      "free_binary_count": 84
+    },
+    {
+      "id": "periodos_4_6",
+      "axis": "periodos",
+      "entities": [
+        4,
+        5,
+        6
+      ],
+      "free_binary_count": 84
+    },
+    {
+      "id": "periodos_5_7",
+      "axis": "periodos",
+      "entities": [
+        5,
+        6,
+        7
+      ],
+      "free_binary_count": 84
+    },
+    {
+      "id": "periodos_6_8",
+      "axis": "periodos",
+      "entities": [
+        6,
+        7,
+        8
+      ],
+      "free_binary_count": 84
+    },
+    {
+      "id": "cartoes_1_2",
+      "axis": "cartoes",
+      "entities": [
+        "C1",
+        "C2"
+      ],
+      "free_binary_count": 160
+    },
+    {
+      "id": "cartoes_3_4",
+      "axis": "cartoes",
+      "entities": [
+        "C3",
+        "C4"
+      ],
+      "free_binary_count": 160
+    },
+    {
+      "id": "cartoes_5_5",
+      "axis": "cartoes",
+      "entities": [
+        "C5"
+      ],
+      "free_binary_count": 144
+    }
+  ]
+}

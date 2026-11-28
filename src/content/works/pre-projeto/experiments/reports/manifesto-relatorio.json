@@ -1,0 +1,105 @@
+{
+  "data_relatorio": "2026-11-26",
+  "registros": [
+    {
+      "id": "P42-0",
+      "arquivo": "heuristics/results/small/pequena_seed42_r0.json",
+      "sha256": "e16575fc3f523aaf708e12d72d0da3332f3242236a8912daaccd8ccc3beb0b9d",
+      "sha256_instancia_registrado": "705c4fd63086645ba8054439b2a52cc57a0e14b7d13979b69f6fcd9770b72132"
+    },
+    {
+      "id": "P42-2",
+      "arquivo": "heuristics/results/small/pequena_seed42_r2.json",
+      "sha256": "256f5928567710b02a3fb2ce35e919bc491c6c232561f823eacfd19e47a054fb",
+      "sha256_instancia_registrado": "36f5a2cdfc7bf94464b39dfd4e156d4d5c04fa8d0f3abb911bad8f8de8b81e3e"
+    },
+    {
+      "id": "P43-0",
+      "arquivo": "heuristics/results/small/pequena_seed43_r0.json",
+      "sha256": "49c61c0ad7947c3ff8d6058af0941aea2d67d8962c3f426213ef6df4d824af0d",
+      "sha256_instancia_registrado": "abbbf1c9f29aed6ee45f3379c1c3646d7fd4e4fee1f8c6808e807d8a1d798ce5"
+    },
+    {
+      "id": "P43-2",
+      "arquivo": "heuristics/results/small/pequena_seed43_r2.json",
+      "sha256": "c7c284879af6f1eafa2147f8f8144ff7e8d0707e65514d1c37443b3e4e7fbafa",
+      "sha256_instancia_registrado": "7afa7001b902b0815877414ae3585197e946db53973bc9b29cc240a4147cb6e2"
+    },
+    {
+      "id": "P44-0",
+      "arquivo": "heuristics/results/small/pequena_seed44_r0.json",
+      "sha256": "8ef4437f8e6eaeca6ad297e3e755147d3ece0039bfad1245636722aa58237e8b",
+      "sha256_instancia_registrado": "606bb30b0a24eaf74c7b2620b8265491f75bb21726525f85b38c0ff4c005167b"
+    },
+    {
+      "id": "P44-2",
+      "arquivo": "heuristics/results/small/pequena_seed44_r2.json",
+      "sha256": "f7db7e35ddb9c23f13c094bf9546a6f820bfc881ee9ec4198b0cd89b525a2f1b",
+      "sha256_instancia_registrado": "49eb02960f03b5c7432f20d341a37e04b21cee8643c94367e899a8899159751d"
+    },
+    {
+      "id": "M6-42",
+      "arquivo": "heuristics/results/large/g4_m6_c6_o3_t10_r2_seed42_resultado.json",
+      "sha256": "c726058ead52857784f8e75d5f6b008afc191dc7590e28f47d57fb9b14a8ecc9",
+      "sha256_instancia_registrado": "acd9c89ddf1595d3b521218c71d3cd734319c38d6b8ed0241ccfec91c26a7a2d"
+    },
+    {
+      "id": "M6-43",
+      "arquivo": "heuristics/results/large/g4_m6_c6_o3_t10_r2_seed43_resultado.json",
+      "sha256": "097d0389dcabe8a2109167896d5ef3f07b68d80dbcc250e883854498fa6f1ed9",
+      "sha256_instancia_registrado": "86864b8f8b4d438ce6679c564949021363263c24d23b6d6ab66801f0770848a4"
+    },
+    {
+      "id": "M8-42",
+      "arquivo": "heuristics/results/large/g4_m8_c8_o3_t10_r2_seed42_resultado.json",
+      "sha256": "a1da9dda9f3b38a41bf27f3fb0d8a4b60fe96b4134cb17e5e76a278be035c3f2",
+      "sha256_instancia_registrado": "bad746d550633ae806b123caf88b42087dd4410c517c7f0fba30590518bd7d00"
+    },
+    {
+      "id": "M8-43",
+      "arquivo": "heuristics/results/large/g4_m8_c8_o3_t10_r2_seed43_resultado.json",
+      "sha256": "b861e3b49f28e84289972c26f3a1ac6293a9aeb79ef3a1b5dd30c5f100952c0f",
+      "sha256_instancia_registrado": "73da83f80e8c4c489d2ac08dece6b0061ac0f9e30a332960137d701c0f7773fc"
+    },
+    {
+      "id": "C1",
+      "arquivo": "heuristics/results/large/calibracao_seed42_30_30_60.json",
+      "sha256": "4695bc11bafd84ab460474c9476fe39ac683577b7323ec6f6f08c4d12f569553",
+      "sha256_instancia_registrado": "acd9c89ddf1595d3b521218c71d3cd734319c38d6b8ed0241ccfec91c26a7a2d"
+    },
+    {
+      "id": "C2",
+      "arquivo": "heuristics/results/large/calibracao_seed42_bloco5_60_30.json",
+      "sha256": "904e3499883c567fb335c35d0189db9e5fbfbbf585ecb7333497a434ccbbc74b",
+      "sha256_instancia_registrado": "acd9c89ddf1595d3b521218c71d3cd734319c38d6b8ed0241ccfec91c26a7a2d"
+    }
+  ],
+  "codigo_atual": [
+    {
+      "arquivo": "heuristics/src/larger_instances_experiment.py",
+      "sha256": "8151bf222afae80634da946833deff7031cba0b8f3b4975fa7d7f6c17bab4865"
+    },
+    {
+      "arquivo": "heuristics/src/heuristics.py",
+      "sha256": "b2f7f704e13c2fd051adcb8941fdcdeb7dfd0985a45b20c29d0c287ccbea3976"
+    },
+    {
+      "arquivo": "heuristics/src/model.py",
+      "sha256": "dd0b3e65213505f4d544ddb2c4655cd55a97595cc86c352bb2f491372b814e9a"
+    },
+    {
+      "arquivo": "heuristics/src/solve.py",
+      "sha256": "7d21045c8c6f0ba9e16370bdb08d785978d37732fa671abbd10848b150424f9f"
+    },
+    {
+      "arquivo": "heuristics/tests/test_solver.py",
+      "sha256": "3b5869455f24691fbac84a4866a50c737727571df61a0f44083860bf2e35f8d4"
+    },
+    {
+      "arquivo": "instance-generator/gerar_instancias.py",
+      "sha256": "b4cbd133c09ee64432fec125c9efef6a0ef6a589907c7b598ee4806db555ce93"
+    }
+  ],
+  "base_dos_caminhos": "experiments/ (pasta pai de relatorios/)",
+  "escopo": "campanha inicial; etapas posteriores em manifesto-atualizacao.json"
+}

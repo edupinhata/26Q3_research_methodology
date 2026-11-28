@@ -1,0 +1,116 @@
+TY  - CONF
+TI  - Large Language Model-driven Large Neighborhood Search for Large-Scale MILP Problems
+AU  - Ye, Huigen
+AU  - Xu, Hua
+AU  - Yan, An
+AU  - Cheng, Yaoyang
+PY  - 2025
+T2  - Proceedings of the 42nd International Conference on Machine Learning
+VL  - 267
+SP  - 72131
+EP  - 72180
+UR  - https://proceedings.mlr.press/v267/ye25j.html
+KW  - LLM Optimization
+KW  - publicado
+N1  - Artigo de conferência: ICML 2025. Evolução de estratégias de seleção de vizinhanças para MILP; distinguir projeto de estratégias de consultas online à LLM.
+ER  - 
+
+TY  - UNPB
+TI  - HeurAgenix: Leveraging LLMs for Solving Complex Combinatorial Optimization Challenges
+AU  - Yang, Xianliang
+AU  - Zhang, Ling
+AU  - Qian, Haolong
+AU  - Song, Lei
+AU  - Bian, Jiang
+PY  - 2025
+DO  - 10.48550/arXiv.2506.15196
+UR  - https://arxiv.org/abs/2506.15196
+KW  - LLM Optimization
+KW  - preprint
+N1  - Preprint arXiv, versão 2 de 24/06/2025. Não identificado aqui como publicação revisada por pares. Evolução de heurísticas e seleção dinâmica conforme o estado da busca.
+ER  - 
+
+TY  - JOUR
+TI  - LHC-CMOEA: Event-Triggered LLM-Guided Hybrid Co-Evolution for Constrained Multi-Objective Optimization
+AU  - Yi, Honghui
+AU  - Xie, Yuhang
+AU  - Zhang, Kunbin
+AU  - Chen, Xiaojie
+AU  - Zeng, Chong
+AU  - Chen, Jiali
+PY  - 2026
+T2  - IEEE Access
+VL  - 14
+SP  - 124211
+EP  - 124226
+DO  - 10.1109/ACCESS.2026.3722750
+UR  - https://doi.org/10.1109/ACCESS.2026.3722750
+KW  - LLM Optimization
+KW  - publicado
+N1  - Artigo de periódico, publicado em 11/08/2026. Autoria completa conferida no DBLP; metadados de publicação e método na IEEE. Intervenções acionadas por inviabilidade ou estagnação; inclui geração e validação de operadores.
+ER  - 
+
+TY  - JOUR
+TI  - Representing Search State to a Large Language Model: A Structured Telemetry Interface for Runtime Control of Adaptive Large Neighbourhood Search
+AU  - Raoofi, Mehdi
+AU  - Maheut, Julien
+AU  - Tonelli, Flavio
+PY  - 2026
+T2  - Systems
+VL  - 14
+IS  - 10
+SP  - 1200
+DO  - 10.3390/systems14101200
+UR  - https://www.mdpi.com/2079-8954/14/10/1200
+KW  - LLM Optimization
+KW  - publicado
+N1  - Artigo de periódico, publicado em 25/09/2026. Supervisão de ALNS por indicadores estruturados. Comparação por iterações não equivale a comparação por tempo total.
+ER  - 
+
+TY  - JOUR
+TI  - Context-Aware LLM-Guided Neighbourhood Search for Simulation-Based Production Scheduling
+AU  - Skapinyecz, Róbert
+PY  - 2026
+T2  - Machine Learning and Knowledge Extraction
+VL  - 8
+IS  - 9
+SP  - 284
+DO  - 10.3390/make8090284
+UR  - https://www.mdpi.com/2504-4990/8/9/284
+KW  - LLM Optimization
+KW  - publicado
+N1  - Artigo de periódico, publicado em 15/09/2026; página consultada inclui atualização de setembro. Busca em sequências de produção com feedback de simulação. Relata limitações frente a GA e SA em qualidade final e custo.
+ER  - 
+
+TY  - UNPB
+TI  - CIPHEUR: LLM-Guided Structural Search Control for Conflict-Graph Optimization
+AU  - Cheng, Yuqing
+AU  - Jia, Yan
+AU  - Song, Yanjie
+AU  - Liu, Xiaolu
+AU  - Xing, Lining
+AU  - Yao, Feng
+PY  - 2026
+DO  - 10.48550/arXiv.2610.16158
+UR  - https://arxiv.org/abs/2610.16158
+KW  - LLM Optimization
+KW  - preprint
+N1  - Preprint arXiv, versão 1 de 12/10/2026. Não identificado aqui como publicação revisada por pares. Controle estrutural da busca e recuperação; decisões online assíncronas e políticas offline.
+ER  - 
+
+TY  - JOUR
+TI  - Large language model-driven adaptive large neighborhood search for designing large-scale heat exchanger networks
+AU  - Yang, Hangrui
+AU  - Hong, Xiaodong
+AU  - Wang, Jingdai
+AU  - Yang, Yongrong
+AU  - Liao, Zuwei
+PY  - 2026
+T2  - Chemical Engineering Science
+SP  - 125669
+DO  - 10.1016/j.ces.2026.125669
+UR  - https://www.sciencedirect.com/science/article/pii/S0009250926023845
+KW  - LLM Optimization
+KW  - publicado
+N1  - Artigo de periódico disponível online em 19/11/2026; volume e fascículo não recuperados. LELMIN: evolução de estratégias de LNS com feedback para MINLP. Trabalho adjacente, não equivalente a selecionar ações fixas online.
+ER  - 

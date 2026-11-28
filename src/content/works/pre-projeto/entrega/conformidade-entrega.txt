@@ -1,0 +1,48 @@
+CONFERÊNCIA ATUALIZADA — 28/11/2026
+
+Versão atual: main.tex, bibliografia.bib e main.pdf.
+Template: course-materials/modelo-pre-projeto-final.zip (main.tex).
+
+AJUSTES CONCLUÍDOS
+- Incluídos e-mail eduardo.pinhata@aluno.ufabc.edu.br e local Santo André, São Paulo, Brasil. Data preservada: 27/11/2026.
+- Formatação alinhada ao template: article 10 pt A4; margens 2 cm e 2,554 cm; entrelinha simples; fancyhdr com cabeçalhos vazios e linha; espaço de 1 cm antes do título; links coloridos.
+- BibTeX com bibliographystyle plain, 11 referências numeradas e ordenadas; citações numéricas; localizadores de seções/páginas preservados no documento separado de auditoria. Metadados transcritos das referências já conferidas, sem nova busca bibliográfica.
+- Mantidos recursos compatíveis de codificação e microtipografia. Opções dependentes do driver pdftex não foram impostas, pois o compilador usa XeTeX.
+- Resumo explicita a incerteza sobre o ganho incremental do histórico sob tempo equivalente, sem alegar originalidade comprovada. Tem 9 linhas, dentro do limite de 10.
+- Declaração pessoal de IA preservada integralmente nesta edição.
+- ALNS explicado na primeira ocorrência.
+
+VALIDAÇÃO
+PDF exportado: 6 páginas, incluindo declaração de IA e referências. Compilação confirmada pelo editor e pelo Tectonic com BibTeX; sem citações indefinidas. Texto extraído e todas as páginas inspecionados. Nenhuma entrada bibliográfica ficou dividida entre páginas; a página 6 contém as referências 4 a 11. Não foram reduzidas fonte ou margens para caber no limite.
+
+CONTEÚDO
+Seções obrigatórias presentes, pergunta explícita, hipótese testável e objetivos avaliáveis. Estudo delimitado a três meses em agenda maior de doutorado; detalhes operacionais serão congelados nos pilotos. Os resultados exploratórios não são apresentados como vantagem demonstrada da LLM. A originalidade do recorte permanece uma questão científica a consolidar. Esta conferência não repete a auditoria integral dos artigos nem certifica aprovação docente.
+
+ANTES DA SUBMISSÃO
+Confirmar a data desejada (mantida 27/11/2026), o canal/prazo de envio e a agenda individual de defesa. Os slides informam 22/11 para o relatório final; não há confirmação local de extensão ou submissão. Nenhum campo obrigatório de identificação ou declaração permanece vazio.
+
+A cópia pre-projeto-entrega.md é editorial e não reflete a conversão atual para BibTeX nem a declaração pessoal. Para entrega e edições finais, usar main.tex, bibliografia.bib e main.pdf.
+
+Citações simplificadas em 28/11/2026: estado da arte somente com números; seções e páginas mantidas na auditoria, incluindo registro exato do texto anterior. PDF recompilado e inspecionado, com 6 páginas e sem citações indefinidas.
+
+RESULTADOS DOS ANTECEDENTES — 28/11/2026
+Estado da arte ampliado com resultados experimentais selecionados de EoH, ReEvo, LLM-LNS, HeurAgenix, LHC-CMOEA, CIPHEUR, Amaral e Krempser, conferidos no corpo dos PDFs completos. Comparadores, métricas, seções, páginas e limitações registrados no adendo da auditoria. Resultado de Raoofi preservado. PDF recompilado sem erros/citações indefinidas e inspecionado visualmente: 6 páginas, sem alteração de fonte ou margens.
+
+Revisão de clareza: benefícios e limitações em linguagem explicativa, FunSearch e KGLS contextualizados, números detalhados preservados na auditoria. PDF com 6 páginas; referências mantidas inteiras entre páginas, sem alterar estilo plain, fonte ou margens.
+
+RF/FO: descrição ampliada para explicar construção, relaxação, fixação e reotimização. Regra de aceitação de melhorias explicitamente atribuída ao FO. PDF conferido com 6 páginas, compilação sem erros e referências definidas.
+
+FLUXOGRAMA — 28/11/2026
+Figura vetorial TikZ incluída na seção 5.2, página 4. Mostra RF, FO, checkpoint de estagnação, escolha pela LLM, validação/contingência, solver/verificador, continuação de FO e avaliação. Legenda explicita condições de entrada, uma decisão de recuperação por execução e controles convencionais a partir do mesmo checkpoint. Comparação automática confirmou preservação exata do texto anterior após remover apenas a figura e a inclusão do pacote TikZ. Fonte e margens inalteradas. PDF com 6 páginas. A versão anterior foi preservada em versao-sem-fluxograma/. A seção de IA e todas as referências agora estão na página 6.
+
+
+ÚLTIMA CONFERÊNCIA DA VERSÃO COM FLUXOGRAMA — 28/11/2026
+Resultado: figura coerente com o protocolo descrito; nenhuma correção obrigatória identificada nesta revisão. Fonte e PDF mantidos.
+
+RF é executado como construção inicial por execução-base (instância e semente), resolvendo sucessivos subproblemas por blocos. Não é uma única chamada ao solver nem uma única execução em toda a campanha. O checkpoint de FO é copiado para as seis condições; RF não é repetido para cada controlador. Nova execução-base/repetição requer a inicialização prevista pelo protocolo. Reinicializações por RF após intervenção não fazem parte do desenho atual.
+
+A figura representa apenas o ramo com LLM, condicionado a solução viável produzida por RF e ocorrência de estagnação, como informa a legenda. Não é diagrama completo dos ramos de falha ou de todos os controles. A ausência de retorno à LLM é coerente com uma única decisão de recuperação por execução a partir do checkpoint; tentativas limitadas de consulta não significam novas decisões de recuperação. A verificação da escolha precede a execução pelo solver, e a verificação da solução precede a continuação de FO. O texto determina aceitação apenas de soluções viáveis que melhorem o objetivo, embora esse teste não esteja desdobrado em um losango na figura. As iterações internas de RF e FO estão condensadas em blocos.
+
+Validação formal: 6 páginas A4; resumo de 9 linhas; seis seções com títulos e ordem iguais ao template; 11 entradas bibliográficas, todas citadas, nenhuma chave inexistente; BibTeX plain; identificação e declaração pessoal de IA preenchidas. Fonte de 10 pt, margens e entrelinha preservadas; figura sem escala redutora. Comparação automática com versao-sem-fluxograma/main.tex confirmou que, removidas somente figura e inclusão do pacote TikZ, o texto é idêntico. Compilação do editor bem-sucedida e inspeção visual de todas as páginas do PDF atual realizada, sem cortes ou sobreposições. Figura na página 4; IA e referências na página 6.
+
+Não é necessário acrescentar os ramos omitidos para cumprir o template, que não exige fluxograma. Seria opcional explicitar “por instância e semente” na legenda, mas esta revisão preservou o texto conforme pedido anterior. Detalhes de dimensionamento experimental continuam previstos para os pilotos. Confirmação administrativa de data/prazo/canal de submissão e agenda individual permanece responsabilidade do autor; os slides registram 22/11 para o relatório final. Esta revisão não equivale a aprovação docente.

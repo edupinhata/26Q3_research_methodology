@@ -1,0 +1,52 @@
+[
+  {
+    "policy": "llm_conversa",
+    "action": {
+      "action_id": "periodos_2_3"
+    },
+    "gain": 0.0,
+    "intervention_gain": 0.0,
+    "valid": true,
+    "recovered": false,
+    "external_selection_seconds": 12.15820598602295,
+    "optimizer_branch_seconds": 3.011886625,
+    "total_seconds": 15.170092611022948
+  },
+  {
+    "policy": "sem_intervencao",
+    "action": null,
+    "gain": 0.0,
+    "intervention_gain": 0.0,
+    "valid": true,
+    "recovered": false,
+    "external_selection_seconds": 0,
+    "optimizer_branch_seconds": 3.100268333,
+    "total_seconds": 3.100268333
+  },
+  {
+    "policy": "aleatoria",
+    "action": {
+      "action_id": "cartoes_3_4"
+    },
+    "gain": 0.0,
+    "intervention_gain": 0.0,
+    "valid": true,
+    "recovered": false,
+    "external_selection_seconds": 0,
+    "optimizer_branch_seconds": 3.0496815,
+    "total_seconds": 3.0496815
+  },
+  {
+    "policy": "adaptativa",
+    "action": {
+      "action_id": "periodos_4_6"
+    },
+    "gain": 0.0,
+    "intervention_gain": 0.0,
+    "valid": true,
+    "recovered": false,
+    "external_selection_seconds": 0,
+    "optimizer_branch_seconds": 3.0269080000000006,
+    "total_seconds": 3.0269080000000006
+  }
+]

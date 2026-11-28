@@ -1,0 +1,44 @@
+[
+  {
+    "instancia": "pequena_seed42_r0.json",
+    "rf": 57924.730000000025,
+    "fo": 57925.230000000025,
+    "direto": 57914.510000000024,
+    "direto_status": "otimo_tolerancia"
+  },
+  {
+    "instancia": "pequena_seed42_r2.json",
+    "rf": 57937.61140000002,
+    "fo": 57937.61140000002,
+    "direto": 57937.61140000002,
+    "direto_status": "otimo_tolerancia"
+  },
+  {
+    "instancia": "pequena_seed43_r0.json",
+    "rf": 60412.7,
+    "fo": 60412.7,
+    "direto": 60412.7,
+    "direto_status": "otimo_tolerancia"
+  },
+  {
+    "instancia": "pequena_seed43_r2.json",
+    "rf": 60413.7298,
+    "fo": 60413.7298,
+    "direto": 60413.7298,
+    "direto_status": "otimo_tolerancia"
+  },
+  {
+    "instancia": "pequena_seed44_r0.json",
+    "rf": null,
+    "fo": null,
+    "direto": null,
+    "direto_status": "inviavel"
+  },
+  {
+    "instancia": "pequena_seed44_r2.json",
+    "rf": 71281.73234000002,
+    "fo": 71315.64734,
+    "direto": 71315.71214,
+    "direto_status": "otimo_tolerancia"
+  }
+]

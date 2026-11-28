@@ -1,0 +1,16 @@
+IMPORTAÇÃO NO ZOTERO — SEIS REFERÊNCIAS COM PDF
+
+1. Se estiver usando o ZIP, descompacte-o primeiro.
+2. Mantenha seis-referencias-com-pdfs.ris ao lado da pasta PDF.
+3. No Zotero, selecione Arquivo > Importar > Um arquivo e escolha o RIS.
+4. Caso o assistente ofereça opções de anexos, escolha copiar os arquivos para o armazenamento do Zotero.
+5. Após importar, coloque os seis registros na coleção LLM Optimization e abra seus anexos para conferir.
+
+Não importe o ZIP diretamente nem arraste o RIS para a lista de itens como anexo.
+Não é preciso buscar PDFs disponíveis: os seis PDFs locais estão incluídos.
+
+Conteúdo: Da Ros (2026), EoH (2024), ReEvo (2024), Krempser (2012), Amaral (2025, disponibilizada em 2026), Pinto (2022, versão revisada de 2023).
+Os seis itens são os ausentes da captura de tela, não necessariamente de toda a biblioteca. Se algum já existir em outra coleção, confira possíveis duplicatas após a importação.
+
+Verificação: seis registros RIS; seis anexos com caminhos relativos internal-pdf:// reconhecidos pelo importador RIS instalado; cópias dos PDFs conferidas por SHA-256. Autores completos de EoH e ReEvo transcritos da primeira página dos PDFs. Importação efetiva na biblioteca não executada nesta tarefa.
+Fonte de instruções: https://www.zotero.org/support/kb/importing_standardized_formats

@@ -1,0 +1,16 @@
+{
+  "instancia.json": "a69018f0e88c6e9ab236ebddd54d643a0b868bd93701bb7d4ae52fb116847b65",
+  "decisao.json": "352c74b46d2803980e4c003f6d9e8bbdb917b2384826d4136e647991a679c2eb",
+  "llm_conversa.json": "a5610f35daea7abe38177b438ad990f201c6c2f3625856507c1d51ba732e8cfb",
+  "checkpoint.json": "26012b48227f4c5bb1fa5784ab104381f25b27cf05db7ece6b1cda715433a978",
+  "inicial_rf.json": "d7e22f987545f28c88537d23002d6cece07b776f8d9b0c28e8b4b22f6ed10f4d",
+  "sem_intervencao.json": "24101ba5374938448ad0b49e76674c4836481806b867f2479fcbb4e516eeee8b",
+  "RELATORIO.md": "ce42160d85eafc108268b6487a3ae1cfbb205c2d88411e477d34143760979962",
+  "adaptativa.json": "4fed5db0bd6a5322b07b93cb5637eccf76210451bd1e85adef88bcc1a946718c",
+  "resumo.csv": "815daa90fb220c8136e87121fc5178a7535193e530a879309f03e706f1dd7c77",
+  "aleatoria.json": "21bcb8323d60674ae98f6ccdb659c9bba08e2429ca44c7442bef48fdbd27833a",
+  "protocolo.json": "fa11967c430dea02c80f3305a47774ab816d1c91dcbc4c04b1004bbc5b36b324",
+  "resumo.json": "7f7c1413f60b0a655c2f8b17b508f15269355cae176e7cf2c3a09a0f2f1d7607",
+  "pedido.json": "8871b26b0ee5dc0166a459d947f3aaae079300b8039f25eddb8003b3d6d47b62",
+  "referencia_direta_posterior.json": "e5e36fd3d06bae0dcdc736b7e217a61e6a815db893e69c448a1af4e0b6033eab"
+}

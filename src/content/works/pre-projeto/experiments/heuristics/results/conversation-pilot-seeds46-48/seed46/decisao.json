@@ -1,0 +1,7 @@
+{
+  "action_id": "periodos_2_3",
+  "justificativa": "Todas as partições originais esgotaram o tempo sem candidato. Testar uma janela deslocada pequena, preservando 54 binárias livres, evita ampliar ainda mais o subproblema. Há pouca informação para distinguir janelas.",
+  "recorded_unix": 1795696091.182497,
+  "selector": "assistente_desta_conversa",
+  "context_limitations": "Escolha exploratória em lote; assistente conhece pilotos anteriores. Sem consulta aos resultados futuros destas instâncias."
+}

@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "task": "Escolha exatamente uma ação para tentar recuperar a melhoria.",
+  "response_schema": {
+    "action_id": "identificador exato do catálogo"
+  },
+  "objective": "maximizar receita menos custos e perda por atraso",
+  "current_objective": 343817.3117999999,
+  "trigger": {
+    "round": 1,
+    "round_gain": 0.0,
+    "threshold": 0.0034381731179999996,
+    "criterion": "uma_rodada_completa_sem_melhoria_significativa",
+    "elapsed_seconds": 3.919234375000002
+  },
+  "history": [
+    {
+      "round": 1,
+      "action_id": "periodos_1_2",
+      "axis": "periodos",
+      "entities": [
+        1,
+        2
+      ],
+      "objective_before": 343817.31179999997,
+      "objective_after": 343817.31179999997,
+      "gain": 0.0,
+      "candidate_valid": false,
+      "accepted": false,
+      "status": "limite",
+      "objective": null,
+      "upper_bound_subproblem": null,
+      "seconds": 0.7409502919999991,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is At lower/fixed bound)"
+    },
+    {
+      "round": 1,
+      "action_id": "periodos_3_4",
+      "axis": "periodos",
+      "entities": [
+        3,
+        4
+      ],
+      "objective_before": 343817.31179999997,
+      "objective_after": 343817.31179999997,
+      "gain": 0.0,
+      "candidate_valid": false,
+      "accepted": false,
+      "status": "limite",
+      "objective": null,
+      "upper_bound_subproblem": null,
+      "seconds": 0.7698282920000015,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is At lower/fixed bound)"
+    },
+    {
+      "round": 1,
+      "action_id": "periodos_5_6",
+      "axis": "periodos",
+      "entities": [
+        5,
+        6
+      ],
+      "objective_before": 343817.31179999997,
+      "objective_after": 343817.31179999997,
+      "gain": 0.0,
+      "candidate_valid": false,
+      "accepted": false,
+      "status": "limite",
+      "objective": null,
+      "upper_bound_subproblem": null,
+      "seconds": 0.8004847090000009,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is At lower/fixed bound)"
+    },
+    {
+      "round": 1,
+      "action_id": "periodos_7_8",
+      "axis": "periodos",
+      "entities": [
+        7,
+        8
+      ],
+      "objective_before": 343817.31179999997,
+      "objective_after": 343817.31179999997,
+      "gain": 0.0,
+      "candidate_valid": false,
+      "accepted": false,
+      "status": "limite",
+      "objective": null,
+      "upper_bound_subproblem": null,
+      "seconds": 1.607370083000001,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is At lower/fixed bound)"
+    }
+  ],
+  "actions": [
+    {
+      "id": "periodos_1_2",
+      "axis": "periodos",
+      "entities": [
+        1,
+        2
+      ],
+      "free_binary_count": 54
+    },
+    {
+      "id": "periodos_2_3",
+      "axis": "periodos",
+      "entities": [
+        2,
+        3
+      ],
+      "free_binary_count": 54
+    },
+    {
+      "id": "periodos_3_4",
+      "axis": "periodos",
+      "entities": [
+        3,
+        4
+      ],
+      "free_binary_count": 54
+    },
+    {
+      "id": "periodos_4_5",
+      "axis": "periodos",
+      "entities": [
+        4,
+        5
+      ],
+      "free_binary_count": 54
+    },
+    {
+      "id": "periodos_5_6",
+      "axis": "periodos",
+      "entities": [
+        5,
+        6
+      ],
+      "free_binary_count": 54
+    },
+    {
+      "id": "periodos_6_7",
+      "axis": "periodos",
+      "entities": [
+        6,
+        7
+      ],
+      "free_binary_count": 54
+    },
+    {
+      "id": "periodos_7_8",
+      "axis": "periodos",
+      "entities": [
+        7,
+        8
+      ],
+      "free_binary_count": 54
+    },
+    {
+      "id": "periodos_1_3",
+      "axis": "periodos",
+      "entities": [
+        1,
+        2,
+        3
+      ],
+      "free_binary_count": 81
+    },
+    {
+      "id": "periodos_2_4",
+      "axis": "periodos",
+      "entities": [
+        2,
+        3,
+        4
+      ],
+      "free_binary_count": 81
+    },
+    {
+      "id": "periodos_3_5",
+      "axis": "periodos",
+      "entities": [
+        3,
+        4,
+        5
+      ],
+      "free_binary_count": 81
+    },
+    {
+      "id": "periodos_4_6",
+      "axis": "periodos",
+      "entities": [
+        4,
+        5,
+        6
+      ],
+      "free_binary_count": 81
+    },
+    {
+      "id": "periodos_5_7",
+      "axis": "periodos",
+      "entities": [
+        5,
+        6,
+        7
+      ],
+      "free_binary_count": 81
+    },
+    {
+      "id": "periodos_6_8",
+      "axis": "periodos",
+      "entities": [
+        6,
+        7,
+        8
+      ],
+      "free_binary_count": 81
+    },
+    {
+      "id": "cartoes_1_2",
+      "axis": "cartoes",
+      "entities": [
+        "C1",
+        "C2"
+      ],
+      "free_binary_count": 152
+    },
+    {
+      "id": "cartoes_3_4",
+      "axis": "cartoes",
+      "entities": [
+        "C3",
+        "C4"
+      ],
+      "free_binary_count": 160
+    },
+    {
+      "id": "cartoes_5_5",
+      "axis": "cartoes",
+      "entities": [
+        "C5"
+      ],
+      "free_binary_count": 144
+    }
+  ]
+}

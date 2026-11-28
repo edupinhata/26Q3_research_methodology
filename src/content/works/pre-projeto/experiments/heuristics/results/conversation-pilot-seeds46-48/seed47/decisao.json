@@ -1,0 +1,7 @@
+{
+  "action_id": "periodos_4_5",
+  "justificativa": "Os blocos extremos não melhoraram; o bloco 3–4 esgotou tempo. Explorar sua fronteira direita com 5–6, mantendo 56 binárias livres, testa combinação ainda não examinada sem aumentar a dimensão.",
+  "recorded_unix": 1795696091.1826189,
+  "selector": "assistente_desta_conversa",
+  "context_limitations": "Escolha exploratória em lote; assistente conhece pilotos anteriores. Sem consulta aos resultados futuros destas instâncias."
+}

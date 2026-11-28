@@ -1,0 +1,7 @@
+{
+  "action_id": "periodos_2_3",
+  "recorded_unix": 1795695912.987126,
+  "selector": "assistente_desta_conversa",
+  "justificativa": "Explorar a fronteira entre os blocos 1–2 e 3–4, mantendo 44 binárias livres. Os blocos extremos não melhoraram e 3–4 esgotou um segundo sem candidato. A janela deslocada testa decisões conjuntas na fronteira sem ampliar o subproblema para 66 ou 102 binárias. É uma hipótese heurística, não garantia de melhoria.",
+  "context_limitations": "O assistente conhece resultados dos pilotos anteriores; esta instância usa nova semente 45. Decisão registrada antes de executar comparadores deste checkpoint. Tempo externo inclui ferramentas e orquestração, não apenas inferência."
+}

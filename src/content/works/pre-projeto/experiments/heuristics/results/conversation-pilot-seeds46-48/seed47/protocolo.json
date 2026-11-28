@@ -1,0 +1,14 @@
+{
+  "initial_source": "relax_and_fix",
+  "optimizer_seconds_per_branch": 3,
+  "per_subproblem_seconds": 1,
+  "selection_seed": 42,
+  "instance_sha256": "a5b289626a08c428dd6e8430dc54339388ad75eeb455affab8f6a67835cd98da",
+  "request_sha256": "119ffcc43b63ce6236487433ca949d4d187705cb61cd880b884a238119764b33",
+  "request_ready_unix": 1795696071.3341749,
+  "selection_mode": "modelo_da_conversa_intermediado_lote",
+  "model_snapshot": null,
+  "tokens": null,
+  "api_calls": 0,
+  "warning": "Mesmo teto de otimização após decisão; tempo total não equalizado. Seleção em lote."
+}

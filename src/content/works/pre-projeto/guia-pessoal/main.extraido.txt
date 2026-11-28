@@ -1,0 +1,634 @@
+Guia pessoal do pré-projeto                                                            Modelo e métodos
+
+
+
+Cartões, dimensionamento de lotes e orien-
+tação da busca por LLM
+Formulação matemática explicada, Relax-and-Fix e Fix-and-Optimize
+
+Guia pessoal de Eduardo Pinhata                                                28 de novembro de 2026
+Este material prioriza a dissertação de João Victor Duda do Amaral, especialmente os capítulos
+3 e 4. Pinto é utilizado para situar a origem da formulação. As equações são reescritas com
+notação consistente e acompanhadas de interpretação; correções e fortalecimentos do protótipo
+são identiﬁcados separadamente. O guia não integra as seis páginas da entrega.
+
+
+1     O problema em linguagem simples
+Uma instituição precisa planejar a produção e a entrega de diferentes tipos de cartão ao longo de
+vários dias. Há gráﬁcas com capacidades e custos diferentes, regiões a atender e operadores logís-
+ticos com modalidades de serviço. A demanda pode ter limites mínimo e máximo de atendimento,
+e parte dela pode ser postergada dentro de uma janela permitida.
+Dimensionar lotes signiﬁca decidir quanto produzir de cada tipo, em cada gráﬁca e período. A
+decisão de produzir também ativa uma preparação e exige um lote mínimo. Produzir mais cedo
+pode gerar estoque; produzir mais tarde pode comprometer a entrega. Por isso, dimensionamento
+de lotes e distribuição são decididos conjuntamente.
+A distribuição aqui trata da alocação de quantidades a gráﬁcas, operadores, serviços, regiões e
+períodos. Não é um modelo de roteirização detalhada de veículos: não se escolhe uma
+sequência de visitas a endereços de clientes.
+O resultado econômico combina receita, produção, estoque, frete e perda de receita por atraso.
+Como o volume efetivamente atendido pode variar, uma solução com menor custo pode também
+atender menos demanda e gerar menos receita. Assim, o objetivo é maximizar o resultado
+operacional, não simplesmente minimizar custos.
+
+Como as quatro peças se conectam
+    1. Modelo matemático: deﬁne o que pode ser feito e como medir a qualidade.
+    2. RF: tenta construir um plano viável resolvendo partes do modelo.
+    3. FO: melhora um plano existente, reconsiderando blocos de decisões.
+    4. LLM: no projeto proposto, escolhe qual ação de busca experimentar. O solver continua
+       calculando quantidades e o veriﬁcador continua conferindo a viabilidade.
+Base de leitura: Amaral, introdução, p. 20; revisão, seção 2.1; modelo, capítulo 3. Pinto, capítulo 4. As
+páginas citadas são as impressas nas dissertações.
+
+
+
+
+                                                   1
+Guia pessoal do pré-projeto                                                      Modelo e métodos
+
+
+2    Dicionário para ler as equações
+Usaremos u para o período de origem da demanda; ele corresponde ao índice t′ de Amaral. O
+índice t representa o período do ﬂuxo de atendimento. Essa separação é essencial para calcular
+atrasos.
+
+Conjuntos e índices
+
+Símbolo              Signiﬁcado
+C, c                 Tipos ou famílias de cartões (N C na dissertação).
+G, g                 Gráﬁcas (N G).
+M, m                 Regiões atendidas (N R).
+Gm                   Gráﬁcas habilitadas a atender a região m.
+O, o                 Operadores logísticos (N O).
+S, s                 Modalidades de serviço (N S).
+T = {1, . . . , H}   Períodos; H é o último período do horizonte.
+
+Além de g ∈ Gm , a implementação pode restringir quais pares cartão–gráﬁca e quais combinações
+gráﬁca–região–operador–serviço existem. Nas somas, consideram-se somente combinações admis-
+síveis.
+
+Parâmetros: os dados fornecidos ao modelo
+Símbolo         Interpretação
+Qcmu , Dcmu     Quantidade mínima e máxima de demanda atendida.
+rc              Número máximo de períodos de postergação do cartão c.
+Ecg             Lote mínimo quando a produção de c em g é ativada.
+Capg            Capacidade produtiva da gráﬁca por período.
+Pcg , hcg       Custo unitário de produção e de estoque por período; h corresponde a Hcg no origi-
+                nal.
+Wgmos           Custo unitário do ﬂuxo por gráﬁca, região, operador e serviço.
+Rcs             Receita por unidade atendida pelo serviço s.
+Z               Taxa de perda de receita por unidade e período de atraso.
+K ∈ [0, 1]      Fração mínima de atendimento pontual de cada demanda.
+Fm , VOm        Número mínimo de operadores e volume mínimo por operador ativo.
+
+Usamos W constante no tempo, como no código atual. Se houver dados de frete variáveis,
+acrescenta-se o índice t de forma consistente. O texto e a função objetivo publicados alternam
+essa indexação. Base de leitura: Amaral, seção 3.3, pp. 37–38.
+
+
+
+
+                                                   2
+Guia pessoal do pré-projeto                                                          Modelo e métodos
+
+
+3    Variáveis: o que será decidido
+Variável         Decisão e domínio
+xcgt ∈ Z≥0       Quantidade produzida de c em g no período t.
+Icgt ∈ Z≥0       Estoque de c em g ao ﬁnal de t.
+ycgt ∈ {0, 1}    Ativação da preparação de produção de c em g, t.
+λomt ∈ {0, 1}    Ativação do operador o na região m em t.
+νcmsu ∈ Z≥0      Demanda de origem u efetivamente atendida pelo serviço s.
+  tu
+αcgmos  ∈ R≥0    Quantidade enviada no período t para atender demanda de origem u, usando g, o, s.
+
+O signiﬁcado dos dois tempos
+Se a demanda surgiu no dia 2 e admite atraso de dois dias, ela pode ser atendida nos dias 2, 3 ou
+4. São possíveis α2,2 , α3,2 e α4,2 . O atraso é t − u: respectivamente 0, 1 ou 2 períodos.
+O modelo agrega o ﬂuxo no período de atendimento/envio; não separa explicitamente saída e
+chegada com um tempo de trânsito adicional. Não se deve acrescentar esse signiﬁcado à notação
+sem modiﬁcar a formulação.
+Deﬁnimos o conjunto de ﬂuxos temporalmente permitidos:
+
+             A = {(c, g, m, o, s, t, u) : combinação admissível, u ≤ t ≤ min(H, u + rc )}.
+
+Não são criadas variáveis fora de A. Isso implementa a janela de entrega e impede atendimento
+antecipado. Produzir antes para formar estoque continua permitido.
+
+Duas distinções importantes
+Demanda máxima não é necessariamente demanda atendida. O modelo escolhe ν entre
+os limites Q e D. Uma vez escolhido esse atendimento, o respectivo volume precisa ser entregue
+integralmente.
+Cartões físicos são discretos, mas o ﬂuxo publicado é contínuo. Amaral declara α ≥ 0 na
+equação (3.16), sem exigir integralidade; o protótipo segue essa escolha. Quantidades agregadas
+inteiras não impedem fracionamentos entre ﬂuxos. Exigir ﬂuxos inteiros seria uma alteração do
+modelo a avaliar, não uma correção silenciosa.
+
+Para lembrar. y e λ indicam ativações; x, I, ν e α indicam quantidades. Ativar uma produção
+não signiﬁca escolher sua quantidade: essa quantidade ainda será otimizada.
+Base de leitura: Amaral, pp. 37–40, especialmente equações (3.15)–(3.17).
+
+
+
+
+                                                   3
+Guia pessoal do pré-projeto                                                                                  Modelo e métodos
+
+
+4     Função objetivo: quanto vale um plano
+A equação (3.1) de Amaral pode ser reescrita com todos os índices explicitados como:
+                               ∑                                  ∑
+                   max f =                Rcs νcmsu −                         (t − u)Rcs Zαcgmos
+                                                                                           tu
+                              c,m,s,u                    (c,g,m,o,s,t,u)∈A
+                                  ∑                    ∑                          ∑
+                              −           Pcg xcgt −           hcg Icgt −                              tu
+                                                                                                Wgmos αcgmos .            (1)
+                                  c,g,t                c,g,t                (c,g,m,o,s,t,u)∈A
+
+    1. Receita: soma a receita unitária de cada cartão/serviço multiplicada pelo volume atendido.
+    2. Perda por atraso: uma unidade entregue dois períodos depois perde duas vezes Rcs Z.
+       Para t = u, a perda é zero.
+    3. Produção: cobra cada unidade produzida na gráﬁca correspondente.
+    4. Estoque: cobra o volume que permanece ao ﬁnal de cada período.
+    5. Distribuição: cobra cada ﬂuxo pelo seu serviço e operador.
+Nesta formulação, não aparece um custo ﬁxo de preparação multiplicando y. A variável continua
+necessária para representar ativação e lote mínimo. Não acrescentar esse custo apenas por ser
+comum em outros problemas de dimensionamento de lotes.
+
+Exemplo numérico construído para este guia
+Considere um cartão, uma gráﬁca, uma região, um operador e um serviço. Demanda obrigatória
+de 80 unidades no dia 1 e 60 no dia 2; capacidade de 100 por dia; lote mínimo de 40; receita de R$
+5; produção de R$ 2; frete de R$ 1; estoque de R$ 0,20 por unidade/dia. Tome r = 1, K = 0,75,
+Z = 0,02, F = 1 e VO = 1.
+
+Plano    Produção (dias 1;2)                                      Entrega (dias 1;2)                               Resultado
+A        80; 60                                                   80; 60                                              R$ 280
+B        100; 40                                                  80; 60; estoque 20 no dia 1                         R$ 276
+C        60; 80                                                   60; 80; atrasa 20 do dia 1                          R$ 278
+
+Nos três planos, receita é 700, produção custa 280 e frete custa 140. B acrescenta estoque de
+20 · 0,20 = 4. C perde 20 · 1 · 5 · 0,02 = 2 e entrega pontualmente 60/80 = 75% da primeira demanda.
+A é o melhor entre os três planos comparados; o exemplo não é um resultado experimental de RF,
+FO ou LLM.
+
+
+
+
+                                                                  4
+Guia pessoal do pré-projeto                                                                         Modelo e métodos
+
+
+5     Restrições de produção e estoque
+5.1    Capacidade, ativação e lote mínimo
+                               ∑
+                                           xcgt ≤ Capg                                  ∀g, t,                   (2)
+                       c:(c,g) permitido
+
+                              Ecg ycgt ≤ xcgt ≤ Mcg ycgt                                ∀c, g, t.                (3)
+
+A primeira desigualdade impede ultrapassar a capacidade total da gráﬁca. As duas seguintes
+vinculam produção e ativação: se y = 0, então x = 0; se y = 1, é preciso produzir pelo menos E e
+no máximo M .
+No protótipo, Mcg = Capg é um limite superior válido. Um número enorme sem necessidade pode
+enfraquecer a relaxação. Amaral usa BigM e omite t de y em algumas equações, embora a variável
+seja deﬁnida por período. Aqui o índice é mantido consistentemente.
+Exemplo: lote mínimo 40, capacidade 100. Com y = 1, produzir 25 é proibido. Com y = 0,
+produzir 40 também é proibido. Com y = 0,5 em uma relaxação de RF, os limites tornam-se 20
+e 50: isso é uma construção auxiliar, não uma preparação física fracionária aceitável na solução
+ﬁnal.
+
+5.2    Balanço de estoque
+Deﬁna qcgt como todo o volume de c que sai de g em t:
+                                                         ∑
+                                                                            tu
+                                      qcgt =                               αcgmos .
+                                               m,o,s,u:(c,g,m,o,s,t,u)∈A
+
+O estoque obedece a:
+                                   Icgt = Icg,t−1 + xcgt − qcgt ,           Icg0 = 0.                            (4)
+O estoque ﬁnal é o estoque anterior, mais produção, menos saídas. Como I ≥ 0, não se pode
+despachar mais do que está disponível. Para t = 1, o balanço reduz-se a Icg1 = xcg1 − qcg1 .
+Exemplo: estoque anterior 20, produção 40 e saída 60 resultam em estoque zero. Saída 70
+produziria estoque negativo e seria inviável.
+
+Para lembrar. A janela limita a data de atendimento da demanda, mas o balanço permite pro-
+duzir antecipadamente. O custo de estoque decide se antecipar vale a pena, junto com capacidade
+e demais restrições.
+Base de leitura: Amaral, equações (3.2)–(3.6), pp. 38–39. No guia, q é apenas uma abreviação de soma,
+não uma variável adicional necessária.
+
+
+
+
+                                                           5
+Guia pessoal do pré-projeto                                                                        Modelo e métodos
+
+
+6     Restrições de demanda, prazo e serviço
+6.1    Quanto atender e quando entregar
+A demanda escolhida deve respeitar:
+                                               ∑
+                                    Qcmu ≤          νcmsu ≤ Dcmu              ∀c, m, u.                         (5)
+                                                s
+
+Se Q = D = 80, as 80 unidades são obrigatórias. Se Q = 60 e D = 80, o volume atendido pode ser
+escolhido nesse intervalo. Isso explica por que receita e custo precisam ser avaliados conjuntamente.
+A ligação publicada entre demanda atendida e entrega é agregada por serviço:
+                                      ∑                            ∑
+                                                         tu
+                                                        αcgmos =           νcmsu      ∀c, m, u.                 (6)
+                          g,o,s,t:(c,g,m,o,s,t,u)∈A                s
+
+
+Todo atendimento escolhido para a demanda de origem u precisa ter um ﬂuxo correspondente. As
+janelas já estão incorporadas em A: u ≤ t ≤ min(H, u + rc ).
+
+6.2    Quanto precisa ser pontual
+Como o atendimento antecipado é proibido, pontual signiﬁca t = u:
+                                     ∑                             ∑
+                                                     uu
+                                                    αcgmos ≥K              νcmsu       ∀c, m, u.                (7)
+                         g,o,s:(c,g,m,o,s,u,u)∈A                       s
+
+
+Para atendimento de 100 e K = 0,9, pelo menos 90 unidades devem ser pontuais. No máximo 10
+podem ser postergadas, sempre dentro da janela. A equação de Amaral impõe uma fração mínima
+pontual; uma frase do texto a descreve de modo ambíguo como percentual não atendido no prazo.
+Aqui seguimos o sentido matemático da desigualdade.
+
+6.3    Por que o código liga também por serviço
+O protótipo substitui a ligação agregada por:
+                                       ∑
+                                                         tu
+                                                        αcgmos = νcmsu             ∀c, m, s, u.                 (8)
+                              g,o,t:(c,g,m,o,s,t,u)∈A
+
+Isso impede reconhecer receita de um serviço caro e executar a entrega por outro mais barato. A
+soma dessas igualdades implica (6), mas a recíproca não vale. Portanto, trata-se de fortaleci-
+mento documentado do protótipo, e não de transcrição literal da equação publicada. Base de
+leitura: Amaral, (3.9), (3.11), (3.13) e (3.14), pp. 39–40; código local, model.py, construção das restrições
+de demanda.
+
+
+
+
+                                                             6
+Guia pessoal do pré-projeto                                                                                  Modelo e métodos
+
+
+7    Operadores logísticos e leitura das equações originais
+Deﬁna o volume atendido pelo operador o na região m em t:
+                                                             ∑
+                                                                                tu
+                                        Lomt =                                 αcgmos .
+                                                   c,g,s,u:(c,g,m,o,s,t,u)∈A
+
+O modelo publicado exige:
+                            ∑
+                                   λomt ≥ Fm                                              ∀m, t,                          (9)
+                              o
+                                   Lomt ≥ VOm λomt                                        ∀o, m, t.                      (10)
+
+A primeira condição diversiﬁca a contratação: deve haver ao menos Fm operadores ativos. A
+segunda exige volume mínimo para cada operador ativado. Se o dia não comporta o volume
+mínimo exigido, essas regras podem tornar a instância inviável.
+O que falta na ligação inferior isolada? Se λ = 0, a desigualdade apenas diz L ≥ 0; não
+impede que um operador inativo carregue volume. Por isso, o protótipo acrescenta:
+                                                                               ∑
+                                  Lomt ≤ Bmt λomt ,         Bmt =                         Dcmu .                         (11)
+                                                                      c,u: u≤t≤u+rc
+
+Esse B é um limite válido calculado a partir das demandas elegíveis no dia. Novamente, é uma
+ligação explícita do código, além da restrição impressa em Amaral.
+
+As restrições cumulativas (3.10) e (3.12)
+O original também compara entregas acumuladas com atendimento acumulado para expressar
+ausência de antecipação e entrega até a janela. Na forma normalizada deste guia, cada ﬂuxo tem
+origem u, só existe dentro de sua janela e deve completar o atendimento dessa origem. Isso torna
+as veriﬁcações cumulativas redundantes: nenhuma unidade pode ser antecipada e cada coorte é
+inteiramente entregue até seu prazo.
+                                          ∑            tu             ∑
+Em notação compacta, se Atu
+                         cm =                   g,o,s αcgmos e Vcmu =  s νcmsu , para todo corte v:
+                    ∑∑                    ∑                 ∑          ∑                      ∑
+                                   cm ≤
+                                  Atu           Vcmu ,                              cm ≥
+                                                                                   Atu              Vcmu .
+                    u≤v t≤v               u≤v               u≤v t≤min(H,v+rc )                u≤v
+
+São consequências da janela e do balanço por coorte, sob a notação adotada. O código não precisa
+adicioná-las separadamente. Base de leitura: Amaral, (3.7)–(3.8), (3.10)–(3.12), pp. 39–40; model.py,
+restrições de operadores.
+
+
+
+
+                                                              7
+Guia pessoal do pré-projeto                                                      Modelo e métodos
+
+
+8    O que vem de Amaral, de Pinto e do protótipo
+Aspecto                       Fontes acadêmicas                  Tratamento neste projeto
+Origem do modelo              Pinto, capítulo 4; Amaral retoma Usar Amaral como guia principal
+                              a formulação na seção 3.3.       e Pinto para origem e comparação.
+Equações                      Índices por vezes inconsistentes Normalizar os índices; não presu-
+                              em produção, estoque, regiões e  mir erro no código original, que
+                              frete.                           não foi consultado.
+Demanda e serviço             Balanço (3.13) agrega serviços.  Balanço adicional por serviço,
+                                                               mais restritivo.
+Ativação de operador          Ligação inferior de volume em Acrescentar ligação superior para
+                              (3.8).                           impedir ﬂuxo com operador ina-
+                                                               tivo.
+Domínios                      Produção, estoque e atendimento Manter esses domínios, sem im-
+                              inteiros; ﬂuxo contínuo.         por integralidade ao ﬂuxo silenci-
+                                                               osamente.
+Métodos                       RF e FO; partições por períodos, Implementação independente em
+                              cartões e gráﬁcas; Gurobi.       Python, SciPy/HiGHS.
+Controle por LLM              Não é contribuição implementada Extensão proposta pelo pré-
+                              na dissertação de Amaral.        projeto; ainda sem API automá-
+                                                               tica.
+
+Formulação consolidada do protótipo
+O modelo implementado reúne a função objetivo (1), capacidade (2), lotes (3), estoque (4), limites
+de demanda (5), balanço por serviço (8), pontualidade (7), número mínimo de operadores (9),
+volumes (10) e (11), domínios e ﬂuxos limitados a A.
+As diferenças de solver, dados e restrições impedem apresentar nossos experimentos como repro-
+dução exata dos resultados de Amaral. São experimentos de uma implementação independente
+inspirada nas fontes.
+
+Para lembrar. Não é necessário escolher entre citar Pinto ou Amaral: Pinto sustenta a origem
+da formulação; Amaral sustenta sua retomada e o estudo de RF/FO. O guia prioriza Amaral para
+facilitar sua leitura pessoal.
+
+
+
+
+                                                  8
+Guia pessoal do pré-projeto                                                           Modelo e métodos
+
+
+9     Relax-and-Fix: construir uma solução
+Base de leitura: Amaral, seção 4.1, pp. 41–43; algoritmo 1. Implementação local: heuristics.py.
+
+RF divide decisões inteiras em blocos e resolve uma sequência de modelos menores. A ideia é
+adiar parte da diﬁculdade combinatória, permitindo valores fracionários para decisões ainda não
+consolidadas.
+
+Três estados de uma variável
+    • Fixada: tem o valor escolhido anteriormente; não pode mudar nessa sequência de RF.
+    • Inteira livre: o solver escolhe seu valor, respeitando o domínio inteiro ou binário.
+    • Relaxada: a exigência de integralidade é removida temporariamente; uma binária passa a
+      admitir qualquer valor entre 0 e 1.
+
+Exemplo com seis dias e blocos de dois
+
+Etapa    Dias 1–2                        Dias 3–4                        Dias 5–6
+1        Inteiras livres                 Relaxadas                       Relaxadas
+2        Fixadas                         Inteiras livres                 Relaxadas
+3        Fixadas                         Fixadas                         Inteiras livres
+
+Todas as restrições continuam presentes. RF não resolve cada par de dias como uma fábrica isolada:
+estoque, demanda e logística ainda conectam os períodos. As decisões futuras são representadas
+por uma aproximação relaxada.
+
+Procedimento operacional
+    1. Deﬁnir a ordem, a dimensão dos blocos e o orçamento.
+    2. Fixar decisões já consolidadas, liberar inteiramente o bloco atual e relaxar blocos futuros.
+    3. Resolver o subproblema. Se houver candidato válido para ele, registrar e ﬁxar o bloco atual.
+    4. Avançar até cobrir os blocos ou esgotar tempo. Retornar apenas um candidato que passe na
+       veriﬁcação do modelo completo.
+Variante do protótipo: o particionamento atua nas binárias; x, I e ν permanecem inteiras e
+reotimizáveis, e α permanece contínua. Partições por cartões ou gráﬁcas não abrangem natural-
+mente λ, que não possui esses índices; nessas variantes da rotina base, essas ativações permanecem
+inteiras e livres.
+Falha de RF não prova inviabilidade do problema original. Uma ﬁxação inicial pode
+impedir uma solução posterior, ou o solver pode simplesmente não encontrar candidato no tempo.
+Uma solução intermediária com binárias futuras fracionárias também não é solução viável ﬁnal.
+Se alguma etapa já produzir um candidato integral e validado, o código pode preservá-lo antes do
+ﬁm.
+
+
+
+
+                                                    9
+Guia pessoal do pré-projeto                                                            Modelo e métodos
+
+
+10      Fix-and-Optimize: melhorar uma solução
+Base de leitura: Amaral, seção 4.2, pp. 43–44; algoritmo 2. Particionamento: seção 4.3, pp. 44–46.
+
+FO exige uma solução inicial viável. Ele ﬁxa parte das decisões nessa solução e permite que o
+solver reotimize o restante. A região de soluções acessível nesse subproblema é uma vizinhança
+deﬁnida pelas variáveis liberadas.
+
+Exemplo com seis dias
+
+Etapa    Dias 1–2                        Dias 3–4                         Dias 5–6
+1        Binárias livres                 Binárias ﬁxadas                  Binárias ﬁxadas
+2        Binárias ﬁxadas                 Binárias livres                  Binárias ﬁxadas
+3        Binárias ﬁxadas                 Binárias ﬁxadas                  Binárias livres
+
+No protótipo, as quantidades permanecem reotimizáveis em todos os períodos. Fixar binárias fora
+do bloco não equivale a congelar todo o plano fora do bloco. Na rotina por períodos, são
+liberadas as ativações de produção e de operadores associadas aos dias selecionados.
+
+Por que mudar o bloco pode ajudar?
+Suponha que uma melhoria exija alterar simultaneamente uma ativação no dia 2 e outra no dia
+3. Os blocos originais 1–2 e 3–4 nunca liberam as duas juntas. Uma janela deslocada 2–3 pode
+permitir a mudança conjunta; uma janela maior pode permitir ainda mais combinações. Isso é
+uma possibilidade estrutural, não uma garantia de ganho.
+Blocos maiores podem oferecer mais liberdade, mas subproblemas mais difíceis. Sob pouco tempo
+restante, liberar mais variáveis pode piorar a qualidade do candidato encontrado. Essa tensão
+motiva escolher a ação conforme estado e orçamento.
+
+O ciclo de melhoria
+    1. Receber e veriﬁcar a solução inicial.
+    2. Liberar um bloco e ﬁxar as demais binárias pertinentes na melhor solução atual.
+    3. Resolver o subproblema dentro do tempo permitido.
+    4. Aceitar somente uma solução viável com melhoria acima da tolerância; caso contrário, pre-
+       servar a melhor solução.
+    5. Repetir para outros blocos e, na versão iterativa, para novas rodadas.
+RF e FO têm papéis diferentes: RF constrói; FO reﬁna. FO não exige relaxar os blocos não
+selecionados: eles são ﬁxados. Apesar de usar um solver exato em subproblemas, a sequência não
+garante ótimo global, especialmente sob limites de tempo.
+Amaral destacou a combinação RF com blocos de três períodos e FO com cinco em seus testes. Isso
+é um resultado das conﬁgurações estudadas, não um parâmetro universal a adotar sem validação.
+
+
+
+
+                                                   10
+Guia pessoal do pré-projeto                                                          Modelo e métodos
+
+
+11     Estagnação e o lugar da LLM
+11.1    Como detectar ausência de progresso
+No protótipo, o gatilho ocorre após uma rodada completa de FO sem ganho relevante. Se f0 é
+o valor no início da rodada e f1 o valor ao ﬁm:
+
+                              ∆ = f1 − f0 ,    ε = max{εabs , εrel max(1, |f0 |)}.
+
+Há gatilho se ∆ ≤ ε. Os valores padrão do piloto são 10−6 e 10−8 , respectivamente. Rodada
+interrompida por tempo não dispara esse critério. Um subproblema que terminou por tempo pode
+participar de uma rodada completa; portanto, ausência de progresso não certiﬁca ótimo local.
+
+11.2    O que a LLM decide
+Ela escolhe uma ação do catálogo. No código atual, há janelas de períodos de tamanho b e
+b + 1, inclusive deslocadas, e grupos de b cartões. Ações por cartões também liberam ativações de
+operadores. Embora as heurísticas básicas suportem gráﬁcas, esse eixo não faz parte do catálogo
+de recuperação atual.
+Uma ação descreve quais binárias liberar; o solver determina as quantidades e demais decisões
+compatíveis. A LLM não calcula uma solução ﬁnal, não altera a função objetivo, não aprova
+violações e não cria código executável.
+
+11.3    Fluxo proposto de controle
+                               Instância e modelo −→ RF −→ solução viável
+                                                      ↓
+                                    FO iterativo −→ teste de estagnação
+                                      ↓ quando há gatilho e orçamento
+                              Estado + histórico + catálogo −→ seletor LLM
+                                                      ↓
+                       Validar ação −→ solver executa −→ veriﬁcar candidato
+                                                      ↓
+                                 Preservar a melhor solução e continuar FO
+Se RF não obtiver solução viável, isso é falha de construção inicial, não estagnação de FO. Uma
+solução produzida diretamente pelo solver pode iniciar um experimento de recuperação, mas sua
+origem precisa ser declarada. Base de leitura: stagnation.py, funções detect, action_catalog e
+attempt; documentação stagnation.md.
+
+
+
+
+                                                     11
+Guia pessoal do pré-projeto                                                             Modelo e métodos
+
+
+12       Que informação chega à LLM e como ler sua resposta
+Interface atual e evolução planejada
+
+Componente                    Já implementado                        Planejado ou a validar
+Entrada                       Objetivo atual, gatilho, histórico     Orçamento restante explícito na
+                              das tentativas e catálogo com nú-      mensagem, folgas, gargalos e indica-
+                              mero de binárias livres.               dores de restrições ativas.
+Resposta                      Apenas um identiﬁcador de ação         Eventuais parâmetros adicionais,
+                              existente.                             sempre limitados e validados.
+Consulta                      Interface de callback e decisões me-   API ou serviço local automático;
+                              diadas pela conversa.                  versão, tokens, custo e latência re-
+                                                                     gistrados.
+Frequência                    Até uma seleção de recuperação por     Política de chamadas repetidas, in-
+                              ramo do checkpoint.                    tervalo e limite total a deﬁnir.
+Falhas                        Registrar erro, preservar solução e    Timeout de transporte robusto e
+                              continuar FO se houver tempo.          protocolo completo de contingência.
+
+Exemplo de decisão, sem prometer acerto
+Situação hipotética: uma rodada com blocos de dois períodos não melhorou; o histórico mostra
+várias tentativas sem ganho, e a janela 2–3 está disponível. O seletor pode escolher essa janela
+por permitir alterações entre blocos anteriores. A hipótese será testada pelo solver: a justiﬁcativa
+textual não é evidência de que a melhoria exista.
+A saída aceita pelo código tem este formato, desde que o identiﬁcador esteja realmente no catálogo:
+{"action_id": "periods_2_3"}
+Se vier uma ação inexistente, campos extras ou formato incorreto, a seleção é rejeitada. Se o
+candidato violar o modelo ou não melhorar, ele não substitui a melhor solução. Se a resposta
+chegar depois do orçamento, não se inicia nova otimização.
+O histórico permite observar ações tentadas, tempo gasto, qualidade antes/depois, viabilidade
+do candidato e aceitação. Ele pode apoiar uma escolha melhor, mas também ser ruidoso ou
+enviesado pela sequência já executada. Por isso, a contribuição de fornecê-lo será testada por
+ablação.
+Não se pretende explicar o mecanismo interno da LLM por suas respostas em linguagem natural.
+O objeto observável é a relação entre informação fornecida, ação escolhida, custo e efeito posterior
+na busca.
+
+
+
+
+                                                     12
+Guia pessoal do pré-projeto                                                        Modelo e métodos
+
+
+13     Como demonstrar utilidade sem confundir efeitos
+Um ganho depois da consulta não é necessariamente ganho causado pela consulta. A continuação
+normal de FO poderia produzir a mesma melhoria. A comparação deve partir de checkpoints
+equivalentes e oferecer as mesmas ações e informações aos controladores.
+   1. Controles: continuação sem intervenção, regra ﬁxa, escolha aleatória, adaptação convencio-
+      nal e LLM. A regra adaptativa do piloto é simples: ganho por tempo e preferência por ações
+      inéditas; não é um bandit treinado.
+   2. Informação: comparar estado atual com estado e histórico, mantendo modelo, catálogo e
+      demais condições. Alterações de tamanho das mensagens têm custo e precisam ser registra-
+      das.
+   3. Tempo total: incluir construção inicial quando ﬁzer parte da execução comparada, coleta de
+      indicadores, preparação, consulta, tentativas, validação e solver. Em estudos de checkpoint,
+      declarar o que ﬁca fora do orçamento comum.
+   4. Qualidade: medir resultado ﬁnal e trajetória ao longo do tempo, além de viabilidade, falhas,
+      recuperação e custos de inferência. Não comparar apenas número de iterações.
+   5. Independência: separar desenvolvimento, validação e teste. Agregar repetições por instân-
+      cia para não inﬂar o tamanho da amostra.
+
+Margem de melhoria e certiﬁcados
+Um limite superior do solver maior que a solução atual não prova que existe solução viável melhor:
+pode ser apenas um limite frouxo. Para testar recuperação com margem demonstrada, é necessário
+conhecer uma solução viável superior. Essa solução de referência não deve ser revelada ao seletor.
+Um ótimo de subproblema de FO também não é certiﬁcado de ótimo do modelo original. As
+ﬁxações retiram soluções do espaço de busca. A certiﬁcação global exige uma referência válida
+para o modelo completo, com sua tolerância explicitada.
+
+O que os pilotos já permitem aﬁrmar
+O relatório de 26/11/2026 registra 14 instâncias distintas, seis checkpoints de recuperação e quatro
+decisões mediadas pela conversa. Nenhuma vantagem da LLM foi demonstrada. Três checkpoints
+mediados já eram ótimos; no quarto não foi comprovada margem de melhoria. Os pilotos não
+constituem teste formal sob igualdade estrita de tempo total.
+Esses resultados justiﬁcam melhorar o protocolo, não declarar sucesso nem descartar a hipótese
+geral. Um resultado negativo bem delimitado também pode informar quando uma orientação mais
+cara não se justiﬁca.
+
+Para lembrar. A pergunta cientíﬁca não é apenas se a LLM escolhe algo plausível. É se a
+informação e a decisão produzem ganho adicional mensurável, frente a controles fortes, depois de
+contabilizar o custo.
+
+
+
+
+                                                13
+Guia pessoal do pré-projeto                                                       Modelo e métodos
+
+
+14     Mapa de leitura e consulta rápida
+Fontes principais
+Amaral, João Victor Duda do. Métodos de Solução para um Problema de Planejamento da
+Produção e Distribuição de Cartões. Dissertação, ICMC/USP, 2025. Versão revisada consultada
+em arquivo local.
+https://doi.org/10.11606/D.55.2025.tde-29062026-134959
+   • Seção 3.3, pp. 37–40: parâmetros, variáveis, função objetivo e restrições.
+   • Seção 4.1, pp. 41–43: RF e algoritmo 1.
+   • Seção 4.2, pp. 43–44: FO e algoritmo 2.
+   • Seção 4.3, pp. 44–46: partições e orçamento por subproblema.
+   • Seções 5.6.2 e 5.6.4: combinação de RF e FO nos experimentos.
+No PDF local, a página impressa 37 corresponde à página 39 do arquivo. As referências anteriores
+usam a numeração impressa.
+Pinto, Lucas Thomaz Januario. Modelos Matemáticos para Redução de Custos com Manufa-
+tura e Distribuição de Cartões de Crédito. Dissertação, ICMC/USP, 2022; versão revisada consul-
+tada de 2023. Capítulo 4, em particular pp. 53–57.
+https://doi.org/10.11606/D.55.2022.tde-04042023-100559
+
+Arquivos do projeto que sustentam a explicação
+Caminhos relativos à pasta do pré-projeto:
+   • experiments/heuristics/src/model.py: variáveis, restrições e veriﬁcação independente.
+   • experiments/heuristics/src/heuristics.py: RF e FO básicos.
+   • experiments/heuristics/src/stagnation.py: gatilho, catálogo, seleção e recuperação.
+   • experiments/heuristics/docs/model-and-heuristics.md: diferenças de interpretação.
+   • experiments/heuristics/docs/stagnation.md: interface e limitações atuais.
+   • experiments/reports/relatorio-experimentos.md: resultados efetivamente obtidos.
+   • entrega/pre-projeto-entrega.md: proposta cientíﬁca condensada.
+
+Cinco respostas para levar à conversa
+O que otimizamos? Resultado operacional de lotes, estoque e distribuição.
+RF faz o quê? Constrói, relaxando futuro e consolidando decisões.
+FO faz o quê? Reﬁna uma solução viável ao liberar blocos.
+LLM faz o quê? Escolhe uma ação implementada a partir das informações disponíveis.
+O que precisamos demonstrar? Ganho incremental, condições de validade e custo frente aos
+controles, sem presumir superioridade.
+
+
+
+
+                                               14
+

@@ -1,0 +1,79 @@
+[
+  {
+    "arquivo": "fontes/eoh.pdf",
+    "origem": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/liu24bs/liu24bs.pdf",
+    "paginas_pdf": 23,
+    "sha256": "de3051b2c7bc4e334748f5d888f003a2c6caf62e727847adda62a31503664b0e",
+    "data_consulta": "2026-11-28"
+  },
+  {
+    "arquivo": "fontes/reevo.pdf",
+    "origem": "https://papers.neurips.cc/paper_files/paper/2024/file/4ced59d480e07d290b6f29fc8798f195-Paper-Conference.pdf",
+    "paginas_pdf": 38,
+    "sha256": "cc2adab256662b95fe1004712b3bc6baa269f1122853ec872113fa3b4becd22b",
+    "data_consulta": "2026-11-28"
+  },
+  {
+    "arquivo": "fontes/heuragenix.pdf",
+    "origem": "https://arxiv.org/pdf/2506.15196v2",
+    "paginas_pdf": 27,
+    "sha256": "ae0bf3ce82e6968762ad8f2e74dd6dad022d7c0f7076a65f33aeb3fdf44e4d5a",
+    "data_consulta": "2026-11-28"
+  },
+  {
+    "arquivo": "fontes/cipheur.pdf",
+    "origem": "https://arxiv.org/pdf/2610.16158v1",
+    "paginas_pdf": 10,
+    "sha256": "5c36e636f0c107f4d51c2705e3e43768b5cede1d6c3ab256127b09dd0af27e98",
+    "data_consulta": "2026-11-28"
+  },
+  {
+    "arquivo": "fontes/krempser.pdf",
+    "origem": "https://www.cmap.polytechnique.fr/~nikolaus.hansen/proceedings/2012/PPSN/papers/7492/74920378.pdf",
+    "paginas_pdf": 10,
+    "sha256": "403392ccfb37c1cb747c6880bf990c225634fe99b1b6c374ecc20a1f936e5fa9",
+    "data_consulta": "2026-11-28"
+  },
+  {
+    "arquivo": "fontes/raoofi.pdf",
+    "origem": "https://mdpi-res.com/d_attachment/systems/systems-14-01200/article_deploy/systems-14-01200.pdf",
+    "paginas_pdf": 37,
+    "sha256": "713858070ac321c8e3d9558c3eedd80bc1610d5f4b1c4a92a924792783887bcb",
+    "data_consulta": "2026-11-28"
+  },
+  {
+    "arquivo": "fontes/llmlns.pdf",
+    "origem": "https://proceedings.mlr.press/v267/ye25j.html (PDF oficial obtido anteriormente e preservado em /tmp/llm-lns.pdf)",
+    "paginas_pdf": 50,
+    "sha256": "080b9a35ab7ce7a93d5dd827a596620310688f34071d22f703847a2c0cb518e3",
+    "data_consulta": "2026-11-28"
+  },
+  {
+    "arquivo": "fontes/daros.pdf",
+    "origem": "/Users/edupinhata/Documents/ChatGPT/LLM in Optmization/biblioteca_da_ros/00_Revisao_Da_Ros_2026.pdf",
+    "paginas_pdf": 53,
+    "sha256": "d99e5f2fefe98de5bfab89b6ed633ebce1bfbcb75105c7895820ce008bf25a85",
+    "data_consulta": "2026-11-28"
+  },
+  {
+    "arquivo": "fontes/amaral.pdf",
+    "origem": "/Users/edupinhata/Downloads/Joao_Victor_Duda_do_Amaral_ME_revisada.pdf",
+    "paginas_pdf": 97,
+    "sha256": "4823fd09eb061b47ac12cc96d6244ddb4168e11f60d8ad170463e458e31a3f0b",
+    "data_consulta": "2026-11-28"
+  },
+  {
+    "arquivo": "fontes/pinto.pdf",
+    "origem": "/Users/edupinhata/Downloads/Modelos_matemáticos_manufatura_distribuição_cartões_crédito_2023_dissertação_mestrado-icmc-usp.pdf",
+    "paginas_pdf": 83,
+    "sha256": "2615954adf98f03c2d8ec5c30337361b20bfa2ab76b3ebf2a13660b69fb16116",
+    "data_consulta": "2026-11-28"
+  },
+  {
+    "arquivo": "fontes/lhc.pdf",
+    "origem": "/Users/edupinhata/Downloads/LHC-CMOEA_Event-Triggered_LLM-Guided_Hybrid_Co-Evolution_for_Constrained_Multi-Objective_Optimization.pdf",
+    "paginas_pdf": 16,
+    "sha256": "f993a165863603939e2126f76b31fd8840d71f8c4e397d1143e132869835b030",
+    "data_consulta": "2026-11-28"
+  }
+]

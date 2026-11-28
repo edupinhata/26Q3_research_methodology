@@ -1,0 +1,267 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern,microtype,parskip,xcolor,booktabs,longtable,array,amsmath}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{fancyhdr,needspace,enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Cartões e LLM: passo a passo dos experimentos},pdfauthor={Eduardo Pinhata}}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Cartões e LLM --- acompanhamento dos experimentos}
+\fancyhead[R]{\small 26/11/2026}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.06}\emergencystretch=3em
+\setlist{nosep,leftmargin=*}
+\newcommand{\passo}[1]{\Needspace{5\baselineskip}\section{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont Cartões e LLM:\\passo a passo dos experimentos\par}
+\medskip
+{\large Atualização do trabalho para leitura e impressão\par}
+\smallskip
+Eduardo Pinhata \hfill 26 de novembro de 2026
+
+\textbf{Material de acompanhamento.} Este documento reúne o caminho percorrido, as decisões de implementação, os testes e o que aprendemos até agora. Não é a versão final do pré-projeto nem um artigo preparado para submissão.
+
+\textbf{Onde chegamos.} Há um gerador de instâncias, um modelo matemático, duas heurísticas e um mecanismo de detecção de estagnação. Também executamos quatro escolhas de recuperação pelo modelo desta conversa. A passagem da decisão para o Python funcionou; ainda não demonstramos que a LLM melhora a busca. Em três desses quatro casos, descobrimos depois que a solução já era ótima.
+
+\passo{Definir o problema e o papel da LLM}
+
+A ideia é planejar a produção e a distribuição de cartões, decidindo onde produzir, quanto manter em estoque, como entregar e quais demandas atender dentro dos limites permitidos. O modelo considera gráficas, tipos de cartões, regiões, operadores logísticos, serviços e períodos. É preciso respeitar capacidade, lotes mínimos, compatibilidade e prazos.
+
+O objetivo implementado é maximizar a receita menos os custos de produção, estoque, frete e a perda associada ao atraso. Por isso, nas tabelas, \textbf{um valor maior é melhor}. Comparar apenas custos seria inadequado: o volume atendido e a receita também podem mudar.
+
+Pinto fornece a base da modelagem integrada. Amaral retoma esse problema e estuda métodos de solução por decomposição. Sua dissertação, defendida em 2025 e disponibilizada em 2026, tornou-se o antecedente mais direto para os experimentos. A revisão de Da Ros e colaboradores permanece como referência para situar o uso de LLMs em otimização combinatória.
+
+A proposta atual é que a LLM escolha uma ação de recuperação quando a busca parar de melhorar. Ela não produz livremente um plano de cartões nem certifica sua viabilidade. Escolhe entre ações implementadas; o solver calcula o resultado e um verificador confere as restrições.
+
+\passo{Construir um gerador de instâncias}
+
+Como não obtivemos os arquivos originais dos autores, criamos um gerador próprio. São \textbf{dados sintéticos exploratórios}, inspirados nas descrições dos trabalhos, e não uma reprodução dos dados privados da empresa.
+
+A demanda de cada par cartão--região segue uma distribuição normal; valores negativos viram zero e o resultado é arredondado para unidades inteiras. A demanda mínima foi definida como 80\% da máxima, arredondada para cima. O formato geral vem de Pinto, mas as médias, desvios e várias relações entre custos e capacidades foram assumidos explicitamente.
+
+A geração usa sementes e fluxos pseudoaleatórios separados. Isso permite, por exemplo, mudar o atraso permitido sem sortear outra demanda. A rede é reparada para garantir caminhos de atendimento, mas essa conectividade não garante viabilidade conjunta com capacidade, lotes e operadores.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{p{39mm}p{113mm}}
+\toprule
+Elemento & Configuração inicial \\ \midrule
+\endfirsthead
+\toprule
+Elemento & Configuração inicial \\ \midrule
+\endhead
+Demanda & Média entre 10 e 80; desvio entre 20\% e 80\% da média \\
+Receita-base & Entre R\$ 38,50 e R\$ 55,00; fatores 1; 1,07; 1,18 \\
+Capacidade & Aproximadamente 1,25 vez a demanda diária média \\
+Lote mínimo & 10\% da demanda diária média do cartão; mínimo 1 \\
+Atendimento pontual & Pelo menos 90\% do volume aceito \\
+Perda por atraso & 2\% da receita por dia de atraso \\
+Operadores & Mínimo 1 por região/dia, com volume mínimo 1 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+As faixas de produção, estoque e frete e as probabilidades de compatibilidade são hipóteses do experimento. O arquivo do gerador documenta cada uma. Ao longo das etapas, foram utilizadas \textbf{14 instâncias distintas}; algumas foram reutilizadas em diferentes testes. Não devem ser contadas como novas instâncias a cada execução.
+
+\passo{Implementar e conferir o modelo}
+
+A implementação usa Python e o solver aberto HiGHS pela interface do SciPy. Nos primeiros registros, as versões são Python 3.9.6 e SciPy 1.13.1. Não se registraram completamente hardware, threads e carga do sistema; portanto, os tempos servem como observação local, não como referência universal de desempenho.
+
+Produção, estoque e atendimento por serviço são inteiros. Ativação da produção e de operadores são variáveis binárias. Os fluxos de distribuição são contínuos, seguindo o domínio apresentado por Amaral. A função objetivo pode ter casas decimais além dos centavos por causa desses fluxos e das penalidades proporcionais.
+
+Algumas ambiguidades exigiram escolhas: ligamos entrega e receita também por serviço; proibimos fluxo por operador inativo; mantivemos a ativação da produção indexada por período; e criamos apenas fluxos dentro das janelas válidas. Essas decisões tornam o modelo operacionalmente coerente, mas precisam de auditoria antes de alegar equivalência com a formulação ou o código dos autores.
+
+Uma rotina separada recalcula demanda, estoque, capacidade, operadores, integralidade e objetivo sem reutilizar a matriz montada para o solver. Ela verifica a implementação adotada; não prova sua identidade com os trabalhos originais. Foram concluídos 19 testes automatizados: seis do gerador, sete do modelo e heurísticas e seis da extensão de estagnação.
+
+\passo{Combinar as duas heurísticas}
+
+\textbf{Relax-and-Fix (RF) constrói a solução.} Divide as decisões em blocos, mantém as binárias do bloco atual inteiras, relaxa as futuras e fixa progressivamente decisões encontradas. A implementação mantém as quantidades inteiras e reotimizáveis. Uma solução parcial com binárias fracionárias não é apresentada como solução viável do problema completo.
+
+\textbf{Fix-and-Optimize (FO) melhora uma solução existente.} Parte de uma solução viável, fixa as binárias fora do bloco escolhido e libera as demais para reotimização. As quantidades podem se ajustar. Uma nova solução só substitui a anterior quando passa na validação e melhora o objetivo.
+
+Nos testes iniciais, usamos \textbf{RF seguido de FO}. Se RF não encontrava uma solução viável, FO não executava. Separadamente, resolvemos o modelo completo diretamente com o solver para comparação. Não testamos FO começando do zero.
+
+A opção de trabalhar com partições de binárias é uma variante explícita. As descrições e pseudocódigos da dissertação não são inteiramente uniformes quanto a quais variáveis fixar. Além disso, a interface usada não fornece ao solver uma solução inicial completa como \emph{warm start}; a solução existente é preservada na camada Python. Isso ajuda a entender por que alguns subproblemas terminam sem novo candidato, embora exista uma solução viável conhecida.
+
+\passo{Testar primeiro em casos pequenos}
+
+As seis instâncias pequenas têm três gráficas, três cartões, três regiões, três operadores, três serviços e cinco dias. Para cada semente, testamos atraso zero e dois dias. RF e FO receberam até três segundos cada; a resolução direta recebeu até seis. A tolerância relativa do solver foi 0,1\%.
+
+\textbf{Objetivos obtidos, em reais.} P42--0 significa semente 42, atraso zero. Um traço significa ausência de solução, não objetivo zero.
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrr}
+\toprule
+Caso & RF & RF seguido de FO & Direto \\ \midrule
+\endfirsthead
+\toprule
+Caso & RF & RF seguido de FO & Direto \\ \midrule
+\endhead
+P42--0 & 57.924,7300 & 57.925,2300 & 57.914,5100 \\
+P42--2 & 57.937,6114 & 57.937,6114 & 57.937,6114 \\
+P43--0 & 60.412,7000 & 60.412,7000 & 60.412,7000 \\
+P43--2 & 60.413,7298 & 60.413,7298 & 60.413,7298 \\
+P44--0 & --- & --- & --- \\
+P44--2 & 71.281,7323 & 71.315,6473 & 71.315,7121 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+RF encontrou soluções válidas em cinco casos. O sexto, semente 44 sem atraso, foi classificado como inviável também pela resolução direta. FO melhorou dois dos cinco resultados: R\$ 0,50 no caso P42--0 e R\$ 33,9150 no caso P44--2. Nos demais, conservou a solução.
+
+No caso P42--0, a combinação superou o incumbent direto porque o solver havia parado dentro da tolerância; não superou um ótimo certificado com gap zero. Em todos os cinco casos viáveis, a soma dos tempos de RF e FO foi maior que o tempo da chamada direta.
+
+\passo{Aumentar o tamanho e ajustar a configuração}
+
+A primeira ampliação usou quatro gráficas, dez dias e seis ou oito cartões/regiões. Os modelos tinham aproximadamente 22 mil a 40 mil variáveis. RF recebeu dez segundos, divididos entre quatro blocos; FO receberia outros dez, e o direto recebeu vinte.
+
+RF não encontrou solução inteira no primeiro subproblema em nenhum dos quatro casos. A resolução direta encontrou soluções nos dois casos de seis cartões/regiões. Nos dois maiores, terminou por tempo sem solução registrada. \textbf{Não encontrar solução no prazo não demonstra inviabilidade.}
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{p{38mm}rrrp{24mm}}
+\toprule
+Cartões/regiões--semente & RF (s) & Objetivo direto & Direto (s) & Status \\ \midrule
+\endfirsthead
+\toprule
+Cartões/regiões--semente & RF (s) & Objetivo direto & Direto (s) & Status \\ \midrule
+\endhead
+6/6 -- 42 & 3,352 & 687.941,8312 & 12,319 & Tolerância \\
+6/6 -- 43 & 4,363 & 536.347,3180 & 12,999 & Tolerância \\
+8/8 -- 42 & 2,931 & --- & 20,385 & Sem solução \\
+8/8 -- 43 & 2,572 & --- & 20,348 & Sem solução \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Repetimos o caso de seis cartões/regiões, semente 42. Com RF até 30 segundos e blocos de três dias, a primeira partição foi resolvida, mas a segunda esgotou seu tempo. Com RF até 60 segundos e blocos de cinco dias, a solução inicial foi obtida em 10,300 segundos; FO, com teto de 30 segundos, melhorou-a em mais 18,471 segundos.
+
+O objetivo passou de R\$ 687.923,7728 para R\$ 687.941,0000. O tempo somado das heurísticas foi 28,771 segundos; com construção e processamento adicional, 28,957 segundos. A referência direta anterior havia obtido R\$ 687.941,8312 em 12,319 segundos: foi ligeiramente melhor e mais rápida.
+
+Mudamos bloco e orçamento ao mesmo tempo. Logo, essa calibração mostra sensibilidade à configuração, mas não isola o efeito causal de cada mudança. Também não houve uma referência direta de 90 segundos para essa calibração.
+
+\passo{Transformar FO em uma busca iterativa}
+
+A primeira versão fazia apenas uma passagem pelas partições. Para estudar recuperação, implementamos rodadas sucessivas e registramos cada tentativa: partição, tempo, status, viabilidade, objetivo antes/depois e ganho.
+
+O gatilho ocorre quando uma \textbf{rodada completa} não melhora acima de uma tolerância. Usamos o maior valor entre $10^{-6}$ e $10^{-8}$ vezes a escala do objetivo no início da rodada. Se o orçamento termina no meio da rodada, não há gatilho. Porém, uma rodada pode terminar sem progresso porque seus subproblemas esgotaram o tempo; portanto, estagnação operacional não significa ótimo local.
+
+O catálogo permite deslocar uma janela de períodos, ampliá-la ou liberar grupos de cartões. A seleção acontece uma vez; depois, o FO convencional continua pelo orçamento restante. A resposta precisa conter um identificador válido. Respostas inválidas, falhas ou candidatos piores não destroem a melhor solução viável.
+
+Antes de envolver a conversa, comparamos três políticas no mesmo checkpoint: continuação sem intervenção, seleção aleatória e uma regra adaptativa simples. Essa regra usa ganho por tempo e prefere ações inéditas e blocos maiores; não é um bandit treinado. O histórico inicial só explora períodos, o que limita a informação disponível sobre outros tipos de ação.
+
+Nos dois checkpoints convencionais, com até dois segundos por ramo, a seleção aleatória e a adaptativa melhoraram o caso pequeno em R\$ 0,0648. No maior, a adaptativa melhorou R\$ 0,83; as outras não produziram melhora significativa. São ganhos pequenos e uma evidência de funcionamento, não de superioridade estatística.
+
+\passo{Usar o modelo desta conversa como seletor}
+
+Não havia uma API ou modelo local configurado. Fizemos, então, um piloto intermediado: o Python salvou o resumo da busca; o assistente leu o histórico e o catálogo; uma ação foi registrada em arquivo; o Python validou e executou essa escolha.
+
+Isso foi uma decisão real pelo modelo da conversa, \textbf{não uma integração automática}. Não temos o identificador exato do snapshot, contagem de tokens ou custo monetário. O tempo externo inclui comunicação com ferramentas e orquestração, e não apenas inferência.
+
+Na semente 45, com quatro cartões/regiões e seis dias, escolhemos os períodos 2--3, cruzando uma fronteira entre blocos anteriores sem ampliar o número de binárias livres. As quatro políticas partiram do mesmo estado e receberam três segundos de otimização após a escolha. Nenhuma melhorou. A resolução direta posterior mostrou objetivo e limite superior iguais: a solução de R\$ 207.193,7772 já era ótima, dentro da precisão numérica.
+
+O ramo da conversa consumiu cerca de 12,16 segundos na etapa externa e 3,01 segundos na recuperação. Os outros consumiram aproximadamente três segundos. O teto de otimização foi igual, mas \textbf{o tempo global não foi equalizado}. Não se pode usar esse piloto como demonstração de eficiência comparativa.
+
+Repetimos com sementes 46, 47 e 48, cinco cartões/regiões e oito dias. As decisões foram registradas em lote antes de qualquer comparador ou referência posterior: períodos 2--3 no caso 46 e 4--5 nos casos 47 e 48. Cada escolha tentou explorar uma fronteira nova mantendo o tamanho do subproblema. No caso 46, RF não produziu a inicial e utilizou-se o fallback direto explicitamente registrado.
+
+Novamente, nenhuma das quatro políticas produziu melhora significativa. A referência posterior confirmou ótimo nos casos 47 e 48. No caso 46, encontrou o mesmo incumbent e um limite superior aproximadamente R\$ 3,21 acima. Esse intervalo não comprova que exista uma solução melhor.
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrp{35mm}}
+\toprule
+Semente & Objetivo no gatilho & Limite superior posterior & Diagnóstico \\ \midrule
+\endfirsthead
+\toprule
+Semente & Objetivo no gatilho & Limite superior posterior & Diagnóstico \\ \midrule
+\endhead
+45 & 207.193,7772 & 207.193,7772 & Ótimo numérico \\
+46 & 343.817,3118 & 343.820,5217 & Limite de tempo \\
+47 & 320.585,4685 & 320.585,4685 & Ótimo numérico \\
+48 & 389.882,3500 & 389.882,3500 & Ótimo numérico \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Os intervalos externos das escolhas 46--48 foram cerca de 19,85 segundos e se sobrepõem: pertencem ao mesmo lote. Não devem ser somados como três tempos independentes de inferência. A espera posterior entre registro e execução de cada ramo não integra esses números.
+
+\passo{Entender o que os resultados permitem concluir}
+
+O mecanismo completo funcionou: construir uma solução, detectar ausência de progresso, apresentar um catálogo, receber uma escolha externa, executá-la e verificar a solução. Todas as 22 saídas dos ramos de recuperação passaram na validação. Nenhum caso negativo foi removido.
+
+Mas \textbf{ainda não há evidência de que a LLM destrave a busca}. Nos quatro casos mediados pela conversa, três checkpoints já eram ótimos; no quarto não foi demonstrada margem de melhoria. Uma política não pode melhorar uma solução que já é ótima. A ausência de ganho nesses casos não invalida a hipótese geral, mas também não a sustenta.
+
+Há outro obstáculo: algumas tentativas não conseguem produzir um novo candidato no tempo disponível. Esse é um problema de orçamento e resolução de subproblemas, diferente de estar preso em uma vizinhança sem melhorias. A falta de warm start na interface atual também merece investigação.
+
+Os testes são exploratórios: poucas instâncias, sem repetições controladas suficientes, parâmetros sintéticos, calibrações escolhidas depois de observar resultados e tempo global desigual nos pilotos mediados. A validação da implementação não substitui a revisão das interpretações do modelo. A familiaridade do assistente com pilotos anteriores também impede tratar as escolhas como avaliação cega.
+
+\passo{Preparar a próxima etapa}
+
+O próximo passo é construir uma coleção de validação em que haja \textbf{soluções viáveis melhores conhecidas} para alguns checkpoints. Um limite superior folgado não basta: ele mostra incerteza do certificado, não prova a existência de ganho alcançável.
+
+Essa seleção deve ser definida antes das intervenções. Casos ótimos devem continuar como controles, e os resultados negativos já registrados devem ser preservados. Também precisamos distinguir estagnação por orçamento de ausência de progresso após subproblemas suficientemente explorados.
+
+Depois disso, podemos comparar ações com limites e informações equivalentes, repetir sementes, congelar parâmetros antes do teste e contabilizar toda a duração, inclusive consultas. Para ampliar a escala, será necessária uma interface programática com registro de modelo, prompt, resposta, tokens, latência e custo. Até lá, os pilotos desta conversa são uma forma de verificar o fluxo e formular hipóteses, não de concluir superioridade.
+
+\clearpage
+\appendix
+\passo{Tabela completa das recuperações}
+
+Foram seis checkpoints e 22 ramos: dois checkpoints convencionais, com três políticas cada, e quatro mediados pela conversa, com quatro políticas cada. Isso não equivale a 22 instâncias independentes. A campanha inicial, anterior ao detector, teve dez instâncias e doze execuções, incluindo duas calibrações.
+
+Na tabela, ``base'' é continuação sem intervenção; ``adapt.'' é a regra adaptativa simples. P44 é o checkpoint convencional pequeno e M6 o maior. Os números 45--48 são as novas sementes. O ganho é em reais; resíduos menores que $10^{-8}$ são apresentados como zero. O tempo é apenas o ramo de recuperação, sem a etapa externa da conversa.
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lp{29mm}p{38mm}rr}
+\toprule
+Caso & Política & Ação & Ganho (R\$) & Tempo (s) \\ \midrule
+\endfirsthead
+\toprule
+Caso & Política & Ação & Ganho (R\$) & Tempo (s) \\ \midrule
+\endhead
+M6 & Base & --- & 0,0000 & 2,173 \\
+M6 & Aleatória & P 4--5 & 0,0000 & 2,141 \\
+M6 & Adapt. & P 8--10 & 0,8300 & 2,181 \\
+P44 & Base & --- & 0,0000 & 2,011 \\
+P44 & Aleatória & P 2--3 & 0,0648 & 2,002 \\
+P44 & Adapt. & P 3--5 & 0,0648 & 2,001 \\
+45 & Conversa & P 2--3 & 0,0000 & 3,012 \\
+45 & Base & --- & 0,0000 & 3,100 \\
+45 & Aleatória & C 3--4 & 0,0000 & 3,050 \\
+45 & Adapt. & P 4--6 & 0,0000 & 3,027 \\
+46 & Conversa & P 2--3 & 0,0000 & 3,019 \\
+46 & Base & --- & 0,0000 & 3,044 \\
+46 & Aleatória & P 4--5 & 0,0000 & 3,010 \\
+46 & Adapt. & P 6--8 & 0,0000 & 3,132 \\
+47 & Conversa & P 4--5 & 0,0000 & 3,118 \\
+47 & Base & --- & 0,0000 & 3,671 \\
+47 & Aleatória & P 4--5 & 0,0000 & 3,121 \\
+47 & Adapt. & P 6--8 & 0,0000 & 3,134 \\
+48 & Conversa & P 4--5 & 0,0000 & 3,256 \\
+48 & Base & --- & 0,0000 & 3,130 \\
+48 & Aleatória & P 4--5 & 0,0000 & 3,252 \\
+48 & Adapt. & P 6--8 & 0,0000 & 3,002 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\clearpage
+\passo{Onde encontrar os detalhes e as fontes}
+
+A pasta \texttt{experiments} reúne o material. O guia de entrada aponta para o relatório consolidado e os CSVs; a pasta de heurísticas contém modelo, métodos, testes e resultados por etapa. O arquivo \texttt{work.md} continua sendo o rascunho do pré-projeto e não foi substituído por este documento.
+
+Para análise numérica, há duas bases diferentes: \texttt{resultados-consolidados.csv}, com 35 registros método/execução da campanha inicial, e \texttt{recuperacoes-consolidadas.csv}, com os 22 ramos posteriores. Os JSONs preservam soluções, configurações, histórico e referências. Não se devem somar as linhas desses arquivos como se fossem instâncias independentes.
+
+\textbf{Fontes principais consultadas}
+
+Pinto, Lucas Thomaz Januario. \emph{Modelos matemáticos para redução de custos com manufatura e distribuição de cartões de crédito}. Dissertação, USP, 2022; versão revisada consultada de 2023. DOI: \href{https://doi.org/10.11606/D.55.2022.tde-04042023-100559}{10.11606/D.55.2022.tde-04042023-100559}.
+
+Amaral, João Victor Duda do. \emph{Métodos de Solução para um Problema de Planejamento da Produção e Distribuição de Cartões}. Dissertação, USP, 2025; disponibilizada em 2026. DOI: \href{https://doi.org/10.11606/D.55.2025.tde-29062026-134959}{10.11606/D.55.2025.tde-29062026-134959}.
+
+Da Ros, Francesca; Soprano, Michael; Di Gaspero, Luca; Roitero, Kevin. \emph{Large Language Models for Combinatorial Optimization: A Systematic Review}. ACM Computing Surveys, 2026. DOI: \href{https://doi.org/10.1145/3801961}{10.1145/3801961}.
+
+\medskip
+\textit{Este texto foi organizado com assistência de IA a partir dos registros locais. Não houve nova execução de otimização para sua redação. As afirmações numéricas se referem ao modelo implementado e aos pilotos registrados, não aos resultados originais dos autores.}
+\end{document}

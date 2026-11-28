@@ -1,0 +1,236 @@
+AUDITORIA DE RASTREABILIDADE — ESTADO DA ARTE DO PRÉ-PROJETO
+Data: 28/11/2026
+
+ESCOPO E CRITÉRIO
+Conferência dirigida das afirmações da seção 3 nas partes pertinentes do corpo dos textos completos: métodos, algoritmos, resultados e discussão. Não é uma revisão sistemática, uma reprodução dos experimentos nem uma leitura crítica exaustiva de todas as páginas. Nenhuma afirmação científica mantida nesta seção depende exclusivamente de abstract. A auditoria não certifica automaticamente as demais seções do pré-projeto.
+
+“Confirmada” significa que o texto completo descreve o mecanismo ou apresenta o resultado atribuído. Não significa que reproduzimos o código, demonstramos causalidade ou verificamos independentemente os resultados experimentais. “Síntese do projeto” identifica nossa interpretação ou escolha metodológica, não contribuição declarada dos autores.
+
+Arquivos consultados: PDFs preservados em fontes/, com origem, número de páginas e SHA-256 em manifesto-fontes.json. Os nomes curtos abaixo correspondem aos nomes desses arquivos. Páginas PDF são posições a partir de 1. Não confundir essas posições com paginação editorial.
+
+RESULTADO
+11 referências permaneceram, todas com PDF completo disponível e passagens do corpo verificadas. Ropke e Pisinger foi retirado da seção e da lista de referências da entrega: o texto completo não pôde ser obtido; não completamos a verificação por meio de resumos ou citações de terceiros. Isso não significa que o artigo esteja incorreto.
+
+CORREÇÕES MAIS RELEVANTES
+1. EoH e ReEvo: descrições agora rastreadas ao método, não apenas aos resumos.
+2. LLM-LNS: retirada a generalização sobre ausência/frequência de consultas durante a resolução. O texto distingue evolução e aplicação das estratégias, mas usa “LLM agent” no cálculo de escores; essa redação não sustenta uma conclusão categórica sobre chamadas de inferência.
+3. HeurAgenix: explicitação de que a LLM filtra candidatas e a avaliação por simulações determina a escolha final na seleção descrita na seção 3.2.
+4. Raoofi: resultado delimitado a orçamento por iterações, ALNS adaptativo e gap relativo à melhor solução observada, não a ótimo demonstrado ou superioridade sob tempo igual.
+5. Krempser: explicitação do domínio contínuo de avaliação; não apresentar como evidência de desempenho nos cartões.
+6. Pinto: “apresenta uma formulação”, sem reivindicar origem absoluta. A seção 4.1 declara inspiração em Darvish e Coelho (2018).
+7. Lacuna e decisões do projeto: identificadas como síntese e protocolo proposto; não se declara ineditismo comprovado.
+
+MATRIZ DE AFIRMAÇÕES — NA ORDEM DA SEÇÃO REVISADA
+
+A. DA ROS ET AL. (2026) — daros.pdf
+A1. Organização dos usos de LLM nas etapas de formulação, métodos, validação e benchmarking.
+    Confirmada: seção 6.1, subseções 6.1.1–6.1.5; páginas editoriais 272:12–272:14; PDF 12–14. As categorias e suas atividades são discutidas no corpo.
+A2. Geração de código/soluções, ajuste de parâmetros e seleção de algoritmos.
+    Confirmada: seção 6.1.2; editorial 272:13; PDF 13. Não são tratadas como aplicações igualmente frequentes.
+A3. Cobertura até o fim de 2024.
+    Confirmada: seção 5.3.1; editorial 272:8; PDF 8. É o corte declarado da coleta, não a data da publicação.
+A4. Direções de adaptação ao estado e avaliação.
+    Confirmada: seção 7; editoriais 272:23–272:24; PDF 23–24. São propostas futuras da revisão, não prova de que permanecem inéditas em 2026.
+A5. Complementar a revisão com trabalhos posteriores.
+    Síntese do projeto decorrente do corte temporal; não é contribuição atribuída aos autores.
+
+B. EOH — LIU ET AL. (2024) — eoh.pdf
+B1. LLM gera descrição em linguagem natural e código de uma heurística.
+    Confirmada: seções 3.1 e 3.3; página impressa/PDF 3. São os dois componentes da representação, acompanhados de fitness.
+B2. Execução em instâncias, avaliação e seleção para as próximas gerações.
+    Confirmada: seção 3.2; p. 3, passos 1.2–1.4 e 2. As estratégias de geração/modificação aparecem na seção 3.4, p. 4.
+B3. Contribuição metodológica: projeto automático de heurísticas por evolução.
+    Sustentada pelo mecanismo das seções 3.1–3.4, pp. 3–4. Não foi mantida alegação de superioridade universal.
+    Paginação: este PDF do repositório PMLR tem numeração interna 1–24. As páginas 3–4 citadas não são a paginação contínua dos anais. O manifesto fixa o arquivo efetivamente lido.
+
+C. REEVO — YE ET AL. (2024) — reevo.pdf
+C1. Dois papéis de LLM: geração e reflexão.
+    Confirmada: seção 4, p. 3; representação individual como código e inicialização da população.
+C2. Reflexões com base no desempenho relativo orientam cruzamento; reflexões acumuladas orientam mutação.
+    Confirmada: seção 4, p. 4 (Short-term reflection e Crossover), p. 5 (Long-term reflection e Elitist mutation); Figura 1, p. 4. A reflexão é uma saída do modelo, não explicação causal validada por si só.
+C3. Avaliação das heurísticas geradas e projeto automático.
+    Confirmada: seção 3 e abertura da seção 4, p. 3. O desempenho esperado é estimado em um conjunto de instâncias; a geração é avaliada após cruzamento e mutação.
+    Paginação impressa e PDF coincidem: 3–5. Fonte: PDF oficial NeurIPS.
+
+D. LLM-LNS — YE ET AL. (2025) — llmlns.pdf
+D1. Evolução de heurísticas e de prompts em duas camadas.
+    Confirmada: seção 3.1 e subseções 3.1.1–3.1.2, pp. 3–6; Figura 1, p. 4. A camada interna evolui estratégias; a externa evolui prompts usados na geração.
+D2. Avaliar em instâncias menores e aplicar a melhor estratégia em instâncias maiores.
+    Confirmada: seção 3.1.1, p. 4; Apêndice B.1, Algoritmo 1, p. 14, especialmente linhas 16–19 e 32–35.
+D3. Pontuar variáveis, selecionar subconjunto e resolver subproblema com solver.
+    Confirmada: seção 3.2, p. 6, equação (4); Apêndice B.4, Algoritmo 2 e explicação, pp. 18–19.
+D4. Ausência ou frequência de chamadas à LLM durante a resolução.
+    NÃO estabelecida por esta auditoria. O Algoritmo 1 separa treinamento e aplicação da estratégia; a seção 3.2 e o Algoritmo 2 chamam o componente de pontuação de “LLM agent”. Não equiparar automaticamente essa expressão a uma consulta nova ao modelo, nem concluir o contrário. Retirada a generalização anterior; mantida descrição do mecanismo.
+    Paginação interna/PDF: 3–6, 14, 18–19; não são páginas 721xx dos anais.
+
+E. HEURAGENIX — YANG ET AL. (2025), V2 — heuragenix.pdf
+E1. LLM recebe diferenças entre trajetórias/ações e resultados para refinar heurísticas.
+    Confirmada: seção 3.1, pp. 5–7; passos 1–5 e Algoritmo 1, p. 6. As perturbações e avaliações antecedem a formulação da estratégia pela LLM.
+E2. LLM filtra candidatas; simulações estimam valores; escolha final usa os valores estimados.
+    Confirmada: seção 3.2, pp. 7–8, especialmente os três passos na p. 8; Apêndice D, Algoritmo 3, p. 23. A seleção não deve ser descrita como decisão exclusiva da LLM.
+E3. Ajuste de modelo menor para seleção.
+    Confirmada: seção 3.3, pp. 8–11; motivação na p. 8 e treinamento nas seguintes. O texto da entrega menciona a proposta, sem alegar economia garantida em qualquer aplicação.
+    Paginação impressa/PDF coincide. Referência fixada na versão 2, não em versões anteriores ou posteriores.
+
+F. LHC-CMOEA — YI ET AL. (2026) — lhc.pdf
+F1. Intervenção condicional a estado de viabilidade/estagnação e desempenho do conjunto de operadores.
+    Confirmada: seção III-B, p. 124215; III-C e III-D, p. 124216; PDF 5–6. Distinguir condição de disparo, orçamento e intervalo entre chamadas.
+F2. LLM gera código de operadores e alterações nas soluções.
+    Confirmada: seção III-C, p. 124216 (operadores); III-E, p. 124217 (reparo/refinamento por deltas); PDF 6–7.
+F3. Validação, avaliação e ajuste de intervalo por feedback.
+    Confirmada: III-B–III-E, pp. 124215–124217; PDF 5–7. Código de operador passa por verificações antes de registro; candidatos a solução são reavaliados; resultados das chamadas afetam o intervalo.
+F4. Gatilho por estagnação é antecedente do nosso recorte.
+    Síntese comparativa sustentada por III-D, equação (12), p. 124216. Não implica equivalência dos domínios ou protocolos.
+F5. Usar catálogo comum para isolar seleção.
+    Decisão deste projeto; não recomendação atribuída ao artigo.
+    Origem: PDF já disponível em Downloads, também encontrado no Zotero. O acesso web ao PDF falhou, mas não foi necessário depender do HTML indexado.
+
+G. RAOOFI, MAHEUT E TONELLI (2026) — raoofi.pdf
+G1. Sete blocos de indicadores para supervisão.
+    Confirmada: seção 4.2, pp. 7–10. Incluem progresso, operadores, destruição/reparo, movimento, restrições, contexto e memória.
+G2. LLM retorna ajustes limitados; algoritmo mantém soluções e avaliação.
+    Confirmada: seções 4.3–4.4, pp. 10–11; funcionamento básico em 4.1, pp. 6–7. O esquema de saída não contém rotas e o validador limita ações.
+G3. Orçamento de 1000 iterações, menor gap médio que ALNS adaptativo e maior tempo.
+    Confirmada: 5.1, p. 12; 5.3, pp. 15–16, Tabela 5; 5.4, p. 17. Médias: gap 0,18% versus 2,93%; tempo 979 s versus 238 s. Não demonstra vantagem sob tempo igual.
+G4. Gap relativo à melhor solução comparada, não ótimo comprovado.
+    Confirmada: seção 5.3, p. 15, explicação da referência.
+G5. Comparação futura sob tempo total equivalente.
+    Decisão do nosso protocolo, motivada pelo custo observado; não resultado do artigo.
+    Paginação impressa/PDF: 1–37. Fonte: PDF integral do domínio de arquivos do editor MDPI.
+
+H. CIPHEUR — CHENG ET AL. (2026), V1 — cipheur.pdf
+H1. Unidade de decisão reúne alvo estrutural, intervenção e recuperação.
+    Confirmada: seção 3.2, p. PDF 4; equações (4)–(5). O feedback por intervalo aparece em 3.3, p. 4.
+H2. Modo offline gera código; modo online recebe contexto e escolhe unidade registrada.
+    Confirmada: seção 3.4, pp. PDF 4–5; equações (8) e (10), Figura 4. A resposta online determina uma identificação validada; não é código livre.
+H3. Busca continua durante inferência assíncrona.
+    Confirmada: seção 3.5, p. PDF 5; Algoritmo 1, linhas 23–24 e 33.
+H4. Consultas síncronas no nosso projeto.
+    Decisão do protocolo, não conclusão de CIPHEUR.
+    Atenção à versão: PDF obtido pelo endereço arXiv/2610.16158v1. O cabeçalho usa formatação AAMAS 2027; isso, isoladamente, não confirma publicação nos anais. Mantido como preprint de 2026. Para este arquivo, as citações usam posição PDF, sem inventar paginação editorial.
+
+I. PINTO (2022) — pinto.pdf
+I1. Formulação integrada de produção/distribuição com horizonte por períodos, estoque e janelas.
+    Confirmada: capítulo 4, seção 4.1, pp. impressas 53–57; PDF 55–59. Formulação e interpretação das restrições no corpo.
+I2. Autoria/origem da formulação.
+    Redação limitada a “apresenta uma formulação”. Na p. 53, Pinto informa que o modelo é baseado em Darvish e Coelho (2018); não declarar que toda a ideia se origina em Pinto.
+    Versão revisada local de 2023 da dissertação citada como 2022. Numeração PDF = impressa + 2 nessas páginas.
+
+J. AMARAL (2025) — amaral.pdf
+J1. Retoma o modelo do trabalho de Pinto.
+    Confirmada: seção 3.3, p. 37; PDF 39. Amaral cita “Pinto e Santos (2022)”; a entrega referencia a dissertação de Pinto, cujo modelo foi conferido diretamente.
+J2. RF e FO.
+    Confirmada: seções 4.1–4.2, pp. 41–44; PDF 43–46; Algoritmos 1–2.
+J3. Partições por períodos, cartões e gráficas.
+    Confirmada: seção 4.3 e subseções 4.3.1–4.3.3, pp. 44–47; PDF 46–49. A subseção por gráficas chega à p. 47, portanto a referência genérica “até p. 46” não cobre tudo.
+J4. Ausência de LLM nos mecanismos citados.
+    Delimitação dos métodos descritos nessas seções, não alegação sobre toda a literatura da área.
+    Versão revisada local. Numeração PDF = impressa + 2 nessas páginas.
+
+K. KREMPSER, FIALHO E BARBOSA (2012) — krempser.pdf
+K1. Seleção adaptativa a partir do desempenho e atribuição de crédito.
+    Confirmada: seção 2.3, pp. editoriais 381–382; PDF 4–5. Descreve Adaptive Pursuit e AUC-Bandit.
+K2. Selecionar entre GA e DE e entre seus operadores.
+    Confirmada: seção 3, pp. 382–383; PDF 5–6; Algoritmo 2.
+K3. Avaliação em otimização contínua.
+    Confirmada: seção 4, p. 383; PDF 6; benchmark BBOB de 24 funções sem ruído. O método é antecedente para desenho de comparadores, não evidência de eficácia no domínio de cartões.
+
+L. ROPKE E PISINGER (2006) — PENDÊNCIA, EXCLUÍDO DA ENTREGA AUDITADA
+A afirmação anterior era que a frequência de uso de heurísticas de remoção/inserção se adapta ao desempenho. Embora conste de resumos e de artigos posteriores, esta auditoria não obteve o texto completo primário.
+Tentativas: PDF INFORMS (HTTP 403); manuscrito institucional DTU (HTTP 403, inclusive endpoints de arquivos); página de publicações do autor (timeout). Não foi usada numeração de páginas inferida do intervalo editorial 455–472.
+A referência e a afirmação foram retiradas da entrega, que permanece com 11 referências. Reintroduzir somente depois de conferir o texto integral e sua paginação.
+
+M. SÍNTESE FINAL DO PRÉ-PROJETO
+M1. Geração, seleção e supervisão já possuem antecedentes: síntese comparativa de B–H.
+M2. Avaliar estado/histórico sob tempo total equivalente: proposta do projeto, não contribuição atribuída a um artigo nem lacuna inédita demonstrada.
+M3. Necessidade de isolar efeitos e delimitar condições: compromisso metodológico futuro. Nenhum dos artigos comprova antecipadamente o resultado em cartões.
+
+LIMITES REMANESCENTES
+- A rastreabilidade foi verificada contra os PDFs preservados. Alterações futuras de versões exigem nova conferência.
+- Não reproduzimos experimentos nem auditamos integralmente os códigos dos autores.
+- A novidade científica do recorte requer levantamento específico adicional; esta auditoria não estabelece ausência de trabalhos semelhantes.
+- As citações de páginas curtas na entrega remetem ao detalhamento acima para distinguir paginação interna, editorial e posição PDF.
+
+
+LOCALIZADORES RETIRADOS DA ENTREGA EM 28/11/2026
+Para simplificar a leitura, a entrega passou a usar apenas citações numéricas. A matriz acima permanece válida. Segue a seção anterior à simplificação como registro exato dos localizadores e das afirmações correspondentes (sintaxe LaTeX):
+
+\section{Estado da arte e trabalhos relacionados}
+
+Da Ros et al.~\cite[seções 5.3.1, 6.1 e 7, pp. 272:8, 272:12--14 e 272:23--24]{daros} organizam os usos de LLMs na formulação de problemas, nos métodos de solução, na validação e no benchmarking. Entre os métodos, distinguem geração de código e soluções, ajuste de parâmetros e seleção de algoritmos. A revisão inclui estudos até o final de 2024 e propõe investigar adaptação ao estado da busca e protocolos de avaliação; trabalhos posteriores complementam esse panorama.
+
+EoH~\cite[seções 3.1--3.4, pp. 3--4 do PDF]{eoh} utiliza LLMs para gerar descrições de heurísticas e seu código, avaliados em instâncias e selecionados para compor novas gerações. ReEvo~\cite[seção 4, pp. 3--5]{reevo} combina uma LLM geradora de código com uma LLM que compara o desempenho das heurísticas e produz reflexões para orientar cruzamento e mutação. A contribuição metodológica desses trabalhos está no projeto automático de heurísticas por geração, avaliação e evolução, e não em uma demonstração de superioridade geral das LLMs.
+
+LLM-LNS~\cite[seção 3.1, pp. 3--6; Apêndice B.1, p. 14]{llmlns} utiliza uma LLM para evoluir estratégias de seleção de vizinhanças e os prompts empregados para gerá-las. As estratégias são avaliadas em instâncias menores e a melhor é utilizada na busca adaptativa em grandes vizinhanças (ALNS) em instâncias maiores. A seleção pontua variáveis, libera um subconjunto e resolve o subproblema com um solver (seção 3.2, p. 6; Apêndice B.4, pp. 18--19). Esse mecanismo fundamenta a geração de estratégias para guiar a busca; não se deduz dele, isoladamente, a frequência de consultas ao modelo durante a resolução.
+
+HeurAgenix~\cite[versão 2, seções 3.1--3.3, pp. 5--9]{heuragenix}, consultado como preprint, combina evolução e seleção de heurísticas. Na evolução, a LLM recebe comparações entre trajetórias e resultados para propor refinamentos. Na seleção, filtra candidatas conforme o estado; simulações de continuações estimam o desempenho e determinam a escolha final. O trabalho também propõe ajustar um modelo menor para seleção. Assim, a orientação por LLM é combinada com avaliação computacional, não sendo a LLM a única responsável pela escolha executada.
+
+LHC-CMOEA~\cite[seções III-B--III-E, pp. 124215--124217]{lhc} aciona a LLM conforme indicadores de inviabilidade, estagnação e desempenho dos operadores. A LLM propõe alterações de soluções ou código de novos operadores, submetidos a validação e avaliação. O mecanismo integra expansão do conjunto de operadores e ajuste do intervalo entre chamadas por feedback. Esse antecedente mostra que o gatilho por estagnação já foi explorado; nosso catálogo comum é uma escolha experimental para separar seleção de ações e geração de operadores.
+
+Raoofi, Maheut e Tonelli~\cite[seções 4.2--4.4, pp. 7--11]{raoofi} estruturam sete blocos de indicadores para uma LLM ajustar parâmetros de ALNS, como intensidade de remoção, ênfase nos operadores e temperatura de aceitação. O algoritmo mantém a construção e a avaliação das soluções. Sob orçamento de 1000 iterações, relatam menor gap médio para a versão supervisionada que para ALNS adaptativo, mas maior tempo de execução (seções 5.1, 5.3--5.4, pp. 12, 15--17). O gap usa a melhor solução do conjunto comparado, não um ótimo comprovado. Esses resultados motivam, neste projeto, contabilizar o tempo total da orientação.
+
+CIPHEUR~\cite[versão 1, seções 3.2--3.5, pp. 4--5 do PDF]{cipheur}, consultado como preprint, define unidades que combinam alvo estrutural, intervenção e recuperação em grafos de conflitos. Em um modo, a LLM gera previamente código de controle; em outro, recebe indicadores, histórico e alternativas e devolve a identificação de uma unidade registrada. A busca continua durante a consulta assíncrona. O método oferece uma interface comum aos dois modos; nossa opção inicial por consultas síncronas é uma decisão de protocolo, não uma conclusão do artigo.
+
+Sem empregar LLM, Pinto~\cite[seção 4.1, pp. 53--57]{pinto} apresenta uma formulação integrada de produção e distribuição de cartões, retomada por Amaral~\cite[seção 3.3, pp. 37--40]{amaral}. Amaral estuda RF e FO com partições por períodos, cartões e gráficas (seções 4.1--4.3, pp. 41--47). Krempser, Fialho e Barbosa~\cite[seções 2.3--4, pp. 381--383]{krempser} combinam seleção adaptativa de algoritmos genéticos, evolução diferencial e seus operadores, avaliados em otimização contínua. Sua contribuição fundamenta mecanismos de comparação adaptativa, sem demonstrar desempenho no problema de cartões.
+
+Nossa síntese desses antecedentes delimita um recorte candidato: avaliar o efeito das informações de estado e histórico na seleção de ações de recuperação sob tempo total equivalente. Essa formulação é uma proposta deste projeto, não uma lacuna cuja originalidade esteja comprovada pelos artigos. A contribuição dependerá da avaliação controlada e da delimitação das condições em que a informação adicional produz benefício.
+
+
+
+ADENDO — RESULTADOS EXPERIMENTAIS INCORPORADOS EM 28/11/2026
+Método: leitura das seções experimentais dos PDFs completos locais, extração com pdftotext e inspeção visual das tabelas de EoH, ReEvo, LLM-LNS, HeurAgenix, LHC-CMOEA e Amaral. Não foram executados os algoritmos. Localizadores permanecem neste documento; entrega mantém somente citações numéricas. Métricas e resultados de estudos diferentes não são diretamente comparáveis.
+
+1. EoH (eoh.pdf): seção 4.2, PDF/editoriais 6–7, Tabela 1, p. 7. Linha 1k C500: EoH 2,13%, Best Fit 4,50%, FunSearch 6,75%. A métrica é excesso de recipientes em relação ao limite inferior, não percentual de redução de tempo. O conjunto 10k C100 favorece FunSearch (0,33% versus 0,61% de EoH); 5k C100 empata em 0,80%. A entrega ressalva que EoH não venceu todos os conjuntos. A descrição em p. 6 informa cinco instâncias por conjunto e geração com consultas à LLM; não igualar custo de desenvolvimento.
+
+2. ReEvo (reevo.pdf): seção 5.1, Tabela 1, PDF/editorial p. 5. TSP200: KGLS 0,284% e KGLS-ReEvo 0,216%, tempo por instância 2,52 s em ambos. O cabeçalho identifica optimality gap e tempo de execução; nota de rodapé identifica implementação própria para esses dois métodos. O tempo não inclui a evolução prévia da heurística. Não extrapolar para todos os problemas ou para custo total com geração.
+
+3. LLM-LNS (llmlns.pdf): seção 4.2 e 4.2.1, PDF/editoriais pp. 7–8, Tabela 4 p. 8. Melhores valores de objetivo nas oito colunas: SC1/2, MVC1/2 (minimização), MIS1/2 e MIKS1/2 (maximização). Comparadores incluem Random-LNS, ACP, CL-LNS, Gurobi, SCIP, GNN&GBDT e Light-MILPopt, com falhas/incompatibilidades explicitadas na tabela. Texto declara mesmo limite computacional de resolução e 20 iterações prévias de evolução em problemas menores. A entrega não transforma essa declaração em igualdade comprovada de todos os recursos incluindo geração. Não se usam os 30.000 s da legenda como prazo universal de resolução: a legenda os associa à ausência de amostragem de um comparador.
+
+4. HeurAgenix (heuragenix.pdf, v2): seção 4.3, PDF/editoriais pp. 14–15; Tabela 4 p. 14. Na linha pr1002: raw Qwen-7B 9,98 ± 8,4%, GRPO 5,02 ± 2,7%, Ours 1,00 ± 0,3%. O texto de abertura fixa o mesmo conjunto de heurísticas evoluídas. O efeito é do esquema de ajuste do seletor; não é uma ablação de histórico. A definição de gap na seção 4 usa referência ótima ou melhor conhecida. Escolheu-se resultado por instância, não médias agregadas: as médias impressas nas Tabelas 3 e 4 para Ours diferem (0,50% e 0,59%) e não se deve tratá-las como um único número intercambiável. Nenhuma alegação de economia de treinamento foi incluída.
+
+5. LHC-CMOEA (lhc.pdf): seção IV-B, PDF pp. 8–9 / editoriais 124218–124219; Tabela 2 na p. 124218. Dez execuções independentes por problema. Melhor HV médio em DASCMOP1–4, 6, 7 e 9 (sete de nove); MTCMO obtém maior HV em DASCMOP5 e 8. Maior média não implica diferença estatisticamente significativa em todos os casos: em DASCMOP6 não há diferença significativa frente a MTCMO. A seção também relata desempenho menos uniforme em IGD; por isso a entrega não afirma superioridade em todas as métricas. Hipervolume é indicador do conjunto multiobjetivo, não uma medida da qualidade de uma única solução de cartões.
+
+6. CIPHEUR (cipheur.pdf, v1): seção 4.1 e 4.2, PDF p. 6; Tabela 1 p. 7. Campanha L002: oito vistas e cinco sementes por vista, limite externo de 900 s, quatro trajetórias e uma thread nativa por resolução na comparação registrada com CHILS. Ganho médio online frente a CHILS: 3.817,583 contact-seconds (0,336%), 40/40 pares positivos. São pares do domínio/contatos avaliados, não 40 problemas independentes ou ganho de tempo. A seção 4.1 explicita computação adicional de inferência; parágrafo Scope na p. 9 informa ausência de comprovantes de tokens para contabilização completa e testes de controle síncrono/transferência online ainda incompletos. O ganho de qualidade não prova vantagem em custo total.
+
+7. Amaral (amaral.pdf): seção 5.6.4, PDF pp. 83–84 / impressas 81–82; Tabela 26 na impressa 81. RF em blocos de três períodos e limite de 1200 s fornece a solução inicial. O texto relata GAP médio inicial 14,58%; RF+FO com blocos de cinco períodos atinge GAP médio 2,37% e tempo médio 2508,33 s na tabela. As conclusões, PDF pp. 89–90 / impressas 87–88, reiteram FO com limite de 2400 s e destacam que três últimas instâncias não obtiveram solução inicial sob RF de 1200 s. A entrega não atribui a redução a igual tempo total, não apresenta os percentuais como redução de custo operacional e reconhece falhas de inicialização. As médias relatadas não devem ser interpretadas como sucesso em todas as instâncias.
+
+8. Krempser (krempser.pdf): seção 4, discussão de Figuras 3 e 4, PDF p. 8 / editorial 385; conclusão, PDF p. 9 / editorial 386. A combinação HH-AUC é comparada com DE e GA usando o mesmo mecanismo AUC de seleção de operadores. Os autores relatam mais instâncias resolvidas pela combinação; conclusão também compara com escolha uniforme. Ensaios BBOB sem ruído, com resultados apresentados em dimensão 20 (seção experimental). Não é evidência em cartões ou uso de LLM.
+
+9. Raoofi: o resultado previamente rastreado nas seções 5.1 e 5.3–5.4, pp. 12 e 15–17, foi preservado: menor gap médio e maior tempo sob orçamento de 1000 iterações. Nenhum novo número foi acrescentado.
+
+Da Ros é revisão sistemática e Pinto fundamenta a formulação do domínio; não foram forçados resultados experimentais de controle por LLM nesses antecedentes. As inserções são evidências selecionadas, não inventário exaustivo dos resultados de cada trabalho.
+
+
+REVISÃO DE CLAREZA DOS RESULTADOS — 28/11/2026
+Os números detalhados continuam no adendo anterior. A entrega foi reescrita para explicitar benefício, comparador e limite de cada resultado, sem ampliar sua generalidade. Registro quantitativo anterior preservado abaixo.
+- EoH: interpretação operacional da Tabela 1: menos recipientes que First Fit e Best Fit nos conjuntos apresentados; supera FunSearch em parte deles, com empate e derrota também registrados. FunSearch é contextualizado como geração/evolução de código por LLM a partir da descrição no corpo do próprio EoH (seção 1 e seção 3), não como nova referência experimental auditada independentemente.
+- ReEvo: permanece limitado à comparação selecionada da Tabela 1, seção 5.1. A descrição KGLS como variante de busca local guiada consta nessa seção. Não se afirma redução universal do tempo.
+- LLM-LNS: melhores objetivos nas configurações da Tabela 4 interpretados como melhor qualidade nesse conjunto; seleção aleatória e solvers identificam os comparadores de maneira acessível. Custo de desenvolvimento permanece fora da conclusão de igualdade temporal.
+- HeurAgenix: a expressão “no caso examinado” remete à instância pr1002 da Tabela 4 já registrada. A evidência é de ajuste do seletor com catálogo comum; não de histórico isolado ou treinamento gratuito.
+- LHC-CMOEA: a maioria se refere aos sete de nove problemas DASCMOP da Tabela 2. Hipervolume considera aproximação/cobertura dos compromissos entre objetivos; não se converte a conclusão em superioridade para toda métrica ou domínio.
+- Raoofi: mesma quantidade de iterações, melhor qualidade média relativa à melhor solução observada, maior duração; nenhuma alegação de ótimo ou vantagem sob tempo igual.
+- CIPHEUR: “ligeiramente melhores” descreve o ganho médio de 0,336% e “todas as execuções pareadas” os 40 pares L002 já rastreados. CHILS é descrito no próprio artigo como método de busca local iterada concorrente (referência 13 e protocolo 4.1). Não se omite a limitação do custo de inferência.
+- Amaral: redução do GAP é traduzida como melhora da qualidade, sem afirmar redução equivalente de custo operacional ou igualdade de processamento.
+- Krempser: explicitação do comparador — algoritmos individuais também têm seleção adaptativa de operadores — preserva a condição das Figuras 3–4.
+
+TEXTO QUANTITATIVO ANTERIOR À SIMPLIFICAÇÃO (LaTeX):
+\section{Estado da arte e trabalhos relacionados}
+
+Da Ros et al.~\cite{daros} organizam os usos de LLMs na formulação de problemas, nos métodos de solução, na validação e no benchmarking. Entre os métodos, distinguem geração de código e soluções, ajuste de parâmetros e seleção de algoritmos. A revisão inclui estudos até o final de 2024 e propõe investigar adaptação ao estado da busca e protocolos de avaliação; trabalhos posteriores complementam esse panorama.
+
+EoH~\cite{eoh} utiliza LLMs para gerar descrições de heurísticas e seu código, avaliados em instâncias e selecionados para compor novas gerações. ReEvo~\cite{reevo} combina uma LLM geradora de código com uma LLM que compara o desempenho das heurísticas e produz reflexões para orientar cruzamento e mutação. No empacotamento online de 1.000 itens com capacidade 500, EoH obteve excesso de recipientes de 2,13\% sobre o limite inferior, contra 4,50\% de Best Fit e 6,75\% de FunSearch; não venceu em todos os conjuntos. No problema do caixeiro-viajante com 200 cidades, KGLS-ReEvo reduziu o gap de 0,284\% para 0,216\% frente ao KGLS, ambos com 2,52 s por instância. Esse tempo refere-se à execução da heurística, não ao custo de gerá-la.
+
+LLM-LNS~\cite{llmlns} utiliza uma LLM para evoluir estratégias de seleção de vizinhanças e os prompts empregados para gerá-las. As estratégias são avaliadas em instâncias menores e a melhor é utilizada na busca adaptativa em grandes vizinhanças (ALNS) em instâncias maiores. A seleção pontua variáveis, libera um subconjunto e resolve o subproblema com um solver. Na avaliação de MILP em larga escala, apresentou os melhores valores de objetivo nas oito configurações reportadas, frente a métodos como Random-LNS, Gurobi e SCIP, sob o mesmo limite de resolução declarado pelos autores. As estratégias foram evoluídas previamente em problemas menores; o resultado não demonstra vantagem sob igualdade do custo total de desenvolvimento e resolução.
+
+HeurAgenix~\cite{heuragenix}, consultado como preprint, combina evolução e seleção de heurísticas. Na evolução, a LLM recebe comparações entre trajetórias de busca --- sequências de decisões e soluções intermediárias --- e seus resultados para propor refinamentos nas heurísticas. Na seleção, filtra candidatas conforme o estado; simulações de continuações estimam o desempenho e determinam a escolha final. O trabalho também propõe ajustar um modelo menor para seleção. Na ablação do seletor Qwen-7B, na instância pr1002 da TSPLIB, o ajuste proposto reduziu o gap reportado de 9,98\% para 1,00\%, mantendo o conjunto de heurísticas disponível. É evidência do benefício do seletor ajustado nesse caso, sem isolar o efeito do histórico ou dispensar o custo de treinamento.
+
+LHC-CMOEA~\cite{lhc} aciona a LLM conforme indicadores de inviabilidade, estagnação e desempenho dos operadores. A LLM propõe alterações de soluções ou código de novos operadores, submetidos a validação e avaliação. O mecanismo integra expansão do conjunto de operadores e ajuste do intervalo entre chamadas por feedback. Nos nove problemas DASCMOP, obteve o maior hipervolume médio, indicador de qualidade do conjunto de soluções multiobjetivo, em sete casos; MTCMO foi melhor nos outros dois. O resultado depende, portanto, do problema e da métrica. Nosso catálogo comum busca separar seleção de ações e geração de operadores.
+
+Raoofi, Maheut e Tonelli~\cite{raoofi} estruturam sete blocos de indicadores para uma LLM ajustar parâmetros de ALNS, como intensidade de remoção, ênfase nos operadores e temperatura de aceitação. O algoritmo mantém a construção e a avaliação das soluções. Sob orçamento de 1000 iterações, relatam menor gap médio para a versão supervisionada que para ALNS adaptativo, mas maior tempo de execução. O gap usa a melhor solução do conjunto comparado, não um ótimo comprovado. Esses resultados motivam, neste projeto, contabilizar o tempo total da orientação.
+
+CIPHEUR~\cite{cipheur}, consultado como preprint, define unidades que combinam alvo estrutural, intervenção e recuperação em grafos de conflitos. Em um modo, a LLM gera previamente código de controle; em outro, recebe indicadores, histórico e alternativas e devolve a identificação de uma unidade registrada. A busca continua durante a consulta assíncrona. Na campanha L002, com limite externo de 900 s, a versão online superou CHILS nos 40 pares de grafo e semente, com ganho médio de 0,336\% no objetivo. Os autores reconhecem contabilização incompleta do custo de inferência; o ganho não equivale a economia computacional comprovada.
+
+Sem empregar LLM, Pinto~\cite{pinto} apresenta uma formulação integrada de produção e distribuição de cartões, retomada por Amaral~\cite{amaral}. Amaral estuda RF e FO com partições por períodos, cartões e gráficas. Na combinação RF seguida de FO com blocos de cinco períodos, relata redução do GAP médio de 14,58\% para 2,37\%, com processamento adicional para refinamento. Em algumas instâncias, RF não encontrou solução inicial no tempo disponível, impedindo a continuação. Krempser, Fialho e Barbosa~\cite{krempser} combinam seleção adaptativa de algoritmos genéticos, evolução diferencial e seus operadores, avaliados em otimização contínua. Nos testes BBOB apresentados, a combinação adaptativa resolveu mais instâncias que os algoritmos isolados com seleção adaptativa de operadores. Isso apoia a inclusão de um comparador adaptativo, sem demonstrar desempenho no problema de cartões.
+
+Nossa síntese desses antecedentes delimita um recorte candidato: avaliar o efeito das informações de estado e histórico na seleção de ações de recuperação sob tempo total equivalente. Essa formulação é uma proposta deste projeto, não uma lacuna cuja originalidade esteja comprovada pelos artigos. A contribuição dependerá da avaliação controlada e da delimitação das condições em que a informação adicional produz benefício.
+

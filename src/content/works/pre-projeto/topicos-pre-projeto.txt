@@ -1,0 +1,7 @@
+1. Resumo
+2. Introdução e motivação
+3. Estado da arte e trabalhos relacionados
+4. Objetivos
+5. Metodologia, plano de trabalho e cronograma
+6. Uso de Inteligência Artificial
+7. Referências

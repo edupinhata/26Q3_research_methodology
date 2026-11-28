@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "task": "Escolha exatamente uma ação para tentar recuperar a melhoria.",
+  "response_schema": {
+    "action_id": "identificador exato do catálogo"
+  },
+  "objective": "maximizar receita menos custos e perda por atraso",
+  "current_objective": 207193.7772,
+  "trigger": {
+    "round": 1,
+    "round_gain": 0.0,
+    "threshold": 0.002071937772,
+    "criterion": "uma_rodada_completa_sem_melhoria_significativa",
+    "elapsed_seconds": 2.0751174589999994
+  },
+  "history": [
+    {
+      "round": 1,
+      "action_id": "periodos_1_2",
+      "axis": "periodos",
+      "entities": [
+        1,
+        2
+      ],
+      "objective_before": 207193.7772,
+      "objective_after": 207193.7772,
+      "gain": 0.0,
+      "candidate_valid": true,
+      "accepted": false,
+      "status": "otimo_tolerancia",
+      "objective": 207193.77719999998,
+      "upper_bound_subproblem": 207193.7772,
+      "seconds": 0.38079424999999967,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "round": 1,
+      "action_id": "periodos_3_4",
+      "axis": "periodos",
+      "entities": [
+        3,
+        4
+      ],
+      "objective_before": 207193.7772,
+      "objective_after": 207193.7772,
+      "gain": 0.0,
+      "candidate_valid": false,
+      "accepted": false,
+      "status": "limite",
+      "objective": null,
+      "upper_bound_subproblem": null,
+      "seconds": 1.008119208,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is At lower/fixed bound)"
+    },
+    {
+      "round": 1,
+      "action_id": "periodos_5_6",
+      "axis": "periodos",
+      "entities": [
+        5,
+        6
+      ],
+      "objective_before": 207193.7772,
+      "objective_after": 207193.7772,
+      "gain": 0.0,
+      "candidate_valid": true,
+      "accepted": false,
+      "status": "otimo_tolerancia",
+      "objective": 207193.77719999998,
+      "upper_bound_subproblem": 207193.7772,
+      "seconds": 0.6693144999999996,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    }
+  ],
+  "actions": [
+    {
+      "id": "periodos_1_2",
+      "axis": "periodos",
+      "entities": [
+        1,
+        2
+      ],
+      "free_binary_count": 44
+    },
+    {
+      "id": "periodos_2_3",
+      "axis": "periodos",
+      "entities": [
+        2,
+        3
+      ],
+      "free_binary_count": 44
+    },
+    {
+      "id": "periodos_3_4",
+      "axis": "periodos",
+      "entities": [
+        3,
+        4
+      ],
+      "free_binary_count": 44
+    },
+    {
+      "id": "periodos_4_5",
+      "axis": "periodos",
+      "entities": [
+        4,
+        5
+      ],
+      "free_binary_count": 44
+    },
+    {
+      "id": "periodos_5_6",
+      "axis": "periodos",
+      "entities": [
+        5,
+        6
+      ],
+      "free_binary_count": 44
+    },
+    {
+      "id": "periodos_1_3",
+      "axis": "periodos",
+      "entities": [
+        1,
+        2,
+        3
+      ],
+      "free_binary_count": 66
+    },
+    {
+      "id": "periodos_2_4",
+      "axis": "periodos",
+      "entities": [
+        2,
+        3,
+        4
+      ],
+      "free_binary_count": 66
+    },
+    {
+      "id": "periodos_3_5",
+      "axis": "periodos",
+      "entities": [
+        3,
+        4,
+        5
+      ],
+      "free_binary_count": 66
+    },
+    {
+      "id": "periodos_4_6",
+      "axis": "periodos",
+      "entities": [
+        4,
+        5,
+        6
+      ],
+      "free_binary_count": 66
+    },
+    {
+      "id": "cartoes_1_2",
+      "axis": "cartoes",
+      "entities": [
+        "C1",
+        "C2"
+      ],
+      "free_binary_count": 102
+    },
+    {
+      "id": "cartoes_3_4",
+      "axis": "cartoes",
+      "entities": [
+        "C3",
+        "C4"
+      ],
+      "free_binary_count": 102
+    }
+  ]
+}

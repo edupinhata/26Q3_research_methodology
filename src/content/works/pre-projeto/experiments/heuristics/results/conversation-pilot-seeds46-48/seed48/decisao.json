@@ -1,0 +1,7 @@
+{
+  "action_id": "periodos_4_5",
+  "justificativa": "O limite do subproblema 3–4 coincide com o incumbent, enquanto 5–6 não retornou candidato. Cruzar a fronteira 4–5 libera decisões conjuntas novas com 48 binárias, em vez de repetir um bloco ou aumentar seu tamanho.",
+  "recorded_unix": 1795696091.1827142,
+  "selector": "assistente_desta_conversa",
+  "context_limitations": "Escolha exploratória em lote; assistente conhece pilotos anteriores. Sem consulta aos resultados futuros destas instâncias."
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "case": "pequena44",
+    "trigger_round": 2,
+    "checkpoint_objective": 71315.64734,
+    "policy": "sem_intervencao",
+    "action": null,
+    "intervention_gain": 0.0,
+    "total_gain": 0.0,
+    "recovered": false,
+    "valid": true,
+    "seconds": 2.01127225
+  },
+  {
+    "case": "pequena44",
+    "trigger_round": 2,
+    "checkpoint_objective": 71315.64734,
+    "policy": "aleatoria",
+    "action": {
+      "action_id": "periodos_2_3"
+    },
+    "intervention_gain": 0.06480000006558839,
+    "total_gain": 0.06480000006558839,
+    "recovered": true,
+    "valid": true,
+    "seconds": 2.0017682499999996
+  },
+  {
+    "case": "pequena44",
+    "trigger_round": 2,
+    "checkpoint_objective": 71315.64734,
+    "policy": "adaptativa",
+    "action": {
+      "action_id": "periodos_3_5"
+    },
+    "intervention_gain": 0.06480000003648456,
+    "total_gain": 0.06480000003648456,
+    "recovered": true,
+    "valid": true,
+    "seconds": 2.0013106670000003
+  },
+  {
+    "case": "maior6_42",
+    "trigger_round": 2,
+    "checkpoint_objective": 687938.8611999997,
+    "policy": "sem_intervencao",
+    "action": null,
+    "intervention_gain": 0.0,
+    "total_gain": 3.4924596548080444e-10,
+    "recovered": false,
+    "valid": true,
+    "seconds": 2.1733875000000005
+  },
+  {
+    "case": "maior6_42",
+    "trigger_round": 2,
+    "checkpoint_objective": 687938.8611999997,
+    "policy": "aleatoria",
+    "action": {
+      "action_id": "periodos_4_5"
+    },
+    "intervention_gain": 0.0,
+    "total_gain": 3.4924596548080444e-10,
+    "recovered": false,
+    "valid": true,
+    "seconds": 2.1413949589999994
+  },
+  {
+    "case": "maior6_42",
+    "trigger_round": 2,
+    "checkpoint_objective": 687938.8611999997,
+    "policy": "adaptativa",
+    "action": {
+      "action_id": "periodos_8_10"
+    },
+    "intervention_gain": 0.8299999999580905,
+    "total_gain": 0.8300000003073364,
+    "recovered": true,
+    "valid": true,
+    "seconds": 2.180972583999999
+  }
+]

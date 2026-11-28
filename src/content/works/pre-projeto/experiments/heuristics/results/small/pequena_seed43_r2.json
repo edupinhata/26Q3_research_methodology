@@ -1,0 +1,5902 @@
+{
+  "instance": "pequena_seed43_r2.json",
+  "sha256": "7afa7001b902b0815877414ae3585197e946db53973bc9b29cc240a4147cb6e2",
+  "implementation": "0.1.0",
+  "python": "3.9.6",
+  "scipy": "1.13.1",
+  "solver": "HiGHS via scipy.optimize.milp",
+  "configuration": {
+    "rf_seconds": 3,
+    "fo_seconds": 3,
+    "axis": "periodos",
+    "rf_block": 3,
+    "fo_block": 2,
+    "passes": 1,
+    "direct_seconds": 6,
+    "mip_rel_gap": 0.001
+  },
+  "model": {
+    "variables": 2640,
+    "constraints": 465,
+    "binary_variables": 85,
+    "build_seconds": 0.005971957999999944
+  },
+  "relax_and_fix": {
+    "method": "relax_and_fix",
+    "status": "viavel",
+    "seconds": 0.41520095800000023,
+    "history": [
+      {
+        "partition": 1,
+        "fixed_binary_count": 0,
+        "relaxed_binary_count": 34,
+        "status": "otimo_tolerancia",
+        "objective": 60414.9856,
+        "upper_bound_subproblem": 60414.9856,
+        "seconds": 0.0745539169999998,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      {
+        "partition": 2,
+        "fixed_binary_count": 51,
+        "relaxed_binary_count": 0,
+        "status": "otimo_tolerancia",
+        "objective": 60413.7298,
+        "upper_bound_subproblem": 60413.7298,
+        "seconds": 0.33065999999999995,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "objective": 60413.7298,
+      "breakdown": {
+        "receita": 85257.84,
+        "producao": 9331.320000000002,
+        "estoque": 25.25,
+        "frete": 15481.179999999997,
+        "atraso": 6.360200000000003
+      }
+    },
+    "solution": [
+      {
+        "key": [
+          "x",
+          "C1",
+          "G1",
+          2
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G1",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G1",
+          3
+        ],
+        "value": 48.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G1",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G1",
+          5
+        ],
+        "value": 17.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G1",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G2",
+          1
+        ],
+        "value": 81.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G2",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G2",
+          3
+        ],
+        "value": 28.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G2",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G2",
+          4
+        ],
+        "value": 117.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G2",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G2",
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G2",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          1
+        ],
+        "value": 22.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          2
+        ],
+        "value": 36.0
+      },
+      {
+        "key": [
+          "I",
+          "C1",
+          "G3",
+          2
+        ],
+        "value": 4.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          3
+        ],
+        "value": 21.0
+      },
+      {
+        "key": [
+          "I",
+          "C1",
+          "G3",
+          3
+        ],
+        "value": 6.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          4
+        ],
+        "value": 17.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          5
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          1
+        ],
+        "value": 36.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          2
+        ],
+        "value": 40.0
+      },
+      {
+        "key": [
+          "I",
+          "C2",
+          "G1",
+          2
+        ],
+        "value": 5.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          3
+        ],
+        "value": 25.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          4
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          5
+        ],
+        "value": 12.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          1
+        ],
+        "value": 73.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          2
+        ],
+        "value": 25.000000000000004
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          3
+        ],
+        "value": 104.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          4
+        ],
+        "value": 108.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          5
+        ],
+        "value": 83.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          1
+        ],
+        "value": 109.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          2
+        ],
+        "value": 70.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          3
+        ],
+        "value": 72.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          4
+        ],
+        "value": 99.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          5
+        ],
+        "value": 116.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          1
+        ],
+        "value": 43.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          2
+        ],
+        "value": 77.0
+      },
+      {
+        "key": [
+          "I",
+          "C3",
+          "G3",
+          2
+        ],
+        "value": 38.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          3
+        ],
+        "value": 13.0
+      },
+      {
+        "key": [
+          "I",
+          "C3",
+          "G3",
+          3
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          4
+        ],
+        "value": 13.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M2",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M2",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M2",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M2",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M2",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 22.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 22.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 16.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 16.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 23.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 23.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M2",
+          "O2",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 28.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 28.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 67.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 48.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M2",
+          "O2",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 57.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M2",
+          "O2",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 57.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 52.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 17.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M2",
+          "O2",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M3",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M3",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 23.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 7.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 16.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M3",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 9.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 9.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M3",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 60.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 60.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M1",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 23.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 20.7
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          1
+        ],
+        "value": 2.3000000000000007
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M1",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M1",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 110.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 108.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          4
+        ],
+        "value": 2.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M1",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 29.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 29.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 30.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 30.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 30.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 30.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 12.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M2",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 7.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 60.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 6.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 52.3
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          2,
+          1
+        ],
+        "value": 1.7000000000000028
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 21.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 21.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 58.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 58.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 27.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 26.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          5,
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 44.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 44.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 43.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 43.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 39.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 39.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 31.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 31.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 33.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 33.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 71.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 71.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 51.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 51.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 72.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 72.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 55.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 55.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 51.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 51.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M3",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 38.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 38.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M3",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M3",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 44.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 44.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M3",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 65.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 65.0
+      }
+    ]
+  },
+  "fix_and_optimize": {
+    "method": "fix_and_optimize",
+    "status": "viavel",
+    "initial_objective": 60413.7298,
+    "seconds": 0.634262042,
+    "history": [
+      {
+        "pass": 1,
+        "partition": 1,
+        "accepted": false,
+        "incumbent_objective": 60413.7298,
+        "status": "otimo_tolerancia",
+        "objective": 60413.7298,
+        "upper_bound_subproblem": 60413.7298,
+        "seconds": 0.04202908300000008,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      {
+        "pass": 1,
+        "partition": 2,
+        "accepted": false,
+        "incumbent_objective": 60413.7298,
+        "status": "otimo_tolerancia",
+        "objective": 60413.7298,
+        "upper_bound_subproblem": 60413.801188161924,
+        "seconds": 0.5501834589999999,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      },
+      {
+        "pass": 1,
+        "partition": 3,
+        "accepted": false,
+        "incumbent_objective": 60413.7298,
+        "status": "otimo_tolerancia",
+        "objective": 60381.669799999996,
+        "upper_bound_subproblem": 60413.7298,
+        "seconds": 0.02670824999999999,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "objective": 60413.7298,
+      "breakdown": {
+        "receita": 85257.84,
+        "producao": 9331.320000000002,
+        "estoque": 25.25,
+        "frete": 15481.179999999997,
+        "atraso": 6.360200000000003
+      }
+    },
+    "solution": [
+      {
+        "key": [
+          "x",
+          "C1",
+          "G1",
+          2
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G1",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G1",
+          3
+        ],
+        "value": 48.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G1",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G1",
+          5
+        ],
+        "value": 17.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G1",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G2",
+          1
+        ],
+        "value": 81.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G2",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G2",
+          3
+        ],
+        "value": 28.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G2",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G2",
+          4
+        ],
+        "value": 117.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G2",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G2",
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G2",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          1
+        ],
+        "value": 22.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          2
+        ],
+        "value": 36.0
+      },
+      {
+        "key": [
+          "I",
+          "C1",
+          "G3",
+          2
+        ],
+        "value": 4.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          3
+        ],
+        "value": 21.0
+      },
+      {
+        "key": [
+          "I",
+          "C1",
+          "G3",
+          3
+        ],
+        "value": 6.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          4
+        ],
+        "value": 17.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          5
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          1
+        ],
+        "value": 36.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          2
+        ],
+        "value": 40.0
+      },
+      {
+        "key": [
+          "I",
+          "C2",
+          "G1",
+          2
+        ],
+        "value": 5.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          3
+        ],
+        "value": 25.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          4
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          5
+        ],
+        "value": 12.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          1
+        ],
+        "value": 73.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          2
+        ],
+        "value": 25.000000000000004
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          3
+        ],
+        "value": 104.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          4
+        ],
+        "value": 108.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          5
+        ],
+        "value": 83.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          1
+        ],
+        "value": 109.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          2
+        ],
+        "value": 70.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          3
+        ],
+        "value": 72.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          4
+        ],
+        "value": 99.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          5
+        ],
+        "value": 116.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          1
+        ],
+        "value": 43.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          2
+        ],
+        "value": 77.0
+      },
+      {
+        "key": [
+          "I",
+          "C3",
+          "G3",
+          2
+        ],
+        "value": 38.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          3
+        ],
+        "value": 13.0
+      },
+      {
+        "key": [
+          "I",
+          "C3",
+          "G3",
+          3
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          4
+        ],
+        "value": 13.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M2",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M2",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M2",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M2",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M2",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 22.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 22.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 16.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 16.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 23.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 23.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M2",
+          "O2",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 28.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 28.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 67.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 48.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M2",
+          "O2",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 57.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M2",
+          "O2",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 57.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 52.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 17.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M2",
+          "O2",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M3",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M3",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 23.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 7.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 16.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M3",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 9.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 9.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M3",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 60.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 60.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M1",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 23.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 20.7
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          1
+        ],
+        "value": 2.3000000000000007
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M1",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M1",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 110.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 108.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          4
+        ],
+        "value": 2.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M1",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 29.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 29.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 30.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 30.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 30.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 30.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 12.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M2",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 7.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 60.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 6.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 52.3
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          2,
+          1
+        ],
+        "value": 1.7000000000000028
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 21.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 21.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 58.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 58.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 27.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 26.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          5,
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 44.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 44.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 43.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 43.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 39.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 39.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 31.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 31.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 33.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 33.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 71.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 71.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 51.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 51.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 72.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 72.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 55.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 55.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 51.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 51.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M3",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 38.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 38.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M3",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M3",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 44.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 44.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M3",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 65.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 65.0
+      }
+    ]
+  },
+  "direct": {
+    "status": "otimo_tolerancia",
+    "objective": 60413.7298,
+    "upper_bound_subproblem": 60413.97646666667,
+    "seconds": 0.24619512499999985,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "objective": 60413.7298,
+      "breakdown": {
+        "receita": 85257.84,
+        "producao": 9331.320000000002,
+        "estoque": 25.249999999999993,
+        "frete": 15481.179999999997,
+        "atraso": 6.360200000000003
+      }
+    },
+    "solution": [
+      {
+        "key": [
+          "x",
+          "C1",
+          "G1",
+          2
+        ],
+        "value": 34.999999999999986
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G1",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G1",
+          3
+        ],
+        "value": 48.000000000000014
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G1",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G1",
+          5
+        ],
+        "value": 17.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G1",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G2",
+          1
+        ],
+        "value": 81.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G2",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G2",
+          3
+        ],
+        "value": 27.999999999999986
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G2",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G2",
+          4
+        ],
+        "value": 117.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G2",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G2",
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G2",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          1
+        ],
+        "value": 22.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          2
+        ],
+        "value": 36.0
+      },
+      {
+        "key": [
+          "I",
+          "C1",
+          "G3",
+          2
+        ],
+        "value": 3.9999999999999822
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          3
+        ],
+        "value": 21.000000000000007
+      },
+      {
+        "key": [
+          "I",
+          "C1",
+          "G3",
+          3
+        ],
+        "value": 5.999999999999988
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          4
+        ],
+        "value": 17.000000000000014
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C1",
+          "G3",
+          5
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "y",
+          "C1",
+          "G3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          1
+        ],
+        "value": 36.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          2
+        ],
+        "value": 40.000000000000014
+      },
+      {
+        "key": [
+          "I",
+          "C2",
+          "G1",
+          2
+        ],
+        "value": 5.000000000000018
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          3
+        ],
+        "value": 24.999999999999982
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          4
+        ],
+        "value": 46.000000000000014
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G1",
+          5
+        ],
+        "value": 12.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G1",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          1
+        ],
+        "value": 73.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          2
+        ],
+        "value": 25.000000000000004
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          3
+        ],
+        "value": 104.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          4
+        ],
+        "value": 107.99999999999999
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C2",
+          "G3",
+          5
+        ],
+        "value": 83.0
+      },
+      {
+        "key": [
+          "y",
+          "C2",
+          "G3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          1
+        ],
+        "value": 109.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          2
+        ],
+        "value": 70.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          3
+        ],
+        "value": 72.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          4
+        ],
+        "value": 99.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G1",
+          5
+        ],
+        "value": 116.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G1",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          1
+        ],
+        "value": 43.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          2
+        ],
+        "value": 77.0
+      },
+      {
+        "key": [
+          "I",
+          "C3",
+          "G3",
+          2
+        ],
+        "value": 38.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          3
+        ],
+        "value": 13.0
+      },
+      {
+        "key": [
+          "I",
+          "C3",
+          "G3",
+          3
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          4
+        ],
+        "value": 13.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "x",
+          "C3",
+          "G3",
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "y",
+          "C3",
+          "G3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M1",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M2",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O1",
+          "M3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M2",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M2",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M2",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M2",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O2",
+          "M3",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          1
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          2
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          3
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          4
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "l",
+          "O3",
+          "M2",
+          5
+        ],
+        "value": 1.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 22.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 22.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 16.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 16.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 23.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 23.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M1",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M2",
+          "O2",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 28.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 28.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 67.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 48.000000000000014
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M2",
+          "O2",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 18.999999999999986
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 57.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M2",
+          "O2",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 57.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M2",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 52.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 17.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M2",
+          "O2",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M3",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M3",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 23.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 6.999999999999982
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 16.000000000000018
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M3",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 9.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 9.0
+      },
+      {
+        "key": [
+          "v",
+          "C1",
+          "M3",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 60.0
+      },
+      {
+        "key": [
+          "a",
+          "C1",
+          "G2",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 60.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M1",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 23.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 20.7
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          1
+        ],
+        "value": 2.3000000000000007
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M1",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 46.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M1",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 110.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 107.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          4
+        ],
+        "value": 3.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M1",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 29.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 29.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 30.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 30.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 30.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 30.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 20.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M2",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 12.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M2",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 7.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 60.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 6.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 52.3
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          2,
+          1
+        ],
+        "value": 1.7000000000000028
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 21.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 21.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 58.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 58.0
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 27.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 26.000000000000014
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 0.9999999999999858
+      },
+      {
+        "key": [
+          "v",
+          "C2",
+          "M3",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 44.0
+      },
+      {
+        "key": [
+          "a",
+          "C2",
+          "G3",
+          "M3",
+          "O2",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 44.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 43.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 43.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 39.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 39.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 31.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 31.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 33.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 33.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M1",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G3",
+          "M1",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 35.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 71.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 71.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 51.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 51.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          3
+        ],
+        "value": 72.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          3,
+          3
+        ],
+        "value": 72.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 55.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 55.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M2",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 51.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M2",
+          "O3",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 51.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M3",
+          "EMERGENCIAL",
+          1
+        ],
+        "value": 38.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          1,
+          1
+        ],
+        "value": 38.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M3",
+          "EMERGENCIAL",
+          2
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          2,
+          2
+        ],
+        "value": 19.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M3",
+          "EMERGENCIAL",
+          4
+        ],
+        "value": 44.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          4,
+          4
+        ],
+        "value": 44.0
+      },
+      {
+        "key": [
+          "v",
+          "C3",
+          "M3",
+          "EMERGENCIAL",
+          5
+        ],
+        "value": 65.0
+      },
+      {
+        "key": [
+          "a",
+          "C3",
+          "G1",
+          "M3",
+          "O1",
+          "EMERGENCIAL",
+          5,
+          5
+        ],
+        "value": 65.0
+      }
+    ]
+  },
+  "total_seconds": 1.3233291669999998
+}
