@@ -1,0 +1,11 @@
+Apresentação do pré-projeto, revisão de 01/12/2026.
+main.tex: fonte Beamer editável, 16:9, dez slides.
+main.pdf: apresentação compilada e exportada.
+roteiro-10-minutos.txt: notas e transições; alvo de 600 segundos, a confirmar em ensaio.
+rastreabilidade-apresentacao.txt: origem da figura, localizadores e distinção entre antecedentes e proposta.
+
+Sequência: problema concreto → RF/FO → antecedentes → lacuna e contribuição → intervenção LLM → efeito do histórico → avaliação controlada → evidência e plano.
+Figura da cadeia adaptada de Amaral (Figura 2, p. 35), que se inspira em Pinto e Santos. Ícones e diagramas redesenhados em TikZ, editáveis e sem dependências de imagens externas.
+Compilar com Tectonic ou XeLaTeX. Estilo segue o uso de exemplos e diagramas da apresentação da Survey.
+O documento de entrega do pré-projeto não foi alterado. Referências completas em ../entrega/bibliografia.bib; auditoria geral preservada.
+IA auxiliou na organização, redação, adaptação gráfica e diagramação desta apresentação. Rever pessoalmente e ensaiar antes da exposição.

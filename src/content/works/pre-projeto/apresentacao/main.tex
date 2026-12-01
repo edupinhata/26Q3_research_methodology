@@ -1,0 +1,239 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage[brazil]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\definecolor{azul}{HTML}{163C50}
+\definecolor{verde}{HTML}{167D8D}
+\setbeamercolor{normal text}{fg=azul,bg=white}
+\setbeamercolor{frametitle}{fg=azul}
+\setbeamercolor{structure}{fg=verde}
+\setbeamercolor{block title}{fg=white,bg=azul}
+\setbeamercolor{block body}{fg=azul,bg=azul!5}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\small Eduardo Pinhata\quad|\quad Pré-projeto\quad\insertframenumber/10\hspace{5mm}\vspace{3mm}}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\newcommand{\fonte}[1]{\vfill{\scriptsize\color{azul!80}Fonte: #1}}
+\tikzset{caixa/.style={draw=verde,rounded corners,align=center,minimum height=1cm,text width=3.7cm,fill=verde!5},seta/.style={-{Stealth},thick,verde}}
+\title{Quando vale consultar uma LLM\newline para orientar uma heurística?}
+\subtitle{Dimensionamento de lotes e distribuição de cartões}
+\author{Eduardo Pinhata}
+\institute{UFABC --- Metodologia de Pesquisa em Ciência da Computação}
+\date{Dezembro de 2026}
+
+% Ícones vetoriais originais; cadeia adaptada de Amaral, Figura 2, p. 35.
+\tikzset{
+ pics/cartao/.style={code={
+  \draw[thick,rounded corners=2pt,fill=white] (-.55,-.32) rectangle (.55,.32);
+  \draw[thick] (-.55,.12)--(.55,.12);
+  \draw (-.38,-.12)--(-.12,-.12);}},
+ pics/fabrica/.style={code={
+  \draw[thick,fill=white] (-.6,-.35)--(-.6,.15)--(-.2,.4)--(-.2,.15)--(.2,.4)--(.2,.15)--(.6,.15)--(.6,-.35)--cycle;
+  \draw[thick] (.36,.15)--(.36,.65)--(.53,.65)--(.53,.15);
+  \foreach \x in {-.4,0,.4} \draw (\x,-.2) rectangle +(0.12,.16);}},
+ pics/caminhao/.style={code={
+  \draw[thick,fill=white] (-.65,-.2) rectangle (.15,.35);
+  \draw[thick,fill=white] (.15,-.2)--(.62,-.2)--(.62,.05)--(.43,.25)--(.15,.25)--cycle;
+  \fill[azul] (-.38,-.23) circle (.11);\fill[azul] (.4,-.23) circle (.11);}},
+ pics/pessoas/.style={code={
+  \foreach \x in {-.4,0,.4} {
+   \draw[thick,fill=white] (\x,.25) circle (.13);
+   \draw[thick,rounded corners=3pt] (\x-.16,-.35)--(\x-.16,-.04)--(\x+.16,-.04)--(\x+.16,-.35);}}}
+}
+\begin{document}
+% 1 --- 30 segundos
+\begin{frame}
+\titlepage
+\end{frame}
+% 2 --- 70 segundos
+\begin{frame}{Cartões: produção e distribuição integradas}
+\centering
+\begin{tikzpicture}
+\foreach \x/\titulo in {0/Pedidos,3.55/Gráficas,7.1/Transporte,10.65/Clientes} {
+ \node[draw=verde!35,fill=verde!4,rounded corners,minimum width=3cm,minimum height=2.15cm] at (\x,0) {};
+ \node[font=\bfseries] at (\x,.73) {\titulo};
+}
+\pic[azul] at (0,.15) {cartao};
+\pic[azul] at (3.55,.08) {fabrica};
+\pic[azul] at (7.1,.15) {caminhao};
+\pic[azul] at (10.65,.12) {pessoas};
+\node[font=\small,align=center] at (0,-.76) {Demanda};
+\node[font=\small,align=center] at (3.55,-.76) {Produzir / estocar};
+\node[font=\small,align=center] at (7.1,-.76) {Operador / serviço};
+\node[font=\small,align=center] at (10.65,-.76) {Região / prazo};
+\foreach \x in {0,3.55,7.1} \draw[seta] (\x+1.5,0)--(\x+2.05,0);
+\node[font=\small,align=center,anchor=north,text width=3.15cm] at (3.55,-1.28) {\textbf{Quanto e quando?}\\Onde produzir?\\Quanto estocar?};
+\node[font=\small,align=center,anchor=north,text width=3.15cm] at (7.1,-1.28) {\textbf{Como distribuir?}\\Qual serviço usar?};
+\node[font=\small,align=center,anchor=north,text width=3.15cm] at (10.65,-1.28) {\textbf{Quando atender?}\\Dentro da janela};
+\end{tikzpicture}
+\raggedright
+\par\medskip
+\textbf{Dimensionar lotes:} quanto produzir e em quais períodos.
+\par\smallskip
+\small Respeitar capacidades, lotes mínimos e prazos.\\
+Maximizar receita menos custos e perdas por atraso.
+\par\medskip
+\fonte{Adaptado de Amaral (2025), Figura 2, p. 35, inspirada em Pinto e Santos (2022).}
+\end{frame}
+% 3 --- 65 segundos
+\begin{frame}{Amaral fornece a base: RF constrói; FO melhora}
+\begin{columns}[T]
+\column{.48\textwidth}
+\begin{block}{Relax-and-Fix (RF)}
+Constrói a solução por blocos.
+\end{block}
+\begin{itemize}
+\item Passado: decisões fixas.
+\item Bloco atual: decisões inteiras.
+\item Futuro: relaxação temporária.
+\end{itemize}
+\column{.48\textwidth}
+\begin{block}{Fix-and-Optimize (FO)}
+Parte de uma solução viável.
+\end{block}
+\begin{itemize}
+\item Libera um bloco para revisão.
+\item Mantém as demais fixações.
+\item Aceita melhorias viáveis.
+\end{itemize}
+\end{columns}
+\medskip
+\textbf{No estudo:} blocos de variáveis binárias; quantidades reotimizáveis. Um solver resolve os subproblemas.
+\par\medskip
+\textbf{Decisão que queremos orientar:} qual bloco revisar quando FO deixa de melhorar?
+\fonte{Amaral (2025), métodos RF/FO; variante operacional e pergunta deste projeto.}
+\end{frame}
+% 4 --- 75 segundos
+\begin{frame}{Da literatura ao recorte: orientar decisões da busca}
+\small
+\textbf{Da Ros et al. (2026):} LLMs podem gerar métodos ou orientar sua aplicação.
+\medskip
+\begin{columns}[T]
+\column{.55\textwidth}
+\textbf{O que os trabalhos mostram}
+\column{.41\textwidth}
+\textbf{Relação com este projeto}
+\end{columns}
+\par\vspace{2mm}
+\begin{columns}[T]
+\column{.55\textwidth}
+\textbf{EoH / ReEvo:} LLMs geram e evoluem código de heurísticas; há ganhos nos testes.
+\column{.41\textwidth}
+Nosso foco é escolher entre ações já implementadas durante a busca.
+\end{columns}
+\par\vspace{2mm}
+\begin{columns}[T]
+\column{.55\textwidth}
+\textbf{CIPHEUR (modo online):} a LLM usa indicadores e histórico para escolher uma intervenção registrada.
+\column{.41\textwidth}
+Seleção por LLM já existe; queremos isolar o efeito da informação.
+\end{columns}
+\par\vspace{2mm}
+\begin{columns}[T]
+\column{.55\textwidth}
+\textbf{Raoofi et al.:} a LLM ajusta a busca; melhora a qualidade média, mas aumenta o tempo, sob igual número de iterações.
+\column{.41\textwidth}
+Comparar sob tempo total igual e testar o valor adicional do histórico.
+\end{columns}
+\fonte{Da Ros et al. (2026); Liu et al. (2024), EoH; Ye et al. (2024), ReEvo; Cheng et al. (2026), CIPHEUR, preprint; Raoofi et al. (2026). Resultados delimitados aos testes de cada artigo.}
+\end{frame}
+% 5 --- 65 segundos
+\begin{frame}{A lacuna escolhida: informação útil a que custo?}
+\textbf{Ponto em aberto em Raoofi:} falta isolar, por ablação, a contribuição dos blocos de informação fornecidos à LLM.
+\begin{block}{Nosso recorte em FO, no problema dos cartões}
+Acrescentar o histórico ao estado da busca melhora a recuperação o suficiente para compensar o tempo da consulta?
+\end{block}
+\textbf{Hipótese:} com margem de melhoria e tempo para intervir, a LLM com histórico supera o controle convencional selecionado na validação.
+\medskip
+\par\textbf{Contribuição esperada:} medir o efeito adicional do histórico e delimitar ganhos, perdas e custos, com ações e orçamento controlados.
+\fonte{Raoofi et al. (2026), limitações da avaliação. O recorte estado/histórico é uma proposta deste projeto; sua originalidade ainda precisa ser estabelecida.}
+\end{frame}
+% 6 --- 65 segundos
+\begin{frame}{Proposta: uma intervenção quando FO estagna}
+\centering
+\begin{tikzpicture}[node distance=7mm and 7mm]
+\node[caixa] (rf) {RF constrói\\solução inicial};
+\node[caixa,right=of rf] (fo) {FO busca melhorias};
+\node[caixa,right=of fo] (cp) {Estagnação\\Salvar checkpoint};
+\node[caixa,below=of cp,fill=azul!12] (llm) {LLM escolhe\\uma ação do catálogo};
+\node[caixa,left=of llm] (exec) {Validar escolha\\Solver executa ação};
+\node[caixa,left=of exec] (fim) {Verificar solução\\FO continua};
+\draw[seta] (rf)--(fo);\draw[seta] (fo)--(cp);\draw[seta] (cp)--(llm);\draw[seta] (llm)--(exec);\draw[seta] (exec)--(fim);
+\end{tikzpicture}
+\medskip
+\raggedright
+\textbf{Uma decisão de recuperação por execução.} RF inicializa a execução-base; os comparadores reutilizam cópias do checkpoint.
+\par\medskip
+\small O fluxo pressupõe RF viável e estagnação detectada; a figura resume o ramo com LLM.
+\end{frame}
+% 7 --- 55 segundos
+\begin{frame}{O histórico é a informação que vamos variar}
+\begin{columns}[T]
+\column{.48\textwidth}
+\begin{block}{Entrada}
+Descrição do problema; estado atual; catálogo de ações; orçamento restante.
+\par\medskip
+\textbf{Com histórico:} tentativas anteriores, tempos e ganhos.
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Saída}
+A identificação de uma ação já implementada.
+\par\medskip
+Exemplos: deslocar uma janela de períodos ou revisar um grupo de cartões.
+\end{block}
+\end{columns}
+\medskip
+\textbf{A LLM escolhe; não gera código nem certifica viabilidade.}\newline
+Resposta inválida ou falha: acionar a política convencional de contingência e contabilizar o custo.
+\end{frame}
+% 8 --- 75 segundos
+\begin{frame}{Como comparar sem favorecer a LLM}
+\begin{columns}[T]
+\column{.48\textwidth}
+\textbf{Cinco estratégias}
+\begin{enumerate}
+\item FO sem intervenção.
+\item Ação fixa.
+\item Escolha aleatória.
+\item Controle adaptativo convencional.
+\item Escolha por LLM.
+\end{enumerate}
+\column{.48\textwidth}
+\textbf{Seis condições experimentais}\par
+\medskip
+Quatro convencionais + LLM com e sem histórico.
+\begin{block}{Controles comuns}
+Mesmo checkpoint e tempo total.\newline
+Catálogo comum às intervenções.\newline
+Sementes pareadas e repetições.
+\end{block}
+\end{columns}
+\medskip
+\textbf{Dois contrastes:} LLM com histórico vs. melhor convencional na validação; LLM com vs. sem histórico.
+\medskip
+\par\small Inferência, tentativas, validação e solver entram no orçamento.
+\end{frame}
+% 9 --- 50 segundos
+\begin{frame}{O que será medido --- e o que os pilotos mostram}
+\textbf{Medida principal:} qualidade final da melhor solução viável.
+\medskip
+\par\textbf{Medidas adicionais:} retomada de melhoria, tempo para recuperar, respostas inválidas, tokens e custo monetário.
+\begin{block}{Pilotos são evidência de preparação, não de vantagem}
+14 instâncias distintas; quatro escolhas mediadas pela conversa.\newline
+Três checkpoints já eram ótimos; no quarto, não se comprovou margem de melhoria. Não houve igualdade estrita de tempo.
+\end{block}
+\textbf{Próximo passo:} validar casos com margem demonstrada antes de avaliar a hipótese.
+\end{frame}
+% 10 --- 50 segundos
+\begin{frame}{Três meses para produzir uma resposta delimitada}
+\begin{description}
+\item[Mês 1] Consolidar modelo e métodos, integrar LLM e fixar o protocolo após pilotos.
+\item[Mês 2] Executar comparações e a ablação do histórico.
+\item[Mês 3] Analisar ganhos e falhas; escrever e disponibilizar materiais.
+\end{description}
+\begin{block}{Resposta que o estudo deve entregar}
+Entender se o histórico ajuda a recuperar a busca e se o benefício compensa o custo --- inclusive se a resposta for negativa.
+\end{block}
+\textbf{Planejamento incremental:} a rápida evolução da IA motiva estudos curtos dentro da agenda de doutorado. Os resultados orientam os próximos passos e a atualização dos modelos e métodos.
+\end{frame}
+\end{document}

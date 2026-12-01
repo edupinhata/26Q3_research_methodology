@@ -1,0 +1,68 @@
+ROTEIRO DE ENSAIO — 10 MINUTOS
+Revisão de 01/12/2026. Dez slides sem animações; soma dos tempos-alvo: 600 segundos. Duração ainda não medida em ensaio. A banca inteira tem 15–20 minutos conforme as instruções da disciplina.
+
+FIO CONDUTOR
+Problema concreto → base RF/FO e decisão de busca → antecedentes → ponto em aberto e contribuição → intervenção proposta → isolamento do histórico → comparação → evidência e plano.
+
+1 | 0:00–0:30 | Pergunta de abertura (30 s)
+“Quero investigar quando compensa consultar uma LLM para orientar uma heurística. O ambiente será o dimensionamento de lotes e a distribuição de cartões.” A apresentação trata de um estudo planejado, não de superioridade já demonstrada.
+Transição: primeiro, quais decisões precisam ser tomadas nesse ambiente?
+
+2 | 0:30–1:40 | Figura do problema (70 s)
+Percorra pedidos, gráficas, transporte e clientes. O desenho adapta a Figura 2 de Amaral e agrupa os canais de pedido; os ícones foram redesenhados em TikZ. Há vários tipos de cartão, gráficas e operadores; o desenho agrupa alternativas e não representa uma única rota obrigatória.
+Dimensionar lotes é decidir quanto produzir e em quais períodos. Também escolhemos gráfica, estoque, operador e serviço, respeitando capacidades, lotes mínimos e janelas de atendimento. Exemplo apenas didático: antecipar a produção pode facilitar a entrega, mas aumenta o estoque; transporte barato pode não atender ao prazo. Maximiza-se receita menos custos e perdas por atraso, não simplesmente minimiza-se frete.
+Minha atuação profissional motiva a escolha; os três meses de estudo usam dados sintéticos e não dependem de acesso a dados reais.
+Transição: como obter e melhorar um plano que combine essas decisões?
+
+3 | 1:40–2:45 | O que herdamos de Amaral (65 s)
+RF constrói por blocos: decisões anteriores fixas, bloco atual inteiro, futuros temporariamente relaxados. Relaxar permite valores fracionários nesses blocos. FO parte de um plano viável e libera parte das decisões para revisão, preservando as demais fixações.
+Use períodos como exemplo de blocos. Na variante prevista, os blocos são binários; quantidades continuam reotimizáveis. Um solver resolve cada subproblema. RF faz vários subproblemas na inicialização, não uma única chamada; pode falhar em obter viabilidade.
+A pergunta no fim do slide faz a ponte: se FO para de melhorar, qual bloco ou ação de recuperação escolher? RF/FO são a base do estudo; a contribuição investigada está na orientação dessa escolha.
+
+4 | 2:45–4:00 | Como as referências levam ao projeto (75 s)
+Da Ros organiza diferentes usos das LLMs. EoH e ReEvo geram/evoluem código; seus ganhos motivam o tema, mas não respondem diretamente ao valor de uma consulta durante a busca. Não comparar os números de experimentos distintos nem afirmar ganhos uniformes.
+CIPHEUR, no modo online, já usa estado e histórico para selecionar intervenções registradas. Portanto, selecionar ações com LLM tem antecedentes; não é alegação de invenção deste projeto. O artigo é consultado como preprint.
+Raoofi estrutura informações para a LLM ajustar parâmetros de uma busca adaptativa. As soluções médias melhoram sob o mesmo número de iterações, mas a execução leva mais tempo. Isso conduz a duas escolhas: controlar o tempo total e testar o efeito da informação adicional.
+Transição: que aspecto dessa informação ainda merece um teste controlado?
+
+5 | 4:00–5:05 | Lacuna, hipótese e contribuição (65 s)
+Raoofi afirma que a análise observacional não isola causalmente o efeito de cada bloco de informação e deixa ablações para trabalho futuro. Nosso recorte não replica todos esses blocos: testa estado versus estado acrescido de histórico em outro ambiente, a recuperação de FO nos cartões.
+A hipótese principal compara a LLM com histórico ao convencional escolhido na validação, em casos com margem de melhoria e tempo para intervir. A comparação com/sem histórico estima seu efeito adicional; não é a mesma comparação.
+Contribuição pretendida: evidência controlada sobre a utilidade dessa informação e seus custos no recorte estudado. A originalidade da arquitetura não está estabelecida. Resultado negativo também é informativo; não se promete generalização para outros domínios.
+Transição: como transformar essa pergunta em uma intervenção observável?
+
+6 | 5:05–6:10 | Onde a LLM entra (65 s)
+Percorra o fluxo. RF inicializa a execução-base por instância e semente. FO melhora até uma rodada completa sem ganho acima da tolerância, quando se salva o checkpoint. Esse gatilho não prova ótimo local ou global.
+A LLM escolhe uma ação de catálogo. Uma rotina valida a escolha; falhas acionam contingência. O solver executa, o verificador checa a solução e FO prossegue com o tempo restante. Há uma única decisão de recuperação por execução a partir do checkpoint; tentativas por erro não são novas intervenções.
+O fluxo depende de RF viável e estagnação detectada. Comparadores recebem cópias do mesmo checkpoint; RF não é reiniciado em cada ramo.
+
+7 | 6:10–7:05 | O que será variado (55 s)
+A LLM recebe problema, estado, catálogo e orçamento. Apenas uma condição acrescenta tentativas anteriores, seus tempos e ganhos. O restante é mantido comum, incluindo modelo e configuração.
+Exemplo: escolher a ação já implementada que desloca uma janela de períodos. A resposta é um identificador de ação, não código nem uma solução de produção. Solver e verificador executam e checam. Falhas e respostas inválidas entram na avaliação com seu custo, sem exclusão seletiva.
+Transição: para saber se essa escolha vale a pena, precisamos dos controles.
+
+8 | 7:05–8:20 | Experimento e dois contrastes (75 s)
+Cinco estratégias: continuar FO, ação fixa, escolha aleatória, controle adaptativo baseado no desempenho observado e LLM. A última tem duas versões, com e sem histórico: seis condições.
+Dois contrastes principais: LLM com histórico versus melhor convencional selecionado na validação; a mesma LLM com versus sem histórico. Catálogo comum às intervenções, mesmo checkpoint, sementes pareadas e repetições.
+O tempo após o checkpoint inclui inferência, tentativas, validação e solver. O custo comum de preparação RF/FO é reportado à parte. O teste usa instâncias-base separadas das de desenvolvimento e validação, com parâmetros congelados.
+Transição: qual evidência poderá apoiar ou contrariar a hipótese?
+
+9 | 8:20–9:10 | O que medir e o que já existe (50 s)
+Medida principal: melhor solução viável ao fim do mesmo tempo. Registrar retomada de melhoria, tempo para recuperar, respostas inválidas, tokens e custo monetário.
+Pilotos demonstram preparação, não vantagem da LLM: 14 instâncias distintas, quatro escolhas mediadas pela conversa; três checkpoints ótimos e um sem margem comprovada, sem igualdade estrita de tempo.
+Antes de testar a hipótese, procurar casos com margem demonstrada por uma solução viável melhor, sem revelar essa solução aos controladores. Não exige provar ótimo. Se faltarem casos adequados, a hipótese fica não avaliada suficientemente; não ampliar seletivamente a amostra.
+
+10 | 9:10–10:00 | Plano incremental e mensagem final (50 s)
+Fala sugerida (aproximadamente 100 palavras):
+“No primeiro mês, consolidamos os métodos, integramos a LLM e fixamos o protocolo. No segundo, executamos as comparações; no terceiro, analisamos e escrevemos. Os três meses são um primeiro estudo dentro da agenda de doutorado. Como os modelos e métodos de IA evoluem rapidamente, fixar todas as escolhas técnicas por quatro anos pode torná-las desatualizadas. Ciclos curtos permitem usar os resultados para orientar o próximo estudo e atualizar essas escolhas, mantendo a continuidade da investigação. Aqui, queremos descobrir se o histórico ajuda a escolher uma recuperação e se o benefício compensa o custo, mesmo que a resposta seja negativa.”
+O alvo continua sendo 50 segundos; confirmar em ensaio. Detalhes de escopo e exemplos de estudos futuros ficam nas notas de apoio abaixo.
+
+PREPARAÇÃO PARA PERGUNTAS
+Por que uma LLM? Interpretar estado e histórico motiva a investigação, mas não estabelece superioridade; o controle adaptativo é essencial.
+Qual a inovação? O recorte e a evidência experimental pretendida: efeito incremental do histórico na recuperação de FO com catálogo comum e tempo total igual. Não se afirma primeira arquitetura de controle por LLM nem lacuna inédita comprovada.
+Isso é uma reprodução de Raoofi? Não. Seu ponto em aberto motiva a pergunta; ambiente, heurística e variável informacional são distintos.
+Qual modelo/tamanho da amostra? Definidos nos pilotos, conforme recursos, e congelados antes do teste.
+Por que uma única intervenção? Isola o efeito e limita o estudo a três meses.
+Fontes e localizadores: rastreabilidade-apresentacao.txt; referências completas em ../entrega/bibliografia.bib; auditoria geral em ../references/auditoria-rastreabilidade/auditoria-rastreabilidade.txt.
+
+Planejamento do doutorado: os três meses delimitam este experimento, não a duração da agenda científica. A pergunta mais ampla pode permanecer relevante enquanto modelos e métodos mudam. Estudos seguintes podem investigar intervenções repetidas, outros modelos e transferência entre domínios. A configuração de cada experimento permanece congelada após a validação; atualização técnica ocorre entre estudos, preservando a comparação controlada.

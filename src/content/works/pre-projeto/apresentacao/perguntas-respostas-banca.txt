@@ -1,0 +1,266 @@
+PREPARAÇÃO PARA A BANCA — 27 PERGUNTAS E RESPOSTAS
+Eduardo Pinhata | Pré-projeto | 01/12/2026
+
+COMO USAR
+As respostas estão em primeira pessoa para facilitar o ensaio oral. São formulações de estudo baseadas na versão atual do pré-projeto e da apresentação, não resultados novos nem alterações do protocolo. Leia primeiro a resposta e use o campo “Atenção” se houver aprofundamento. Os detalhes ainda não definidos estão identificados; não os apresente como decisões já implementadas.
+Este material serve para as perguntas da banca e não integra o roteiro de exposição de dez minutos.
+Prioridade de ensaio: perguntas 1, 3, 8, 10, 12, 13, 18 e 25.
+
+FONTES LOCAIS
+[A] ../entrega/main.tex — pré-projeto vigente, especialmente Objetivos e Metodologia, plano de trabalho e cronograma.
+[B] main.tex e roteiro-10-minutos.txt — apresentação e notas de fala.
+[C] rastreabilidade-apresentacao.txt e ../references/auditoria-rastreabilidade/auditoria-rastreabilidade.txt — evidências dos artigos e limites das interpretações.
+[D] ../experiments/reports/relatorio-experimentos.md — implementação e resultados exploratórios efetivamente registrados.
+As referências de seção abaixo remetem a esses arquivos. A entrega vigente prevalece sobre descrições anteriores de trabalho.
+
+PERGUNTA E CONTRIBUIÇÃO
+
+1. Por que usar uma LLM para essa decisão? O que ela poderia oferecer além de uma regra adaptativa?
+
+Resposta sugerida:
+“A motivação é investigar se a LLM consegue combinar a descrição do problema com indicadores de estado e informações das tentativas anteriores para selecionar uma intervenção útil. Isso é uma possibilidade a testar, não uma capacidade superior já demonstrada neste domínio. Uma regra adaptativa baseada nos ganhos anteriores pode ser suficiente e mais barata. Por isso, ela estará entre os comparadores. A LLM só se justificará nas condições em que produzir um benefício que sobreviva à contabilização do seu tempo de consulta e dos demais custos.”
+
+Atenção: não afirmar que a LLM ‘entende melhor’ o problema ou revelar seu raciocínio a partir da justificativa textual. O experimento avalia escolhas e resultados observáveis.
+Base: [A], Introdução; Decisões da LLM e hipótese; Comparações, métricas e análise.
+
+2. Você estuda o benefício da LLM ou o benefício do histórico? Como separar as duas questões?
+
+Resposta sugerida:
+“Há dois contrastes predefinidos. No primeiro, comparo a LLM com estado e histórico ao melhor controlador convencional selecionado na validação. Isso avalia a utilidade do controlador por LLM nas condições propostas. No segundo, comparo a mesma LLM com e sem histórico, mantendo catálogo, instruções, configuração e orçamento. Esse contraste estima o efeito adicional de fornecer o histórico. É possível que o histórico ajude a LLM, mas ela ainda não supere o convencional. Também pode ocorrer vantagem da LLM sem evidência de contribuição adicional do histórico.”
+
+Atenção: o segundo contraste mede o efeito da inclusão do histórico sob orçamento total, incluindo seu custo. Não isola um benefício informacional livre de latência.
+Base: [A], Objetivos e Comparações, métricas e análise; [B], slides 5 e 8.
+
+3. O que são estado atual e histórico? Há sobreposição entre eles?
+
+Resposta sugerida:
+“O texto prevê indicadores de objetivo, progresso e viabilidade disponíveis no checkpoint; a condição com histórico acrescenta tentativas anteriores, seus tempos e ganhos. Reconheço que um indicador de progresso já pode resumir acontecimentos passados. Portanto, a ablação não deve ser descrita como ausência absoluta de informação temporal. Ela testa a contribuição do registro adicional de tentativas, além dos indicadores comuns. O esquema exato dos campos, a janela temporal e a forma de resumo precisam ser formalizados nos pilotos e congelados antes do teste.”
+
+Atenção — definição pendente: preparar um dicionário de campos e explicitar quais são comuns e quais são exclusivos da condição com histórico. Não prometer uma separação já resolvida nem chamar a condição sem histórico de ‘sem qualquer memória’.
+Base: [A], Decisões da LLM e hipótese; Comparações, métricas e análise.
+
+4. Como a proposta se diferencia de Raoofi e CIPHEUR?
+
+Resposta sugerida:
+“Raoofi utiliza informações estruturadas da busca para a LLM ajustar parâmetros de ALNS. Relata benefícios de qualidade sob o mesmo número de iterações, com aumento de tempo, e reconhece a necessidade de ablações dos blocos de informação. CIPHEUR já inclui um modo online que utiliza indicadores e histórico para escolher intervenções registradas. Meu recorte é testar o efeito adicional do histórico na recuperação de FO, com catálogo comum e tempo total equivalente, no problema dos cartões. A contribuição pretendida é a evidência controlada desse recorte, e não inventar o controle por LLM.”
+
+Atenção: CIPHEUR já compara sob limite externo de tempo; a auditoria aponta contabilização incompleta da inferência. Não dizer que nenhum antecedente controla tempo. O estudo não reproduz as sete ablações de Raoofi, e a originalidade específica ainda precisa ser consolidada.
+Base: [A], Estado da arte; [C], entradas Raoofi e CIPHEUR; Raoofi, seção 5.6, p. 19, e seção 6, p. 21.
+
+5. O que um estudo de cartões permite aprender sobre orientação de heurísticas em geral?
+
+Resposta sugerida:
+“Ele permite avaliar, em um ambiente concreto, uma relação entre informação disponível, escolha de ação, qualidade final e custo. Podemos identificar situações observadas em que a orientação foi útil ou prejudicial e produzir um protocolo e registros que facilitem estudos posteriores. As conclusões de desempenho, porém, ficam limitadas às instâncias sintéticas, ao modelo de LLM, ao catálogo e ao orçamento avaliados. A transferência para outros problemas é uma pergunta futura da agenda de doutorado, não uma consequência automática deste experimento.”
+
+Atenção: o protocolo pode ser reutilizável sem que o resultado de desempenho seja generalizável. Não prometer isolar todos os fatores responsáveis pelos ganhos.
+Base: [A], Objetivos específicos; Plano de trabalho e limites.
+
+RF, FO E INTERVENÇÃO
+
+6. Por que RF e FO, em vez de um solver direto ou outra meta-heurística?
+
+Resposta sugerida:
+“RF e FO têm relação direta com o trabalho de Amaral e já existe um protótipo que permite construir e melhorar soluções do problema. FO oferece decisões de revisão de blocos bem delimitadas, adequadas ao estudo da seleção de intervenções. Um solver continua sendo usado para resolver os subproblemas. A escolha não pressupõe que RF e FO sejam melhores que a resolução direta: nos pilotos, o solver direto foi competitivo e chegou a ser superior. O foco deste estudo é a contribuição marginal do controlador na recuperação de FO, e não demonstrar o melhor método global para cartões.”
+
+Atenção: a resolução direta foi referência nos pilotos. O pré-projeto não a estabelece como uma sétima condição principal da campanha. Outras meta-heurísticas ampliariam o escopo.
+Base: [A], Estudo de caso e métodos de solução; [D], seções 4, 6 e 7.
+
+7. Como definir estagnação e distingui-la de falta de margem de melhoria?
+
+Resposta sugerida:
+“O gatilho proposto é uma rodada completa de FO sem melhoria acima de uma tolerância, a ser definida nos pilotos. Esse é um critério operacional de falta de progresso, não um certificado de ótimo. Para avaliar a hipótese, procuraremos demonstrar margem de melhoria por uma solução viável melhor obtida por uma execução de referência com tempo limitado. Assim, distinguimos o momento em que FO deixa de melhorar da existência de uma solução melhor conhecida. Mesmo havendo essa margem, não há garantia de que o catálogo e o orçamento permitam alcançá-la.”
+
+Atenção: um gap do solver ainda aberto não prova a existência de uma solução melhor; pode refletir apenas um limite frouxo. Sem margem demonstrada, relatar separadamente.
+Base: [A], Decisões da LLM e hipótese; [D], limitações dos pilotos.
+
+8. Quais ações estarão no catálogo e como evitar favorecer a LLM?
+
+Resposta sugerida:
+“O pré-projeto dá como exemplos deslocar ou ampliar uma janela de períodos e reotimizar um grupo de cartões. A lista final e seus parâmetros serão consolidados nos pilotos e fixados antes do teste. As estratégias de intervenção terão acesso ao mesmo catálogo; a LLM devolverá apenas um identificador. Assim, o contraste será entre maneiras de escolher ações, sem dar à LLM ações exclusivas ou capacidade de gerar código. As escolhas do catálogo deverão ser justificadas pela estrutura de FO e do problema, sem usar os resultados do conjunto de teste.”
+
+Atenção — definição pendente: catálogo comum é necessário, mas não elimina todo viés de desenho. Registrar ações, parâmetros, custos e critérios de inclusão. Não apresentar os exemplos como catálogo final aprovado.
+Base: [A], Decisões da LLM e hipótese; Comparações, métricas e análise.
+
+9. Por que somente uma intervenção? Isso limita a adaptação?
+
+Resposta sugerida:
+“Uma intervenção por execução a partir do checkpoint permite estudar uma decisão de recuperação a partir de condições iniciais comuns. Reduz o acúmulo de efeitos de consultas anteriores e torna a campanha viável em três meses. Depois da ação, FO continua com o tempo restante. A limitação é real: não avalia uma política de supervisão contínua nem os benefícios ou custos de várias intervenções. Esses aspectos poderão ser investigados depois, conforme os resultados deste primeiro estudo.”
+
+Atenção: tentativas adicionais para corrigir uma resposta inválida não representam novas decisões de recuperação; devem obedecer aos limites e ter seus custos registrados.
+Base: [A], Decisões da LLM e hipótese; Plano de trabalho e limites.
+
+10. De onde vêm as tentativas anteriores se a LLM só intervém uma vez?
+
+Resposta sugerida:
+“A primeira intervenção da LLM ocorre depois de uma execução de FO. Portanto, já existem registros de revisões de blocos realizadas antes do checkpoint, com seus tempos e ganhos. É desse trecho comum da busca que pode vir o histórico, não de consultas anteriores à LLM. Há um detalhe ainda a consolidar: o registro de FO precisa ser relacionado às ações do catálogo para alimentar também o controlador adaptativo. Uma ação que nunca foi tentada não pode receber um desempenho histórico inventado. Esse tratamento precisa ser definido nos pilotos.”
+
+Atenção — pendência importante: o texto prevê histórico anterior ao checkpoint, mas não fecha o mapeamento entre revisões comuns de FO e todas as ações de recuperação. Fixar regras para ações não observadas e verificar se o histórico é informativo. Não acrescentar silenciosamente uma fase de exploração com custo não contabilizado nem usar resultados futuros dos ramos comparados.
+Base: [A], Decisões da LLM e hipótese; descrição da regra adaptativa em Comparações, métricas e análise.
+
+11. O que acontece quando RF não encontra solução viável?
+
+Resposta sugerida:
+“Sem solução inicial viável, o fluxo RF–FO não chega à etapa de recuperação que queremos comparar. Isso precisa aparecer como falha de inicialização e limitar o alcance dos resultados. Não pretendo ocultar essas instâncias nem substituí-las seletivamente depois de observar o desempenho da LLM. A análise de recuperação será condicionada à existência de um checkpoint elegível, enquanto as falhas anteriores serão documentadas. Também é importante distinguir ausência de solução encontrada dentro do tempo de inviabilidade comprovada do modelo.”
+
+Atenção: o tratamento detalhado e os denominadores de cada análise devem ser registrados no protocolo. Não calcular uma taxa de sucesso global usando somente as instâncias em que RF funcionou.
+Base: [A], Estudo de caso e métodos de solução; fluxo da metodologia; [D], falhas de RF e limites.
+
+12. Como demonstrar margem de melhoria sem introduzir viés?
+
+Resposta sugerida:
+“O checkpoint é definido pelo primeiro evento que atende ao critério de estagnação, independentemente do ganho posterior de qualquer controlador. Uma execução de referência com tempo limitado buscará uma solução viável melhor, sem revelá-la aos controladores. Os casos com e sem margem demonstrada serão identificados separadamente. Esse filtro delimita a hipótese a situações em que há oportunidade conhecida de melhoria, portanto não autoriza generalizar para todos os checkpoints. O texto também impede ampliar seletivamente a amostra se faltarem casos adequados.”
+
+Atenção — definição pendente: fixar configuração e orçamento da referência antes do teste. Recomenda-se registrar separadamente seu custo e todas as tentativas de caracterização; essa especificação contábil ainda precisa ser detalhada no protocolo. Melhor solução conhecida não significa ótimo conhecido.
+Base: [A], seleção dos checkpoints e Hipótese testável.
+
+COMPARAÇÃO EXPERIMENTAL
+
+13. O controlador adaptativo terá as mesmas informações da LLM?
+
+Resposta sugerida:
+“O texto prevê os mesmos indicadores disponíveis, detector, condições iniciais e catálogo para as intervenções. O adaptativo usará o histórico anterior ao checkpoint para equilibrar ações pouco utilizadas e ações de melhor desempenho observado. Ter informação disponível não significa que todos os controles a utilizem da mesma maneira: a regra fixa e a seleção aleatória são controles deliberadamente simples. Já a comparação entre LLM com e sem histórico altera intencionalmente essa informação. Precisamos explicitar os dados acessíveis a cada condição para que a interpretação dos contrastes seja transparente.”
+
+Atenção: a LLM também recebe uma descrição textual do problema e possui conhecimento prévio do treinamento. O protocolo não equaliza todo o conhecimento interno dos métodos; controla a informação experimental disponibilizada. O esquema de campos e sua correspondência com o adaptativo ainda precisam ser formalizados.
+Base: [A], Comparações, métricas e análise; ver perguntas 3 e 10.
+
+14. Como selecionar o melhor convencional sem usar o teste?
+
+Resposta sugerida:
+“Desenvolvimento, validação e teste serão separados por instância-base. As configurações serão trabalhadas no desenvolvimento e na validação. O comparador principal será escolhido na validação e congelado antes de executar a avaliação final. Não escolheremos o vencedor retrospectivamente usando os resultados do teste. Os demais controles também serão reportados; selecionar um comparador principal não significa esconder os outros. A escolha da regra adaptativa e a configuração dos parâmetros fazem parte dessa etapa anterior.”
+
+Atenção — definição pendente: formalizar a regra de seleção, coerente com a medida principal de qualidade final, e o desempate. Repetições de uma mesma instância-base não devem atravessar os conjuntos como se fossem instâncias novas.
+Base: [A], Estudo de caso e métodos de solução; Comparações, métricas e análise.
+
+15. O que entra no orçamento de tempo?
+
+Resposta sugerida:
+“O orçamento de recuperação começa no checkpoint comum e inclui preparação dos indicadores, seleção da ação, inferência, novas tentativas, validação e resolução dos subproblemas. O tempo esperando a resposta da API faz parte do custo da orientação. RF e FO anteriores ao checkpoint são preparação comum e terão seu custo informado separadamente. A comparação usa um orçamento total igual de recuperação, não apenas o mesmo tempo de solver. Também serão registrados tokens e custo monetário, que complementam a medida de tempo.”
+
+Atenção — definição pendente: implementar limites de consulta e de tentativas e explicitar o tratamento de atrasos e estouros. Igualdade nominal de limites não dispensa conferir tempos efetivamente observados. Não afirmar que o orçamento equaliza dinheiro, energia ou todo recurso computacional.
+Base: [A], Decisões da LLM e hipótese; Comparações, métricas e análise.
+
+16. Como separar informação adicional e maior custo das mensagens com histórico?
+
+Resposta sugerida:
+“A pergunta prática é se fornecer o histórico compensa dentro do mesmo orçamento total. Assim, o aumento de tamanho das mensagens e de latência faz parte do efeito que queremos observar. A condição com histórico pode escolher melhor, mas deixar menos tempo para executar a recuperação. Os registros de tempo e custos ajudarão a interpretar esse resultado. A ablação estima o efeito de disponibilizar o histórico nesse protocolo; ela não mede o valor da informação supondo que a consulta seja gratuita.”
+
+Atenção: separar descritivamente parcelas de custo não prova um mecanismo causal. Uma comparação adicional com tempo de inferência desconsiderado seria outro experimento, não um resultado já previsto como contraste principal.
+Base: [A], ablação e contabilização dos custos em Comparações, métricas e análise.
+
+17. Qual LLM será usada e como permitir reprodução?
+
+Resposta sugerida:
+“O modelo específico ainda não está definido no pré-projeto. A seleção será feita nos pilotos considerando recursos, latência e capacidade de retornar a ação no formato exigido. A campanha utilizará uma única versão e configuração, sem treinamento ou ajuste fino, fixadas antes do teste. Serão registrados versão, prompts, sementes, respostas, latência e resultados. Isso permite rastrear o que foi feito, embora uma API externa possa impor limites à reprodução exata. Não prometo recursos de API ou GPU que ainda não estão assegurados.”
+
+Atenção: mesma semente ou temperatura não garantem respostas idênticas em toda infraestrutura. Documentar identificadores de versão e opções efetivamente suportadas. Não escolher o modelo pela vantagem observada no teste final.
+Base: [A], Decisões da LLM e hipótese; Plano de trabalho e limites.
+
+18. Quantas instâncias e repetições serão necessárias?
+
+Resposta sugerida:
+“O número ainda será definido nos pilotos e fixado antes do teste, conforme variabilidade observada, disponibilidade de casos adequados e recursos. Não seria correto apresentar agora uma quantidade como suficiente sem essa avaliação. O plano prevê diferenças pareadas agregadas por instância, intervalos de confiança e tamanhos de efeito. Se a campanha gerar estimativas muito imprecisas ou poucos casos com margem demonstrada, a conclusão deverá reconhecer essa limitação. Repetir muitas vezes poucas instâncias não substitui diversidade de instâncias.”
+
+Atenção — definição pendente: o texto não fixa cálculo de poder, precisão-alvo, número mínimo nem método específico do intervalo. Esses critérios precisam ser explicitados antes do teste; não inventar um valor de n ou prometer significância. A suficiência da amostra não pode ser decidida apenas pelo resultado favorável.
+Base: [A], Comparações, métricas e análise; Hipótese testável; Plano de trabalho e limites.
+
+19. Como tratar falhas, respostas inválidas e ganhos após a contingência?
+
+Resposta sugerida:
+“A resposta será validada antes da execução. Escolhas inválidas ou consultas malsucedidas acionarão uma política convencional de contingência, com limites de tentativas e tempo. Esses episódios continuarão na avaliação, com seus custos e sua frequência registrados. Se houver melhoria após a contingência, ela pertence ao desempenho da condição completa, que inclui esse mecanismo de proteção. Não seria correto atribuí-la diretamente a uma boa escolha da LLM quando a ação foi escolhida pela contingência.”
+
+Atenção — definição pendente: fixar a contingência antes do teste. Registrar se a ação executada veio da LLM ou do fallback para permitir análise descritiva, sem excluir falhas do contraste principal. O texto não define que uma análise filtrada de sucessos seja a principal.
+Base: [A], Decisões da LLM e hipótese; Comparações, métricas e análise.
+
+20. Como evitar tratar sementes da mesma instância como evidências independentes?
+
+Resposta sugerida:
+“As sementes pareadas permitem comparar os controladores em condições correspondentes e observar a variabilidade dentro de cada instância. O pré-projeto prevê agregar as diferenças por instância, em vez de contar cada execução como um novo problema independente. Assim, muitas repetições da mesma instância não são apresentadas como ampla generalização. A separação entre desenvolvimento, validação e teste também será feita por instância-base.”
+
+Atenção — definição pendente: especificar o procedimento de agregação e dos intervalos, respeitando o agrupamento por instância. Não afirmar que já foi escolhido bootstrap, teste estatístico específico ou modelo hierárquico.
+Base: [A], Comparações, métricas e análise; [D], distinção entre instâncias, registros e ramos.
+
+INTERPRETAÇÃO, VIABILIDADE E DEFESA
+
+21. O que será uma melhoria relevante na prática?
+
+Resposta sugerida:
+“A medida principal é a qualidade final da melhor solução viável sob o mesmo orçamento. A análise deve considerar a magnitude das diferenças e sua incerteza, além dos custos de consulta e das falhas. Uma diferença detectável pode ser pequena demais para justificar a complexidade adicional. Ainda não há no texto um limiar de relevância prática; isso precisa ser definido e justificado antes do teste, se for usado como critério. Como os dados são sintéticos, não traduzirei automaticamente o ganho no objetivo em economia real para uma empresa.”
+
+Atenção: a função objetivo é receita menos custos e perdas, não só custo. A tolerância numérica usada para detectar melhoria não equivale a um limiar de benefício operacional. Ausência de significância não prova equivalência.
+Base: [A], formulação resumida; Comparações, métricas e análise; [D], função objetivo.
+
+22. Como foi verificada a correspondência do modelo com Pinto e Amaral?
+
+Resposta sugerida:
+“A implementação é independente e baseada nas descrições das dissertações; não utilizamos o código e os dados originais dos autores. O relatório documenta interpretações e adaptações, como indexar a ativação da produção por período, ligar os fluxos à ativação dos operadores e representar as janelas por fluxos temporalmente permitidos. Também há uma variante de RF e FO que trabalha com blocos de binárias, mantendo quantidades reotimizáveis. A conferência da formulação e do verificador é parte do primeiro mês. Verificar soluções do modelo implementado não prova equivalência com a implementação original.”
+
+Atenção: evitar dizer ‘reproduzi Amaral’ ou ‘modelo original validado’ sem qualificação. As cinco interpretações estão em [D], seção 2; a ligação entre entrega e atendimento por serviço também foi fortalecida na implementação.
+Base: [A], Estudo de caso e métodos de solução; [D], seções 1, 2 e 4.
+
+23. As instâncias sintéticas representam o problema real?
+
+Resposta sugerida:
+“Elas preservam elementos estruturais descritos no problema: gráficas, cartões, períodos, capacidades, lotes, operadores e janelas de atendimento. Permitem controlar e reproduzir as condições experimentais, mas não estão empiricamente calibradas para representar toda a operação real. Podem deixar de capturar correlações de demanda, sazonalidade e particularidades operacionais. A conexão profissional motiva o domínio, mas não substitui validação dos dados. Neste estudo, as conclusões serão sobre a coleção sintética avaliada; eventual validação com dados reais fica para uma etapa posterior.”
+
+Atenção: os exemplos de características ausentes são possibilidades de limitação, não um diagnóstico empírico completo da operação. O projeto não depende de conseguir dados confidenciais.
+Base: [A], Introdução; Plano de trabalho e limites; [D], geração e limitações dos dados.
+
+24. O que mudou após os pilotos sem margem de melhoria?
+
+Resposta sugerida:
+“Os pilotos mostraram que acionar uma recuperação depois de parar de melhorar não basta para avaliar seu potencial: três checkpoints mediados já eram ótimos, e no quarto a margem não foi comprovada. A campanha proposta incorpora caracterização da margem por uma solução viável melhor, seleção prospectiva do checkpoint, controles pareados e contabilização de tempo total. Isso melhora a capacidade de interpretar o resultado. São mudanças no desenho planejado; ainda não significam que a nova campanha tenha sido executada ou que a LLM tenha mostrado vantagem.”
+
+Atenção: manter as contagens corretas: 14 instâncias distintas no conjunto exploratório e quatro escolhas mediadas pela conversa. Não confundir ramos de recuperação com novas instâncias nem apresentar a integração automática como pronta.
+Base: [A], Hipótese testável e relato dos pilotos; [D], resumo e conclusão.
+
+25. Qual o maior risco para os três meses e qual seria a entrega mínima útil?
+
+Resposta sugerida:
+“Eu destacaria o risco de não reunir casos suficientes em que RF produza uma solução viável, FO estagne com margem demonstrada e reste tempo para uma intervenção útil. Outro risco é consolidar a integração e os controles dentro dos recursos disponíveis. O primeiro mês concentra os pilotos para detectar esses problemas cedo. Se a campanha não permitir avaliar adequadamente a hipótese, uma entrega útil será o protocolo documentado, a implementação verificável e a análise das falhas e dos limites encontrados. Isso não substituirá a evidência comparativa que ficou faltando nem será apresentado como confirmação da hipótese.”
+
+Atenção: essa avaliação de riscos é uma interpretação para a defesa, não uma classificação formal já estabelecida no texto. Amostra e repetições são delimitadas antes do teste; não cortar seletivamente condições para obter um resultado favorável.
+Base: [A], Hipótese testável; Plano de trabalho e limites.
+
+26. Se surgir uma nova LLM durante o estudo, você substituirá o modelo?
+
+Resposta sugerida:
+“Durante a campanha final, a versão e a configuração serão mantidas. Trocar o modelo no meio misturaria condições e comprometeria a interpretação. A atualização tecnológica pode orientar os estudos seguintes, preservando a continuidade da agenda. É justamente por isso que proponho estudos curtos: as escolhas técnicas podem ser revistas entre estudos, sem alterar retrospectivamente o experimento em andamento.”
+
+Atenção — contingência não detalhada: se o provedor retirar ou alterar inevitavelmente a versão, registrar o ocorrido e tratar a mudança como quebra de condição; não agrupar silenciosamente os resultados. A decisão de reiniciar ou limitar a análise exigirá revisão explícita do protocolo.
+Base: [A], modelo fixo e limites; [B], slide 10 e justificativa do planejamento incremental.
+
+27. Que resultado motivaria o próximo estudo? Quando reformular ou abandonar essa linha?
+
+Resposta sugerida:
+“Se houver benefício consistente do histórico e vantagem frente ao convencional, o próximo passo poderá testar a robustez em outros modelos, orçamentos ou políticas de intervenção. Se o histórico ajudar, mas o custo eliminar a vantagem, isso motivará investigar representações mais compactas ou mecanismos mais baratos. Se os controles convencionais forem semelhantes ou melhores, com incerteza suficientemente pequena, o uso da LLM pode não se justificar nesse recorte. Isso orienta uma reformulação ou o abandono dessa configuração, não uma conclusão universal sobre LLMs. Se a evidência for insuficiente, a conclusão será inconclusiva.”
+
+Atenção: os caminhos futuros são condicionais. O pré-projeto prevê uma agenda posterior sobre momento de intervenção, modelos e domínios, não um compromisso de testar todas essas extensões nos três meses. Não chamar ausência de diferença detectada de equivalência comprovada.
+Base: [A], Objetivos; Plano de trabalho e limites; [B], fechamento da apresentação.
+
+PONTOS A TER CLAROS ANTES DE RESPONDER
+
+Já definidos na proposta:
+— Recuperação de estagnação em FO, com RF na inicialização.
+— Uma decisão de recuperação por execução a partir do checkpoint.
+— Uma LLM/configuração; sem treinamento ou ajuste fino.
+— Catálogo compartilhado pelas intervenções, com parâmetros fixados antes do teste.
+— Cinco estratégias e seis condições: quatro convencionais e duas versões da LLM.
+— Dois contrastes principais, orçamento total de recuperação igual e custos registrados.
+— Dados sintéticos, separação por instância-base e campanha de três meses.
+
+Ainda a consolidar nos pilotos/protocolo:
+— Modelo de LLM, prompts, campos de estado/histórico e janela de resumo.
+— Catálogo final, mapeamento do histórico de FO para as ações e regra para ações não observadas.
+— Regra adaptativa, configuração e seleção do convencional de referência.
+— Tolerância, orçamento, amostra, repetições e critérios de elegibilidade.
+— Configuração da execução que demonstra margem; tratamento de falhas e contingência.
+— Procedimento estatístico específico e eventual limiar de relevância prática.
+
+Distinções importantes na defesa:
+— Estagnação não prova ótimo; limite aberto não prova margem de melhoria.
+— Um histórico útil não garante que a LLM supere um convencional.
+— Validar o modelo implementado não prova equivalência à implementação dos autores.
+— Um resultado negativo bem sustentado delimita utilidade; falta de evidência suficiente gera inconclusão.
+— A contribuição pretendida é empírica e delimitada; a originalidade específica não está comprovada.
+
+Material de estudo preparado com apoio de IA e conferido contra as fontes locais acima. As respostas exigem revisão e apropriação pelo autor antes da defesa.
