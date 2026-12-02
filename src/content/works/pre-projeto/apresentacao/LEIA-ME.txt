@@ -1,4 +1,4 @@
-Apresentação do pré-projeto, revisão de 01/12/2026.
+Apresentação do pré-projeto, revisão de 02/12/2026.
 main.tex: fonte Beamer editável, 16:9, dez slides.
 main.pdf: apresentação compilada e exportada.
 roteiro-10-minutos.txt: notas e transições; alvo de 600 segundos, a confirmar em ensaio.

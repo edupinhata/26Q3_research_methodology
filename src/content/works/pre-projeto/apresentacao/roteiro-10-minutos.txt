@@ -1,5 +1,5 @@
 ROTEIRO DE ENSAIO — 10 MINUTOS
-Revisão de 01/12/2026. Dez slides sem animações; soma dos tempos-alvo: 600 segundos. Duração ainda não medida em ensaio. A banca inteira tem 15–20 minutos conforme as instruções da disciplina.
+Revisão de 02/12/2026. Dez slides sem animações; soma dos tempos-alvo: 600 segundos. Duração ainda não medida em ensaio. A banca inteira tem 15–20 minutos conforme as instruções da disciplina.
 
 FIO CONDUTOR
 Problema concreto → base RF/FO e decisão de busca → antecedentes → ponto em aberto e contribuição → intervenção proposta → isolamento do histórico → comparação → evidência e plano.
@@ -47,10 +47,10 @@ Dois contrastes principais: LLM com histórico versus melhor convencional seleci
 O tempo após o checkpoint inclui inferência, tentativas, validação e solver. O custo comum de preparação RF/FO é reportado à parte. O teste usa instâncias-base separadas das de desenvolvimento e validação, com parâmetros congelados.
 Transição: qual evidência poderá apoiar ou contrariar a hipótese?
 
-9 | 8:20–9:10 | O que medir e o que já existe (50 s)
-Medida principal: melhor solução viável ao fim do mesmo tempo. Registrar retomada de melhoria, tempo para recuperar, respostas inválidas, tokens e custo monetário.
-Pilotos demonstram preparação, não vantagem da LLM: 14 instâncias distintas, quatro escolhas mediadas pela conversa; três checkpoints ótimos e um sem margem comprovada, sem igualdade estrita de tempo.
-Antes de testar a hipótese, procurar casos com margem demonstrada por uma solução viável melhor, sem revelar essa solução aos controladores. Não exige provar ótimo. Se faltarem casos adequados, a hipótese fica não avaliada suficientemente; não ampliar seletivamente a amostra.
+9 | 8:20–9:10 | Medidas e aprendizado dos testes preliminares (50 s)
+Fala sugerida:
+“A medida principal será a qualidade da melhor solução viável ao final do mesmo orçamento de tempo. Também vamos registrar se a busca voltou a melhorar, quanto demorou até a primeira melhoria, respostas inválidas e custos das consultas. O aprendizado dos testes preliminares foi a necessidade de selecionar casos em que ainda exista margem de melhoria antes de comparar os controladores. Para demonstrar essa margem, buscaremos uma solução viável melhor, sem revelá-la aos controladores. Assim, evitamos avaliar recuperação onde já não há o que melhorar. Esse aprendizado orienta o experimento; ainda não demonstra vantagem da LLM.”
+Transição: como organizar essa avaliação nos três meses?
 
 10 | 9:10–10:00 | Plano incremental e mensagem final (50 s)
 Fala sugerida (aproximadamente 100 palavras):
