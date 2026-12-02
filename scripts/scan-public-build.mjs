@@ -156,6 +156,7 @@ async function findWorkArtifactProblems(distDirectory, contentDirectory, publicF
   const problems = [];
   const workMetadata = new Map();
   const workSources = new Set();
+  const supportingSources = [];
   const worksDirectory = resolve(contentDirectory, "works");
   const worksExist = await stat(worksDirectory).then((info) => info.isDirectory(), () => false);
   if (worksExist) {
@@ -164,7 +165,7 @@ async function findWorkArtifactProblems(distDirectory, contentDirectory, publicF
       const sourcePath = relative(worksDirectory, path).split(sep).join("/");
       const match = /^([a-z0-9]+(?:-[a-z0-9]+)*)\/(index|work)\.md$/.exec(sourcePath);
       if (!match) {
-        problems.push(`fonte Markdown inesperada em src/content/works/: ${sourcePath}`);
+        supportingSources.push({ path, sourcePath });
         continue;
       }
       const [, id, kind] = match;
@@ -173,6 +174,26 @@ async function findWorkArtifactProblems(distDirectory, contentDirectory, publicF
       } else {
         workMetadata.set(id, { path, data: parseFrontmatterData(await readFile(path, "utf8"), path) });
       }
+    }
+    // The Astro loader publishes only index.md; research folders also contain
+    // supporting documents. Permit those only under a complete work and reject
+    // any generated route or raw Markdown copy for them.
+    for (const { sourcePath } of supportingSources) {
+      const [id, ...parts] = sourcePath.split("/");
+      if (!workMetadata.has(id) || !workSources.has(id) || parts.at(-1) === "index.md") {
+        problems.push(`fonte Markdown inesperada em src/content/works/: ${sourcePath}`);
+        continue;
+      }
+      const stem = sourcePath.replace(/\.md$/i, "");
+      const routePrefix = `trabalhos/${stem}`;
+      const leaked = publicFiles.some((file) => {
+        const publicPath = relative(distDirectory, file).split(sep).join("/");
+        return publicPath === `${routePrefix}.html`
+          || publicPath.startsWith(`${routePrefix}/`)
+          || publicPath.endsWith(`/${sourcePath}`)
+          || publicPath === sourcePath;
+      });
+      if (leaked) problems.push(`documento de apoio publicado: ${sourcePath}`);
     }
     for (const id of new Set([...workMetadata.keys(), ...workSources])) {
       if (!workMetadata.has(id) || !workSources.has(id)) {

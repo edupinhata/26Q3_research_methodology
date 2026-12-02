@@ -19,7 +19,10 @@ test("presents the course, deadline, progress, and published-content regions", a
   await expect(page.getByRole("region", { name: "Situação da próxima entrega" })).toBeVisible();
   await expect(page.getByRole("progressbar", { name: "Progresso das entregas" })).toHaveAttribute(
     "max",
-    "10",
+    "11",
+  );
+  await expect(page.getByRole("link", { name: "Abrir apresentação em PDF · 10 slides", exact: true })).toHaveAttribute(
+    "href", "/26Q3_research_methodology/documents/works/apresentacao-pre-projeto.pdf",
   );
   const recentContent = page.getByRole("region", { name: "Conteúdo recente" });
   await expect(recentContent).toContainText("Apresentação — LLMs para otimização combinatória");

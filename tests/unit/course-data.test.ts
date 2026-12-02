@@ -36,7 +36,7 @@ interface ScheduleEvent {
 interface Deliverable {
   id: string;
   title: string;
-  type: "summary" | "survey-review" | "pre-project";
+  type: "summary" | "survey-review" | "pre-project" | "presentation";
   assessment: "A2" | "A3";
   dueAt: string;
   status: "planned" | "in-progress" | "completed" | "reviewed" | "rescheduled";
@@ -93,10 +93,16 @@ describe("typed course source data", () => {
     const deliverables = readYaml<Deliverable[]>("src/data/deliverables.yml");
     const ids = deliverables.map(({ id }) => id);
 
-    expect(deliverables).toHaveLength(10);
+    expect(deliverables).toHaveLength(11);
     expect(new Set(ids).size).toBe(ids.length);
     expect(deliverables.every(({ dueAt }) => /T\d{2}:\d{2}:\d{2}-03:00$/.test(dueAt))).toBe(true);
-    expect(deliverables.every(({ restrictedSource }) => restrictedSource)).toBe(true);
+    expect(deliverables.filter(({ id }) => id !== "apresentacao-pre-projeto").every(({ restrictedSource }) => restrictedSource)).toBe(true);
+    expect(deliverables.find(({ id }) => id === "apresentacao-pre-projeto")).toMatchObject({
+      type: "presentation",
+      assessment: "A3",
+      status: "completed",
+      restrictedSource: false,
+    });
     expect(findNextDeliverable(deliverables, new Date("2026-09-21T00:00:00-03:00"))?.id).toBe(
       "proposta-survey-review",
     );

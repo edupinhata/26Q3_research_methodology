@@ -42,6 +42,34 @@ afterEach(() => {
 });
 
 describe("public build scanner", () => {
+  it("allows supporting Markdown inside a complete unpublished work", () => {
+    const { dist, content } = fixture();
+    write(resolve(dist, "index.html"), "<h1>Conteúdo público</h1>");
+    write(resolve(content, "works/research/index.md"), "---\ndraft: true\n---\nFicha privada.");
+    write(resolve(content, "works/research/work.md"), "# Documento principal");
+    write(resolve(content, "works/research/experiments/README.md"), "# Notas de laboratório");
+    expect(scan(dist, content)).not.toThrow();
+  });
+
+  it.each(["trabalhos/research/experiments/README/index.html", "documents/research/experiments/README.md"])("rejects a published supporting document at %s", (path) => {
+    const { dist, content } = fixture();
+    write(resolve(content, "works/research/index.md"), "---\ndraft: true\n---\nFicha privada.");
+    write(resolve(content, "works/research/work.md"), "# Documento principal");
+    write(resolve(content, "works/research/experiments/README.md"), "# Notas de laboratório");
+    write(resolve(dist, path), "Notas de laboratório");
+    expect(scan(dist, content)).toThrow(/documento de apoio publicado/);
+  });
+
+  it("rejects supporting files without a complete parent work and nested index pages", () => {
+    const { dist, content } = fixture();
+    write(resolve(dist, "index.html"), "<h1>Conteúdo público</h1>");
+    write(resolve(content, "works/orphan/README.md"), "# Sem ficha");
+    write(resolve(content, "works/research/index.md"), "---\ndraft: true\n---\nFicha privada.");
+    write(resolve(content, "works/research/work.md"), "# Documento principal");
+    write(resolve(content, "works/research/nested/index.md"), "---\ndraft: false\n---\nPágina inesperada.");
+    expect(scan(dist, content)).toThrow(/fonte Markdown inesperada/);
+  });
+
   it("accepts known text and binary formats when they are clean", () => {
     const { dist, content } = fixture();
     write(resolve(dist, "index.html"), "<h1>Conteúdo público</h1>");

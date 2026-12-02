@@ -164,3 +164,7 @@ Uma entrega com slides ou documento já diagramado pode declarar `sourcePdf: "ap
 As condições de publicação continuam iguais: estado `completed` no manifesto e na página, `draft: false`, caminho público canônico, validação do conteúdo e verificação do PDF. Arquivos externos à pasta, links simbólicos e PDFs inválidos são rejeitados. Arquivos de apoio não indicados por `sourcePdf` não são copiados para o site.
 
 A apresentação oral do survey está registrada em 16/11/2026 por informação do aluno. O prazo original de envio do arquivo permanece no histórico; a atualização não representa uma nova conferência do Moodle.
+
+## Materiais de apoio nas pastas de trabalho
+
+As pastas podem conter notas, documentação de experimentos e referências em Markdown, além de `index.md` e `work.md`. Esses arquivos auxiliares não são páginas públicas: o loader continua limitado às fichas `index.md`. O scanner exige uma ficha e um documento principal na pasta, rejeita fichas aninhadas e bloqueia rotas ou cópias públicas dos documentos de apoio. Uma ficha com `draft: true` mantém o trabalho fora do site.

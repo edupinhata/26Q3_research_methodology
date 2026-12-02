@@ -70,3 +70,11 @@
   dueAt: "2026-11-22T23:59:00-03:00"
   status: "planned"
   restrictedSource: true
+# A data representa o fim da janela regular de bancas, não uma defesa individual agendada.
+- id: "apresentacao-pre-projeto"
+  title: "Slides da apresentação do pré-projeto"
+  type: "presentation"
+  assessment: "A3"
+  dueAt: "2026-12-09T23:59:00-03:00"
+  status: "completed"
+  restrictedSource: false
