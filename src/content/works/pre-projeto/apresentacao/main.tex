@@ -14,6 +14,27 @@
 \setbeamertemplate{footline}{\hfill\small\insertframenumber\hspace{5mm}\vspace{3mm}}
 \setbeamersize{text margin left=8mm,text margin right=8mm}
 \newcommand{\fonte}[1]{\vfill{\scriptsize\color{azul!80}Fonte: #1}}
+% Separação visual sem alterar os tamanhos de fonte do tema.
+\newcommand{\respiro}{\par\vspace{3mm}}
+\newcommand{\separagrupos}{\par\vspace{2mm}{\color{verde!35}\hrule height .4pt}\vspace{2mm}}
+\setbeamertemplate{block begin}{%
+  \par\vspace{1.5mm}%
+  \begin{beamercolorbox}[sep=1.2mm]{block title}%
+    \usebeamerfont*{block title}\insertblocktitle
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \usebeamerfont{block body}%
+  \begin{beamercolorbox}[sep=1.2mm,vmode]{block body}%
+}
+\setbeamertemplate{block end}{\end{beamercolorbox}\vspace{1.5mm}}
+\setbeamercolor{faixa literatura}{fg=azul,bg=azul!5}
+\newcommand{\linhareferencia}[3][2mm]{%
+  \begin{beamercolorbox}[sep=1.2mm,wd=\textwidth]{faixa literatura}%
+    \begin{minipage}[t]{.54\linewidth}\raggedright #2\end{minipage}\hfill
+    \begin{minipage}[t]{.42\linewidth}\raggedright #3\end{minipage}%
+  \end{beamercolorbox}\par\vspace{#1}%
+}
+
 \tikzset{caixa/.style={draw=verde,rounded corners,align=center,minimum height=1cm,text width=3.7cm,fill=verde!5},seta/.style={-{Stealth},thick,verde}}
 \title{Orientação de heurísticas por grandes modelos de linguagem em otimização combinatória: estudo de caso em produção e distribuição de cartões}
 \author{Eduardo Pinhata}
@@ -66,7 +87,7 @@
 \node[font=\small,align=center,anchor=north,text width=3.15cm] at (10.65,-1.28) {\textbf{Quando atender?}\\Dentro da janela};
 \end{tikzpicture}
 \raggedright
-\par\medskip
+\separagrupos
 \textbf{Dimensionar lotes:} quanto produzir e em quais períodos.
 \par\smallskip
 \small Respeitar capacidades, lotes mínimos e prazos.\\
@@ -76,12 +97,12 @@ Maximizar receita menos custos e perdas por atraso.
 \end{frame}
 % 3 --- 65 segundos
 \begin{frame}{Amaral fornece a base: RF constrói; FO melhora}
-\begin{columns}[T]
+\begin{columns}[T,onlytextwidth]
 \column{.48\textwidth}
 \begin{block}{Relax-and-Fix (RF)}
 Constrói a solução por blocos.
 \end{block}
-\begin{itemize}
+\begin{itemize}\setlength{\itemsep}{3pt}
 \item Passado: decisões fixas.
 \item Bloco atual: decisões inteiras.
 \item Futuro: relaxação temporária.
@@ -90,15 +111,15 @@ Constrói a solução por blocos.
 \begin{block}{Fix-and-Optimize (FO)}
 Parte de uma solução viável.
 \end{block}
-\begin{itemize}
+\begin{itemize}\setlength{\itemsep}{3pt}
 \item Libera um bloco para revisão.
 \item Mantém as demais fixações.
 \item Aceita melhorias viáveis.
 \end{itemize}
 \end{columns}
-\medskip
+\respiro
 \textbf{No estudo:} blocos de variáveis binárias; quantidades reotimizáveis. Um solver resolve os subproblemas.
-\par\medskip
+\separagrupos
 \textbf{Decisão que queremos orientar:} qual bloco revisar quando FO deixa de melhorar?
 \fonte{Amaral (2025), métodos RF/FO; variante operacional e pergunta deste projeto.}
 \end{frame}
@@ -106,34 +127,17 @@ Parte de uma solução viável.
 \begin{frame}{Da literatura ao recorte: orientar decisões da busca}
 \small
 \textbf{Da Ros et al. (2026):} LLMs podem gerar métodos ou orientar sua aplicação.
-\medskip
-\begin{columns}[T]
-\column{.55\textwidth}
+\par\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{.54\textwidth}
 \textbf{O que os trabalhos mostram}
-\column{.41\textwidth}
+\column{.42\textwidth}
 \textbf{Relação com este projeto}
 \end{columns}
 \par\vspace{2mm}
-\begin{columns}[T]
-\column{.55\textwidth}
-\textbf{EoH / ReEvo:} LLMs geram e evoluem código de heurísticas; há ganhos nos testes.
-\column{.41\textwidth}
-Nosso foco é escolher entre ações já implementadas durante a busca.
-\end{columns}
-\par\vspace{2mm}
-\begin{columns}[T]
-\column{.55\textwidth}
-\textbf{CIPHEUR (modo online):} a LLM usa indicadores e histórico para escolher uma intervenção registrada.
-\column{.41\textwidth}
-Seleção por LLM já existe; queremos isolar o efeito da informação.
-\end{columns}
-\par\vspace{2mm}
-\begin{columns}[T]
-\column{.55\textwidth}
-\textbf{Raoofi et al.:} a LLM ajusta a busca; melhora a qualidade média, mas aumenta o tempo, sob igual número de iterações.
-\column{.41\textwidth}
-Comparar sob tempo total igual e testar o valor adicional do histórico.
-\end{columns}
+\linhareferencia{\textbf{EoH / ReEvo:} LLMs geram e evoluem código de heurísticas; há ganhos nos testes.}{Nosso foco é escolher entre ações já implementadas durante a busca.}
+\linhareferencia{\textbf{CIPHEUR (modo online):} a LLM usa indicadores e histórico para escolher uma intervenção registrada.}{Seleção por LLM já existe; queremos isolar o efeito da informação.}
+\linhareferencia[0mm]{\textbf{Raoofi et al.:} a LLM ajusta a busca; melhora a qualidade média, mas aumenta o tempo, sob igual número de iterações.}{Comparar sob tempo total igual e testar o valor adicional do histórico.}
 \fonte{Da Ros et al. (2026); Liu et al. (2024), EoH; Ye et al. (2024), ReEvo; Cheng et al. (2026), CIPHEUR, preprint; Raoofi et al. (2026). Resultados delimitados aos testes de cada artigo.}
 \end{frame}
 % 5 --- 65 segundos
@@ -142,9 +146,10 @@ Comparar sob tempo total igual e testar o valor adicional do histórico.
 \begin{block}{Nosso recorte em FO, no problema dos cartões}
 Acrescentar o histórico ao estado da busca melhora a recuperação o suficiente para compensar o tempo da consulta?
 \end{block}
+\respiro
 \textbf{Hipótese:} com margem de melhoria e tempo para intervir, a LLM com histórico supera o controle convencional selecionado na validação.
-\medskip
-\par\textbf{Contribuição esperada:} medir o efeito adicional do histórico e delimitar ganhos, perdas e custos, com ações e orçamento controlados.
+\separagrupos
+\textbf{Contribuição esperada:} medir o efeito adicional do histórico e delimitar ganhos, perdas e custos, com ações e orçamento controlados.
 \fonte{Raoofi et al. (2026), limitações da avaliação. O recorte estado/histórico é uma proposta deste projeto; sua originalidade ainda precisa ser estabelecida.}
 \end{frame}
 % 6 --- 65 segundos
@@ -159,15 +164,15 @@ Acrescentar o histórico ao estado da busca melhora a recuperação o suficiente
 \node[caixa,left=of exec] (fim) {Verificar solução\\FO continua};
 \draw[seta] (rf)--(fo);\draw[seta] (fo)--(cp);\draw[seta] (cp)--(llm);\draw[seta] (llm)--(exec);\draw[seta] (exec)--(fim);
 \end{tikzpicture}
-\medskip
+\respiro
 \raggedright
 \textbf{Uma decisão de recuperação por execução.} RF inicializa a execução-base; os comparadores reutilizam cópias do checkpoint.
-\par\medskip
+\respiro
 \small O fluxo pressupõe RF viável e estagnação detectada; a figura resume o ramo com LLM.
 \end{frame}
 % 7 --- 55 segundos
 \begin{frame}{O histórico é a informação que vamos variar}
-\begin{columns}[T]
+\begin{columns}[T,onlytextwidth]
 \column{.48\textwidth}
 \begin{block}{Entrada}
 Descrição do problema; estado atual; catálogo de ações; orçamento restante.
@@ -181,16 +186,17 @@ A identificação de uma ação já implementada.
 Exemplos: deslocar uma janela de períodos ou revisar um grupo de cartões.
 \end{block}
 \end{columns}
-\medskip
-\textbf{A LLM escolhe; não gera código nem certifica viabilidade.}\newline
+\separagrupos
+\textbf{A LLM escolhe; não gera código nem certifica viabilidade.}
+\respiro
 Resposta inválida ou falha: acionar a política convencional de contingência e contabilizar o custo.
 \end{frame}
 % 8 --- 75 segundos
 \begin{frame}{Como comparar sem favorecer a LLM}
-\begin{columns}[T]
+\begin{columns}[T,onlytextwidth]
 \column{.48\textwidth}
 \textbf{Cinco estratégias}
-\begin{enumerate}
+\begin{enumerate}\setlength{\itemsep}{3pt}
 \item FO sem intervenção.
 \item Ação fixa.
 \item Escolha aleatória.
@@ -207,30 +213,33 @@ Catálogo comum às intervenções.\newline
 Sementes pareadas e repetições.
 \end{block}
 \end{columns}
-\medskip
+\separagrupos
 \textbf{Dois contrastes:} LLM com histórico vs. melhor convencional na validação; LLM com vs. sem histórico.
-\medskip
-\par\small Inferência, tentativas, validação e solver entram no orçamento.
+\respiro
+\small Inferência, tentativas, validação e solver entram no orçamento.
 \end{frame}
 % 9 --- 50 segundos
 \begin{frame}{O que será medido}
 \textbf{Medida principal:} qualidade final da melhor solução viável.
-\medskip
-\par\textbf{Medidas adicionais:} proporção de retomadas, tempo até a primeira melhoria, respostas inválidas, tokens e custo monetário.
+\respiro
+\textbf{Medidas adicionais:} proporção de retomadas, tempo até a primeira melhoria, respostas inválidas, tokens e custo monetário.
+\respiro
 \begin{block}{Aprendizado dos testes preliminares}
 Selecionar casos com margem de melhoria antes de comparar os controladores.
 \end{block}
 \end{frame}
 % 10 --- 50 segundos
 \begin{frame}{Três meses para produzir uma resposta delimitada}
-\begin{description}
+\begin{description}\setlength{\itemsep}{4pt}
 \item[Mês 1] Consolidar modelo e métodos, integrar LLM e fixar o protocolo após pilotos.
 \item[Mês 2] Executar comparações e a ablação do histórico.
 \item[Mês 3] Analisar ganhos e falhas; escrever e disponibilizar materiais.
 \end{description}
+\respiro
 \begin{block}{Resposta que o estudo deve entregar}
 Entender se o histórico ajuda a recuperar a busca e se o benefício compensa o custo --- inclusive se a resposta for negativa.
 \end{block}
+\respiro
 \textbf{Planejamento incremental:} a rápida evolução da IA motiva estudos curtos dentro da agenda de doutorado. Os resultados orientam os próximos passos e a atualização dos modelos e métodos.
 \end{frame}
 \end{document}
