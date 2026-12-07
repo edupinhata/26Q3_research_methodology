@@ -1,22 +1,52 @@
-RASTREABILIDADE DA APRESENTAÇÃO — revisão de 02/12/2026
+ATUALIZAÇÃO DE 07/12/2026 — versão atual com 17 slides. Os antigos slides 17–19 foram removidos; o cronograma (antigo 20) é agora 17. A síntese de avaliação está na fala do slide 15, e detalhes permanecem nas notas de apoio. Roteiro: 1048 palavras, 540 s de fala planejada e 60 s de margem. O slide 13 também foi reorganizado para destacar a hipótese. O mapeamento de 04/12 abaixo documenta a versão inicial de 20 slides; suas fontes continuam válidas.
 
-Figura adaptada (slide 2)
-Amaral, seção 3.2, Figura 2, página impressa 35 / PDF 37, no arquivo ../references/auditoria-rastreabilidade/fontes/amaral.pdf. A própria legenda/texto atribui inspiração a Pinto e Santos (2022). Conferida visualmente no PDF completo. Pinto, Figura 10, impressa 36 / PDF 38, também foi inspecionada.
-Adaptações: canais de pedido e tipos agrupados em “Pedidos”; gráficas e operadores representados por ícones vetoriais originais; estoque, regiões e perguntas de decisão explicitados com base na descrição de Amaral, pp. 35–36. O desenho representa categorias de alternativas, não uma rede com uma única gráfica/operador. A janela de tempo foi expressa em palavras; não se reproduziu a Figura 3.
+RASTREABILIDADE DA APRESENTAÇÃO V2 — 04/12/2026
 
-Base RF/FO (slide 3)
-Amaral, seções 4.1–4.3, impressas 41–47. A escolha de blocos binários e quantidades reotimizáveis segue a variante declarada no pré-projeto, não uma afirmação de equivalência integral à implementação do autor.
+Escopo e bases
+A v2 implementa as decisões de apresentacao-v2.txt, autorizadas em 04/12/2026. Preserva o objetivo, a hipótese e o experimento de ../entrega/main.tex, já submetido. Não amplia a campanha atual para uma segunda heurística. Nenhuma alteração ao artigo ou à versão publicada no site foi feita nesta implementação.
+As afirmações bibliográficas abaixo foram confrontadas com a auditoria existente e com as seções pertinentes dos PDFs completos locais. Não foram inferidas de abstracts; não foram executados os algoritmos dos artigos. Auditoria detalhada, incluindo números: ../references/auditoria-rastreabilidade/auditoria-rastreabilidade.txt. PDFs: ../references/auditoria-rastreabilidade/fontes/. Referências completas: ../entrega/bibliografia.bib.
 
-Síntese dos antecedentes (slide 4)
-Os localizadores de Da Ros, EoH, ReEvo e CIPHEUR constam da auditoria geral já existente. As afirmações foram mantidas no alcance dessa auditoria e do estado da arte da entrega: geração/evolução de código versus seleção de intervenções registradas. Não foram acrescentados números ou alegações de resultados universais. CIPHEUR é identificado como preprint.
-Raoofi, seções 5.1 e 5.3–5.4, páginas 12 e 15–17: orçamento por iterações, melhoria do gap médio frente ao ALNS adaptativo e aumento de tempo. Não é uma comparação sob igualdade de tempo, nem gap com ótimo provado.
+SLIDE 2 — CONTEXTO
+Da Ros et al. (2026), daros.pdf: seções 5.3.1, 6.1 e 7, páginas editoriais 272:8, 272:12–14 e 272:23–24. A seção 6.1.2, PDF p. 13, distingue formas de uso nos métodos de solução, incluindo ajuste de parâmetros e seleção de algoritmos. A revisão cobre estudos até o final de 2024. O desenho informação → seleção → execução sintetiza o foco escolhido no projeto, não uma reprodução de arquitetura apresentada na revisão.
 
-Ponto em aberto e contribuição proposta (slide 5)
-Raoofi, seção 5.6, página 19 / PDF 19: declara ausência de ablação controlada da interface e deixa para trabalho futuro ablação que isole a contribuição dos blocos. Seção 6, p. 21, reafirma a limitação de não realizar ablação individual dos blocos. Conferido novamente no texto completo local, não apenas no abstract.
-O contraste estado versus estado+histórico em FO é uma escolha deste projeto inspirada por essa limitação; não é atribuído literalmente a Raoofi. O slide distingue o ponto em aberto dos autores do recorte proposto e não afirma originalidade comprovada.
+SLIDE 3 — RESULTADOS DOS ANTECEDENTES
+EoH, Liu et al. (2024), eoh.pdf: seções 3.1–3.4, PDF pp. 3–4, para geração/evolução de descrições e código. Resultados: seção 4.2, PDF/editoriais pp. 6–7; Tabela 1, p. 7. No conjunto 1k C500, excesso de recipientes de 2,13% contra 4,50% de Best Fit e 6,75% de FunSearch. Há empate e derrota em outros conjuntos. Isso sustenta a síntese de superar referências em parte dos testes, sem ganho universal.
+ReEvo, Ye et al. (2024), reevo.pdf: seção 4, pp. 3–5, geração, reflexão, cruzamento e mutação. Resultados: seção 5.1, Tabela 1, p. 5. No TSP200, KGLS-ReEvo reduz o gap de 0,284% para 0,216% frente a KGLS, ambos com 2,52 s de execução. O tempo não inclui evolução prévia da heurística. A linha conjunta EoH/ReEvo é qualitativa; não combina percentuais de experimentos distintos.
+CIPHEUR, Cheng et al. (2026), cipheur.pdf, preprint v1: seções 3.2–3.5, pp. 4–5, especialmente 3.4 para seleção online de unidades registradas. Seções 4.1–4.2, p. 6; Tabela 1, p. 7: campanha L002, 40 pares, ganho médio online de 0,336% no objetivo frente a CHILS. Limitação de custo: seção 4.1 e parágrafo Scope, p. 9; contabilização de inferência incompleta. O slide trata apenas desse modo e domínio; não afirma economia de tempo ou recursos.
+Raoofi et al. (2026), raoofi.pdf: seções 4.2–4.4, pp. 7–11, interface de sete blocos e ajustes de parâmetros de ALNS. Seção 5.1, p. 12: mesmo número de 1000 iterações. Seção 5.3, Tabela 5, pp. 15–16: gap médio de 0,18% contra 2,93% do ALNS adaptativo, relativo à melhor solução observada, não ótimo provado. Seção 5.4, p. 17: tempo médio de 979 s contra 238 s. A síntese preserva melhor qualidade média acompanhada de maior tempo; não sustenta vantagem sob tempo equivalente.
 
-Slides 6–10
-Método, hipótese, comparadores, métricas, condições de validade e cronograma derivados de ../entrega/main.tex. O aprendizado dos testes preliminares no slide 9 deriva de ../experiments/reports/relatorio-experimentos.md: selecionar casos com margem de melhoria antes de comparar os controladores. As contagens e os detalhes dos pilotos permanecem no relatório, sem exposição no slide ou na fala principal. Não se apresenta vantagem da LLM como resultado obtido.
+SLIDES 4–5 — PROBLEMA E FIGURA ADAPTADA
+Amaral (2025), amaral.pdf, seção 3.2, Figura 2, página impressa 35 / PDF 37; descrição pp. 35–36. A legenda/texto indica inspiração em Pinto e Santos (2022). Pinto, Figura 10, impressa 36 / PDF 38, havia sido conferido na revisão v1.
+Adaptação: canais e tipos agrupados em Pedidos; gráficas, operadores e clientes representados por ícones TikZ redesenhados. A figura representa categorias da cadeia, não um modelo com um único agente por categoria. O caminhão representa transporte por operadores/serviços, não roteirização. Prazos e perdas por atraso não significam permitir entrega arbitrariamente tardia: o modelo inclui janelas e modalidades.
+As três caixas separam decisões, restrições e função objetivo. “Dimensionar lotes” é a entrada didática para decisões integradas que também abrangem produção, estoque e distribuição; não representa sozinho todo o modelo.
 
-Verificação de produção
-Dez slides 16:9, fonte Beamer de 12 pt. Diagramas em TikZ, sem imagens externas e sem capturas das páginas das dissertações. Roteiro com tempos-alvo de 30, 70, 65, 75, 65, 65, 55, 75, 50 e 50 segundos (600 no total); duração sujeita a ensaio do apresentador.
+SLIDES 6–7 — EXEMPLO CONSTRUÍDO PARA A APRESENTAÇÃO
+Não é extração de resultado de Pinto/Amaral nem execução do gerador. Um tipo de cartão, uma gráfica, uma região e um operador; quatro dias; capacidade 100/dia; lote mínimo 40 quando há produção; estoque inicial zero; atendimento no próprio dia.
+Demanda/envio: [40,60,0,80]; produção: [100,0,0,80]; estoque final: [60,0,0,0]; preparo: [1,0,0,1]; operador: [1,1,0,1]. Balanço: estoque anterior + produção – envio = estoque final. Capacidade e lote mínimo satisfeitos. Não foram especificados custos, tempos de transporte ou todas as restrições do modelo completo; a solução ilustra apenas as condições simplificadas, sem alegação de ótimo ou certificação da instância completa.
+Destaque nas binárias explica o particionamento de RF/FO; não significa que as quantidades sejam entradas fixas. Não há variável “número de caminhões” inventada para o modelo.
+
+SLIDES 8–10 — RF, FO E ENTRADA DA LLM
+Amaral, seções 4.1–4.3, páginas impressas 41–47 / PDF 43–49: base conceitual de Relax-and-Fix e Fix-and-Optimize. A variante apresentada segue expressamente ../entrega/main.tex, metodologia: somente binárias são particionadas; quantidades continuam reotimizáveis em seus domínios. Não se afirma identidade integral com a implementação de Amaral.
+RF: fixa decisões anteriores, impõe integralidade no bloco corrente e relaxa binárias futuras para [0,1]. Pode falhar em obter viabilidade. FO: mantém a integralidade, libera um bloco e fixa as demais binárias. A aceitação exige viabilidade e melhoria. As tabelas mostram um estado didático de cada método; não são registros de execução.
+Entrada LLM: entrega, subseção “Decisões da LLM e hipótese”. Rodada de FO sem melhora acima da tolerância; uma decisão de recuperação por execução, escolhida em catálogo fixo; validar resposta e solução; continuar FO. Exemplos de janela são ações propostas no texto, não resultados validados da integração.
+
+SLIDE 11 — LACUNA
+Raoofi, seção 5.6, p. 19; seção 6, p. 21: ausência de ablação individual controlada dos blocos da interface, proposta como trabalho futuro. A comparação de histórico em FO é um recorte deste projeto inspirado pela limitação, não recomendação literal dos autores. A arquitetura de controle por LLM não é apresentada como inédita e a originalidade da pergunta não é declarada comprovada.
+
+SLIDES 12–14 — OBJETIVO E HIPÓTESE
+Entrega, seções Objetivos e Metodologia: avaliação delimitada de seleção por LLM e inclusão do histórico em FO, sob tempo equivalente. Hipótese condicionada a margem demonstrada e orçamento suficiente; comparador escolhido na validação. As cinco metas específicas foram agrupadas em desempenho (qualidade/viabilidade e variação), informação (ablação) e custos/limites (métricas e caracterização de ganhos/perdas). A questão mais ampla é motivação, não nova promessa experimental.
+
+SLIDES 15–18 — EXPERIMENTO E COMPARAÇÕES
+Derivados do protocolo da entrega, subseções “Decisões da LLM e hipótese” e avaliação comparativa. Fluxo condicionado a RF obter viabilidade e FO atingir estagnação. RF constrói a solução antes das cópias, sem repetição da construção em cada condição. O checkpoint será selecionado pela regra predefinida, sem conhecimento do ganho posterior da LLM.
+As linhas reunidas no desenho representam procedimento comum às execuções independentes, não mistura das soluções. Cinco estratégias, seis condições: quatro convencionais e LLM com/sem histórico. Slide 16 reutiliza o mesmo desenho e destaca as quatro condições em painel estático, sem ocultar informação dependente de animação.
+Catálogo comum às intervenções; mesmo orçamento total incluindo preparação, seleção, inferência, tentativas, validação e solver. Sem intervenção é um controle e não precisa selecionar ação do catálogo. O adaptativo usa desempenho anterior ao checkpoint conforme protocolo. Mesma LLM/configuração na ablação; custo adicional de histórico contabilizado.
+Todas as seis condições são comparadas. Duas perguntas guiam os contrastes principais predefinidos: LLM com histórico versus convencional selecionado na validação; com versus sem histórico. Demais comparações são descritivas, conforme o texto já submetido. Não selecionar comparador ou conclusões apenas pelo resultado favorável.
+
+SLIDES 19–20 — MÉTRICAS, PILOTOS E CONTINUIDADE
+Entrega: qualidade final da melhor solução viável, proporção de retomadas acima da tolerância, tempo até primeira melhoria, inválidas, tokens/custo. Não atribuir tempo fictício aos episódios sem recuperação. Os pilotos já relatados na entrega e em ../experiments/reports/relatorio-experimentos.md não demonstraram vantagem da LLM. O aprendizado exposto é buscar casos com margem demonstrada; não apresentar os testes como confirmação da hipótese.
+Cronograma de três meses preservado. A justificativa sobre velocidade de evolução da IA é uma motivação do autor aprovada no planejamento, não resultado dos artigos. Recorte facilita controle dos efeitos e viabilidade; continuidade entre heurísticas é agenda futura. Conclusões condicionadas à configuração e aos casos avaliados. A declaração de uso de IA permanece explícita.
+
+VERIFICAÇÃO DA V2
+20 páginas 16:9, Beamer 12 pt, rodapé somente com página atual. Fonte autocontida, diagramas vetoriais TikZ. PDF exportado e todas as páginas renderizadas para conferência; revisão ampliada das tabelas, fluxo e painel. Compilação final sem avisos de caixa excedente ou caracteres ausentes.
+Roteiro: 1176 palavras de fala sugerida; tempos-alvo somam 600 s. A duração real depende de ensaio, pausas e ritmo. Notas de apoio estão separadas da fala cronometrada.
+V1 preservada integralmente em backup-v1-2026-12-04/, com manifesto SHA-256. O backup inclui fonte, PDF, roteiro, rastreabilidade, leia-me e planejamento da época. A versão pública permaneceu v1.

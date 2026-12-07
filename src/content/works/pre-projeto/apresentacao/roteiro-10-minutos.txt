@@ -1,68 +1,72 @@
-ROTEIRO DE ENSAIO — 10 MINUTOS
-Revisão de 02/12/2026. Dez slides sem animações; soma dos tempos-alvo: 600 segundos. Duração ainda não medida em ensaio. A banca inteira tem 15–20 minutos conforme as instruções da disciplina.
+ROTEIRO DE FALA — APRESENTAÇÃO V2 — 07/12/2026
+17 slides. Fala planejada: 9 minutos (540 s), com 1 minuto de margem até o limite de 10 minutos para pausas e explicação das figuras.
+O texto abaixo é uma sugestão de fala, não deve ser lido integralmente como obrigação. Confirmar a duração em ensaio.
+Os tempos são metas, não uma medição de apresentação real. Não ler as fontes e notas técnicas dos slides em voz alta.
 
-FIO CONDUTOR
-Problema concreto → base RF/FO e decisão de busca → antecedentes → ponto em aberto e contribuição → intervenção proposta → isolamento do histórico → comparação → evidência e plano.
+SLIDE 01 — Título | 00:00–00:10 (10 s)
+Vou apresentar uma proposta para investigar quando orientar uma heurística por uma LLM ajuda a obter soluções melhores, considerando também o custo dessa orientação.
 
-1 | 0:00–0:30 | Pergunta de abertura (30 s)
-“Quero investigar quando compensa consultar uma LLM para orientar uma heurística. O ambiente será o dimensionamento de lotes e a distribuição de cartões.” A apresentação trata de um estudo planejado, não de superioridade já demonstrada.
-Transição: primeiro, quais decisões precisam ser tomadas nesse ambiente?
+SLIDE 02 — Contexto: decisões durante a busca | 00:10–00:35 (25 s)
+Uma heurística precisa fazer escolhas durante a busca: quais decisões reconsiderar, onde concentrar esforço e quando mudar de estratégia. A ideia aqui é fornecer informações da busca a uma LLM e pedir que selecione uma ação já implementada. O interesse científico está em saber quando essa orientação compensa seu custo.
 
-2 | 0:30–1:40 | Figura do problema (70 s)
-Percorra pedidos, gráficas, transporte e clientes. O desenho adapta a Figura 2 de Amaral e agrupa os canais de pedido; os ícones foram redesenhados em TikZ. Há vários tipos de cartão, gráficas e operadores; o desenho agrupa alternativas e não representa uma única rota obrigatória.
-Dimensionar lotes é decidir quanto produzir e em quais períodos. Também escolhemos gráfica, estoque, operador e serviço, respeitando capacidades, lotes mínimos e janelas de atendimento. Exemplo apenas didático: antecipar a produção pode facilitar a entrega, mas aumenta o estoque; transporte barato pode não atender ao prazo. Maximiza-se receita menos custos e perdas por atraso, não simplesmente minimiza-se frete.
-Minha atuação profissional motiva a escolha; os três meses de estudo usam dados sintéticos e não dependem de acesso a dados reais.
-Transição: como obter e melhorar um plano que combine essas decisões?
+SLIDE 03 — Antecedentes e resultados | 00:35–01:20 (45 s)
+Já existem resultados nessa direção. EoH e ReEvo usam LLMs para gerar e evoluir heurísticas, que superaram referências em parte dos testes. CIPHEUR seleciona intervenções durante a busca e obteve ganhos modestos no domínio avaliado, mas sem contabilização completa da inferência. Raoofi usa a LLM para ajustar parâmetros e encontrou melhor qualidade média, porém com mais tempo, sob o mesmo número de iterações. Portanto, qualidade e custo precisam ser analisados juntos; esses resultados não demonstram uma vantagem universal.
 
-3 | 1:40–2:45 | O que herdamos de Amaral (65 s)
-RF constrói por blocos: decisões anteriores fixas, bloco atual inteiro, futuros temporariamente relaxados. Relaxar permite valores fracionários nesses blocos. FO parte de um plano viável e libera parte das decisões para revisão, preservando as demais fixações.
-Use períodos como exemplo de blocos. Na variante prevista, os blocos são binários; quantidades continuam reotimizáveis. Um solver resolve cada subproblema. RF faz vários subproblemas na inicialização, não uma única chamada; pode falhar em obter viabilidade.
-A pergunta no fim do slide faz a ponte: se FO para de melhorar, qual bloco ou ação de recuperação escolher? RF/FO são a base do estudo; a contribuição investigada está na orientação dessa escolha.
+SLIDE 04 — Ambiente dos cartões | 01:20–01:40 (20 s)
+O ambiente escolhido é o planejamento integrado de produção e distribuição de cartões. Pedidos precisam passar por gráficas e operadores até chegar aos clientes. Minha atuação profissional motiva esse domínio, mas a campanha de três meses utilizará instâncias sintéticas, sem depender de acesso a dados reais.
 
-4 | 2:45–4:00 | Como as referências levam ao projeto (75 s)
-Da Ros organiza diferentes usos das LLMs. EoH e ReEvo geram/evoluem código; seus ganhos motivam o tema, mas não respondem diretamente ao valor de uma consulta durante a busca. Não comparar os números de experimentos distintos nem afirmar ganhos uniformes.
-CIPHEUR, no modo online, já usa estado e histórico para selecionar intervenções registradas. Portanto, selecionar ações com LLM tem antecedentes; não é alegação de invenção deste projeto. O artigo é consultado como preprint.
-Raoofi estrutura informações para a LLM ajustar parâmetros de uma busca adaptativa. As soluções médias melhoram sob o mesmo número de iterações, mas a execução leva mais tempo. Isso conduz a duas escolhas: controlar o tempo total e testar o efeito da informação adicional.
-Transição: que aspecto dessa informação ainda merece um teste controlado?
+SLIDE 05 — Três perguntas do problema | 01:40–02:00 (20 s)
+Podemos organizar o problema em três perguntas. O que decidir: quanto produzir e em quais períodos. O que respeitar: capacidades, lotes mínimos e prazos. E o que buscamos: maximizar a receita descontando custos e perdas por atraso. A distribuição faz parte desse planejamento integrado.
 
-5 | 4:00–5:05 | Lacuna, hipótese e contribuição (65 s)
-Raoofi afirma que a análise observacional não isola causalmente o efeito de cada bloco de informação e deixa ablações para trabalho futuro. Nosso recorte não replica todos esses blocos: testa estado versus estado acrescido de histórico em outro ambiente, a recuperação de FO nos cartões.
-A hipótese principal compara a LLM com histórico ao convencional escolhido na validação, em casos com margem de melhoria e tempo para intervir. A comparação com/sem histórico estima seu efeito adicional; não é a mesma comparação.
-Contribuição pretendida: evidência controlada sobre a utilidade dessa informação e seus custos no recorte estudado. A originalidade da arquitetura não está estabelecida. Resultado negativo também é informativo; não se promete generalização para outros domínios.
-Transição: como transformar essa pergunta em uma intervenção observável?
+SLIDE 06 — Tabela: decisões desconhecidas | 02:00–02:25 (25 s)
+Para tornar isso concreto, cada coluna representa um dia. Simplifiquei para um tipo de cartão, uma gráfica, uma região e um operador. A demanda é conhecida. Precisamos decidir as ativações destacadas e também calcular produção, estoque e envio. As linhas em destaque são binárias: sim ou não.
 
-6 | 5:05–6:10 | Onde a LLM entra (65 s)
-Percorra o fluxo. RF inicializa a execução-base por instância e semente. FO melhora até uma rodada completa sem ganho acima da tolerância, quando se salva o checkpoint. Esse gatilho não prova ótimo local ou global.
-A LLM escolhe uma ação de catálogo. Uma rotina valida a escolha; falhas acionam contingência. O solver executa, o verificador checa a solução e FO prossegue com o tempo restante. Há uma única decisão de recuperação por execução a partir do checkpoint; tentativas por erro não são novas intervenções.
-O fluxo depende de RF viável e estagnação detectada. Comparadores recebem cópias do mesmo checkpoint; RF não é reiniciado em cada ramo.
+SLIDE 07 — Tabela: solução possível | 02:25–03:00 (35 s)
+Aqui está uma solução possível sob as condições simplificadas. No primeiro dia, produzimos cem cartões, enviamos quarenta e guardamos sessenta. No segundo, usamos esse estoque sem produzir novamente. No quarto, produzimos e enviamos oitenta. Respeitamos capacidade de cem e lote mínimo de quarenta quando há produção. Isso mostra o que esperamos como saída, mas não prova que essa seja a melhor solução: faltaria comparar os custos e as alternativas.
 
-7 | 6:10–7:05 | O que será variado (55 s)
-A LLM recebe problema, estado, catálogo e orçamento. Apenas uma condição acrescenta tentativas anteriores, seus tempos e ganhos. O restante é mantido comum, incluindo modelo e configuração.
-Exemplo: escolher a ação já implementada que desloca uma janela de períodos. A resposta é um identificador de ação, não código nem uma solução de produção. Solver e verificador executam e checam. Falhas e respostas inválidas entram na avaliação com seu custo, sem exclusão seletiva.
-Transição: para saber se essa escolha vale a pena, precisamos dos controles.
+SLIDE 08 — RF: construir por blocos | 03:00–03:45 (45 s)
+Relax-and-Fix procura construir uma solução por etapas. Nesta variante, dividimos as decisões binárias em blocos de dias. No exemplo, as ativações do primeiro dia já estão fixas. No segundo, precisam ser zero ou um. Nos dias futuros, permitimos temporariamente valores entre zero e um para simplificar o subproblema. Depois fixamos o bloco decidido e avançamos. As quantidades continuam reotimizáveis em seus domínios. Essa divisão pode facilitar a construção, mas RF pode falhar em encontrar uma solução viável.
 
-8 | 7:05–8:20 | Experimento e dois contrastes (75 s)
-Cinco estratégias: continuar FO, ação fixa, escolha aleatória, controle adaptativo baseado no desempenho observado e LLM. A última tem duas versões, com e sem histórico: seis condições.
-Dois contrastes principais: LLM com histórico versus melhor convencional selecionado na validação; a mesma LLM com versus sem histórico. Catálogo comum às intervenções, mesmo checkpoint, sementes pareadas e repetições.
-O tempo após o checkpoint inclui inferência, tentativas, validação e solver. O custo comum de preparação RF/FO é reportado à parte. O teste usa instâncias-base separadas das de desenvolvimento e validação, com parâmetros congelados.
-Transição: qual evidência poderá apoiar ou contrariar a hipótese?
+SLIDE 09 — FO: melhorar por blocos | 03:45–04:15 (30 s)
+Fix-and-Optimize começa com uma solução completa e viável. Liberamos um bloco de decisões binárias, mantendo as outras fixas. No exemplo, reconsideramos o segundo dia. Liberar não significa relaxar: as ativações continuam sendo zero ou um. O solver também pode reajustar quantidades. Aceitamos apenas uma solução viável e melhor, e repetimos com outros blocos.
 
-9 | 8:20–9:10 | Medidas e aprendizado dos testes preliminares (50 s)
-Fala sugerida:
-“A medida principal será a qualidade da melhor solução viável ao final do mesmo orçamento de tempo. Também vamos registrar se a busca voltou a melhorar, quanto demorou até a primeira melhoria, respostas inválidas e custos das consultas. O aprendizado dos testes preliminares foi a necessidade de selecionar casos em que ainda exista margem de melhoria antes de comparar os controladores. Para demonstrar essa margem, buscaremos uma solução viável melhor, sem revelá-la aos controladores. Assim, evitamos avaliar recuperação onde já não há o que melhorar. Esse aprendizado orienta o experimento; ainda não demonstra vantagem da LLM.”
-Transição: como organizar essa avaliação nos três meses?
+SLIDE 10 — Entrada da LLM | 04:15–04:45 (30 s)
+A LLM entra quando uma rodada completa de FO termina sem melhoria acima da tolerância. Recebe informações da busca e escolhe uma ação de um catálogo fixo, como deslocar ou ampliar uma janela. Ela não preenche a solução: o solver executa o subproblema e verificamos o resultado. Cada execução terá uma decisão de recuperação e depois continuará FO.
 
-10 | 9:10–10:00 | Plano incremental e mensagem final (50 s)
-Fala sugerida (aproximadamente 100 palavras):
-“No primeiro mês, consolidamos os métodos, integramos a LLM e fixamos o protocolo. No segundo, executamos as comparações; no terceiro, analisamos e escrevemos. Os três meses são um primeiro estudo dentro da agenda de doutorado. Como os modelos e métodos de IA evoluem rapidamente, fixar todas as escolhas técnicas por quatro anos pode torná-las desatualizadas. Ciclos curtos permitem usar os resultados para orientar o próximo estudo e atualizar essas escolhas, mantendo a continuidade da investigação. Aqui, queremos descobrir se o histórico ajuda a escolher uma recuperação e se o benefício compensa o custo, mesmo que a resposta seja negativa.”
-O alvo continua sendo 50 segundos; confirmar em ensaio. Detalhes de escopo e exemplos de estudos futuros ficam nas notas de apoio abaixo.
+SLIDE 11 — Lacuna e contribuição | 04:45–05:10 (25 s)
+Raoofi aponta que não isolou a contribuição dos diferentes blocos de informação fornecidos à LLM. Além disso, a melhoria observada consumiu mais tempo. Nosso recorte é estudar orientação na recuperação de FO, separando o efeito adicional do histórico e contabilizando o tempo total. A contribuição esperada é evidência experimental sobre benefícios e limites.
 
-PREPARAÇÃO PARA PERGUNTAS
-Por que uma LLM? Interpretar estado e histórico motiva a investigação, mas não estabelece superioridade; o controle adaptativo é essencial.
-Qual a inovação? O recorte e a evidência experimental pretendida: efeito incremental do histórico na recuperação de FO com catálogo comum e tempo total igual. Não se afirma primeira arquitetura de controle por LLM nem lacuna inédita comprovada.
-Isso é uma reprodução de Raoofi? Não. Seu ponto em aberto motiva a pergunta; ambiente, heurística e variável informacional são distintos.
-Qual modelo/tamanho da amostra? Definidos nos pilotos, conforme recursos, e congelados antes do teste.
-Por que uma única intervenção? Isola o efeito e limita o estudo a três meses.
-Fontes e localizadores: rastreabilidade-apresentacao.txt; referências completas em ../entrega/bibliografia.bib; auditoria geral em ../references/auditoria-rastreabilidade/auditoria-rastreabilidade.txt.
+SLIDE 12 — Questão maior e objetivo | 05:10–05:40 (30 s)
+A questão maior é quando uma LLM consegue transformar informações da busca em escolhas úteis, compensando seu custo. O estudo de três meses investiga uma parte dessa questão: o efeito da seleção por LLM e da inclusão do histórico na recuperação de estagnação em FO. Os cartões fornecem o ambiente experimental para comparar qualidade e custo com controles convencionais.
 
-Planejamento do doutorado: os três meses delimitam este experimento, não a duração da agenda científica. A pergunta mais ampla pode permanecer relevante enquanto modelos e métodos mudam. Estudos seguintes podem investigar intervenções repetidas, outros modelos e transferência entre domínios. A configuração de cada experimento permanece congelada após a validação; atualização técnica ocorre entre estudos, preservando a comparação controlada.
+SLIDE 13 — Hipótese de pesquisa | 05:40–06:05 (25 s)
+A hipótese é que a LLM informada pelo estado e pelo histórico selecione ações que produzam, em média, soluções viáveis melhores que o controlador convencional escolhido na validação, sob o mesmo tempo total de recuperação. Avaliaremos isso quando houver possibilidade de melhoria demonstrada e tempo suficiente para consultar a LLM e executar a intervenção.
+
+SLIDE 14 — Objetivos específicos | 06:05–06:30 (25 s)
+Os objetivos específicos se organizam em três grupos. Desempenho: comparar qualidade, viabilidade e variação entre casos. Informação: estimar o efeito adicional do histórico. Custos e limites: medir retomadas, tempo, respostas inválidas e inferência, identificando ganhos, ausência de evidência ou perdas. Isso mantém o estudo delimitado e permite resultados úteis mesmo sem vantagem da LLM.
+
+SLIDE 15 — Fluxograma do experimento | 06:30–07:30 (60 s)
+O fluxo começa pelo problema. RF procura uma solução inicial viável; FO tenta melhorá-la até atingir o critério de estagnação. Nesse ponto salvamos o estado completo da busca, o checkpoint, e criamos cópias iguais. Cada cópia segue uma das quatro condições convencionais ou uma das duas condições de LLM. Depois da decisão, FO continua em cada execução independente. Compararemos as seis condições pela qualidade da melhor solução viável ao final do mesmo tempo total, incluindo a consulta à LLM e a execução. Queremos verificar se a orientação ajuda e se acrescentar histórico traz benefício. Na comparação do histórico, mantemos a mesma LLM e configuração. Também mediremos proporção de retomadas, tempo até a primeira melhoria e custos.
+
+SLIDE 16 — Painel: quatro controles | 07:30–08:00 (30 s)
+Este painel amplia as quatro condições convencionais. A primeira continua FO sem intervenção adicional. A segunda usa uma ação fixa; a terceira sorteia uma ação; a quarta escolhe conforme o desempenho observado das ações, usando o histórico disponível antes do checkpoint. As intervenções compartilham o catálogo. Todas as condições recebem o mesmo orçamento de recuperação.
+
+SLIDE 17 — Cronograma e agenda maior | 08:00–09:00 (60 s)
+No primeiro mês, consolidamos os métodos, integramos a LLM e usamos pilotos para fixar o protocolo. No segundo, executamos as comparações e a ablação do histórico. No terceiro, analisamos resultados e falhas e escrevemos o relatório. Esse recorte permite controlar os efeitos e produzir uma resposta viável. Também evita depender de uma configuração tecnológica planejada rigidamente para quatro anos: a IA evolui rapidamente. A questão científica mais ampla permanece e pode orientar uma sequência de estudos, inclusive com outras heurísticas. Isso é continuidade futura, não compromisso desta campanha. As conclusões serão condicionadas à LLM, às instâncias e ao orçamento avaliados; resultados negativos também ajudam a identificar quando a orientação não compensa.
+NOTAS DE APOIO — FORA DA FALA CRONOMETRADA
+- Os antigos slides 17–19 foram retirados em 07/12/2026. O cronograma passou de 20 para 17. A síntese de avaliação acompanha a fala do fluxograma (slide 15), sem texto adicional no slide.
+- Protocolo preservado: sementes pareadas, repetições, separação por instância-base entre desenvolvimento/validação/teste e congelamento antes do teste. Custo comum de RF/FO anterior ao checkpoint relatado à parte.
+- Duas comparações principais: LLM com histórico versus convencional escolhido na validação; mesma LLM com versus sem histórico. Demais comparações descritivas.
+- Os pilotos não demonstram vantagem da LLM. Seu aprendizado foi buscar casos com margem de melhoria; métricas adicionais incluem inválidas, tokens e custo monetário.
+- Tabelas dos slides 6–9: exemplo didático construído para esta apresentação; não é resultado de Pinto/Amaral nem solução ótima certificada. Os números são quantidades abstratas de cartões, sem alegação de capacidade industrial real.
+- Slide 6: lote mínimo de 40 somente quando se produz. Exemplo assume envio/atendimento no próprio dia. No problema completo existem modalidades de transporte, prazos e perdas por atraso.
+- RF/FO: apenas binárias são particionadas nesta variante; quantidades preservam os domínios do modelo. RF é executado na construção inicial de cada instância/semente, antes das cópias; não é reexecutado a cada condição de recuperação.
+- Checkpoint: estado preservado da busca, incluindo solução, indicadores e histórico anterior. Usa-se o primeiro que satisfizer o critério fixado, sem seleção pelo ganho posterior da LLM.
+- Margem de melhoria: demonstrada por uma solução viável melhor encontrada por execução de referência limitada. Essa solução não é revelada aos controladores. Sem margem demonstrada, relatar à parte; sem casos suficientes, considerar a hipótese não avaliada adequadamente.
+- História adicional pode aumentar tokens e latência: esse custo entra no orçamento. Comparador convencional é escolhido na validação, não a posteriori no teste.
+- Não são seis heurísticas: são seis condições de recuperação sobre o mesmo FO. Cinco estratégias, sendo LLM avaliada com duas versões de informação.
+- Respostas inválidas acionam a contingência definida no protocolo e são registradas; não se executa código gerado pela LLM.
+- Não converter ausência de evidência em prova de equivalência. Diferenças pareadas serão agregadas por instância, com intervalos de confiança e tamanhos de efeito.
+- Apresentação não modifica o texto submetido. Guias de banca anteriores podem usar a numeração v1; consultar a rastreabilidade v2 para localizar os tópicos.
+
+Contagem automatizada da fala sugerida: 1048 palavras. Tempo planejado: 540 s; margem de 60 s até dez minutos.

@@ -1,10 +1,14 @@
 \documentclass[aspectratio=169,12pt]{beamer}
 \usepackage[brazil]{babel}
 \usepackage[T1]{fontenc}
-\usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta}
+\usepackage{lmodern}
+\usepackage{tikz,array,colortbl,tabularx}
+\usetikzlibrary{positioning,arrows.meta,calc}
 \definecolor{azul}{HTML}{163C50}
 \definecolor{verde}{HTML}{167D8D}
+\definecolor{fixo}{HTML}{E4E8EB}
+\definecolor{decidir}{HTML}{CBE9E8}
+\definecolor{relaxado}{HTML}{FBE8BF}
 \setbeamercolor{normal text}{fg=azul,bg=white}
 \setbeamercolor{frametitle}{fg=azul}
 \setbeamercolor{structure}{fg=verde}
@@ -13,34 +17,45 @@
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{footline}{\hfill\small\insertframenumber\hspace{5mm}\vspace{3mm}}
 \setbeamersize{text margin left=8mm,text margin right=8mm}
-\newcommand{\fonte}[1]{\vfill{\scriptsize\color{azul!80}Fonte: #1}}
-% Separação visual sem alterar os tamanhos de fonte do tema.
-\newcommand{\respiro}{\par\vspace{3mm}}
-\newcommand{\separagrupos}{\par\vspace{2mm}{\color{verde!35}\hrule height .4pt}\vspace{2mm}}
-\setbeamertemplate{block begin}{%
-  \par\vspace{1.5mm}%
-  \begin{beamercolorbox}[sep=1.2mm]{block title}%
-    \usebeamerfont*{block title}\insertblocktitle
-  \end{beamercolorbox}%
-  \nointerlineskip
-  \usebeamerfont{block body}%
-  \begin{beamercolorbox}[sep=1.2mm,vmode]{block body}%
-}
+\setbeamertemplate{block begin}{\par\vspace{1.5mm}\begin{beamercolorbox}[sep=1.5mm]{block title}\usebeamerfont*{block title}\insertblocktitle\end{beamercolorbox}\nointerlineskip\usebeamerfont{block body}\begin{beamercolorbox}[sep=1.5mm,vmode]{block body}}
 \setbeamertemplate{block end}{\end{beamercolorbox}\vspace{1.5mm}}
-\setbeamercolor{faixa literatura}{fg=azul,bg=azul!5}
-\newcommand{\linhareferencia}[3][2mm]{%
-  \begin{beamercolorbox}[sep=1.2mm,wd=\textwidth]{faixa literatura}%
-    \begin{minipage}[t]{.54\linewidth}\raggedright #2\end{minipage}\hfill
-    \begin{minipage}[t]{.42\linewidth}\raggedright #3\end{minipage}%
-  \end{beamercolorbox}\par\vspace{#1}%
-}
-
-\tikzset{caixa/.style={draw=verde,rounded corners,align=center,minimum height=1cm,text width=3.7cm,fill=verde!5},seta/.style={-{Stealth},thick,verde}}
+\newcommand{\respiro}{\par\vspace{3mm}}
+\newcommand{\fonte}[1]{\vfill\par{\scriptsize\color{azul!80}Fonte: #1\par}}
+\newcommand{\nota}[1]{\vfill\par{\small\color{azul!85}#1\par}}
+\newcommand{\linha}[2]{\begin{beamercolorbox}[sep=1.5mm]{block body}\begin{minipage}[t]{.44\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[t]{.52\linewidth}\raggedright #2\end{minipage}\end{beamercolorbox}\vspace{2mm}}
+\newcommand{\celfixo}{\cellcolor{fixo}Fixo}
+\newcommand{\celdecidir}{\cellcolor{decidir}\shortstack{Decidir\\0 ou 1}}
+\newcommand{\celrelaxado}{\cellcolor{relaxado}Relaxado}
+\newcommand{\lfo}{\cellcolor{decidir}\shortstack{Rever\\0 ou 1}}
+\newcommand{\celquant}{\cellcolor{azul!4}Reotimizar}
+\tikzset{seta/.style={-{Stealth},thick,verde},no/.style={draw=verde,rounded corners=2pt,align=center,fill=verde!5,text width=2.65cm,minimum height=.85cm,inner sep=3pt,font=\small}}
 \title{Orientação de heurísticas por grandes modelos de linguagem em otimização combinatória: estudo de caso em produção e distribuição de cartões}
 \author{Eduardo Pinhata}
 \institute{UFABC --- Metodologia de Pesquisa em Ciência da Computação}
 \date{Dezembro de 2026}
-
+% Fluxo reutilizado sem deslocamento entre visão geral e painel de detalhe.
+\newcommand{\fluxo}{%
+\node[no] (p) at (1.55,0) {Problema\\dos cartões};
+\node[no] (rf) at (5.1,0) {RF: solução\\inicial viável};
+\node[no,fill=decidir] (fo) at (8.65,0) {FO: busca\\melhorias};
+\node[no] (cp) at (12.2,0) {Estagnação:\\checkpoint};
+\foreach \a/\b in {p/rf,rf/fo,fo/cp} \draw[seta] (\a)--(\b);
+\node[no,text width=4.2cm] (cop) at (10.6,-1.35) {Criar cópias do mesmo checkpoint};
+\draw[seta] (cp.south)--(12.2,-.65)-|(cop.north);
+\node[no,text width=3.15cm] (conv) at (2,-2.85) {4 condições\\convencionais};
+\node[no,text width=3.15cm] (sem) at (7,-2.85) {LLM\\sem histórico};
+\node[no,text width=3.15cm] (com) at (12,-2.85) {LLM\\com histórico};
+\draw[verde,thick] (cop.south)--(10.6,-2.05)--(2,-2.05);
+\draw[verde,thick] (10.6,-2.05)--(12,-2.05);
+\foreach \x/\b in {2/conv,7/sem,12/com} \draw[seta] (\x,-2.05)--(\b.north);
+\node[no,fill=decidir,text width=4.1cm] (cont) at (6.2,-4.55) {Executar cada condição\\e continuar FO};
+\node[no,text width=4.1cm] (aval) at (11.65,-4.55) {Comparar qualidade,\\recuperação e custos};
+\foreach \a/\x in {conv/2,sem/7,com/12} \draw[verde,thick] (\a.south)--(\x,-3.65);
+\draw[verde,thick] (2,-3.65)--(12,-3.65);
+\draw[seta] (6.2,-3.65)--(cont.north);
+\draw[seta] (cont)--(aval);
+\node[font=\small,verde] at (6.7,-5.45) {Mesmo tempo total de recuperação; execuções independentes};
+}
 % Ícones vetoriais originais; cadeia adaptada de Amaral, Figura 2, p. 35.
 \tikzset{
  pics/cartao/.style={code={
@@ -60,186 +75,249 @@
    \draw[thick,fill=white] (\x,.25) circle (.13);
    \draw[thick,rounded corners=3pt] (\x-.16,-.35)--(\x-.16,-.04)--(\x+.16,-.04)--(\x+.16,-.35);}}}
 }
+
 \begin{document}
-% 1 --- 30 segundos
-\begin{frame}
-\titlepage
+% 01 | 10 s
+\begin{frame}\titlepage\end{frame}
+% 02 | 25 s
+\begin{frame}{LLMs podem orientar decisões durante a busca}
+\begin{block}{Uma heurística precisa escolher}
+Quais decisões reconsiderar? Qual região explorar? Quando mudar de estratégia?
+\end{block}
+\respiro
+\begin{tikzpicture}
+\node[no,text width=3.8cm,font=\normalsize] (e) at (2,0) {Informações\\da busca};
+\node[no,text width=3.8cm,font=\normalsize] (l) at (7,0) {LLM seleciona\\uma ação};
+\node[no,text width=3.8cm,font=\normalsize] (h) at (12,0) {Heurística executa\\e avalia};
+\draw[seta] (e)--(l);\draw[seta] (l)--(h);
+\end{tikzpicture}
+\respiro
+\textbf{Questão:} as escolhas ajudam o suficiente para compensar o custo da orientação?
+\fonte{Da Ros et al. (2026), revisão dos usos de LLMs; foco deste projeto: seleção de ações.}
 \end{frame}
-% 2 --- 70 segundos
-\begin{frame}{Cartões: produção e distribuição integradas}
-\centering
+% 03 | 45 s
+\begin{frame}{Antecedentes: o que já foi demonstrado}
+\small
+\begin{columns}[T,onlytextwidth]\column{.44\textwidth}\textbf{Estudo e uso da LLM}\column{.52\textwidth}\textbf{Principal resultado observado}\end{columns}
+\respiro
+\linha{\textbf{EoH e ReEvo}\\Geram e evoluem heurísticas.}{Geraram heurísticas que superaram métodos de referência em parte dos testes.}
+\linha{\textbf{CIPHEUR --- modo online}\\Seleciona intervenções na busca.}{Soluções ligeiramente melhores que o comparador no domínio avaliado; custo de inferência incompleto.}
+\linha{\textbf{Raoofi et al.}\\Ajusta parâmetros da busca.}{Melhor qualidade média, mas maior tempo de execução, sob o mesmo número de iterações.}
+\fonte{Liu et al. (2024); Ye et al. (2024); Cheng et al. (2026), preprint; Raoofi et al. (2026). Ganhos delimitados aos testes; geração prévia e orientação online têm custos distintos.}
+\end{frame}
+% 04 | 20 s
+\begin{frame}{Estudo de caso: produção e distribuição de cartões}
+\vspace{4mm}\centering
 \begin{tikzpicture}
 \foreach \x/\titulo in {0/Pedidos,3.55/Gráficas,7.1/Transporte,10.65/Clientes} {
  \node[draw=verde!35,fill=verde!4,rounded corners,minimum width=3cm,minimum height=2.15cm] at (\x,0) {};
  \node[font=\bfseries] at (\x,.73) {\titulo};
 }
-\pic[azul] at (0,.15) {cartao};
-\pic[azul] at (3.55,.08) {fabrica};
-\pic[azul] at (7.1,.15) {caminhao};
-\pic[azul] at (10.65,.12) {pessoas};
-\node[font=\small,align=center] at (0,-.76) {Demanda};
-\node[font=\small,align=center] at (3.55,-.76) {Produzir / estocar};
-\node[font=\small,align=center] at (7.1,-.76) {Operador / serviço};
-\node[font=\small,align=center] at (10.65,-.76) {Região / prazo};
+\pic[azul] at (0,.15) {cartao};\pic[azul] at (3.55,.08) {fabrica};
+\pic[azul] at (7.1,.15) {caminhao};\pic[azul] at (10.65,.12) {pessoas};
+\node[font=\small] at (0,-.76) {Demanda};
+\node[font=\small] at (3.55,-.76) {Produzir / estocar};
+\node[font=\small] at (7.1,-.76) {Operador / serviço};
+\node[font=\small] at (10.65,-.76) {Região / prazo};
 \foreach \x in {0,3.55,7.1} \draw[seta] (\x+1.5,0)--(\x+2.05,0);
-\node[font=\small,align=center,anchor=north,text width=3.15cm] at (3.55,-1.28) {\textbf{Quanto e quando?}\\Onde produzir?\\Quanto estocar?};
-\node[font=\small,align=center,anchor=north,text width=3.15cm] at (7.1,-1.28) {\textbf{Como distribuir?}\\Qual serviço usar?};
-\node[font=\small,align=center,anchor=north,text width=3.15cm] at (10.65,-1.28) {\textbf{Quando atender?}\\Dentro da janela};
 \end{tikzpicture}
-\raggedright
-\separagrupos
-\textbf{Dimensionar lotes:} quanto produzir e em quais períodos.
-\par\smallskip
-\small Respeitar capacidades, lotes mínimos e prazos.\\
-Maximizar receita menos custos e perdas por atraso.
-\par\medskip
-\fonte{Adaptado de Amaral (2025), Figura 2, p. 35, inspirada em Pinto e Santos (2022).}
-\end{frame}
-% 3 --- 65 segundos
-\begin{frame}{Amaral fornece a base: RF constrói; FO melhora}
-\begin{columns}[T,onlytextwidth]
-\column{.48\textwidth}
-\begin{block}{Relax-and-Fix (RF)}
-Constrói a solução por blocos.
-\end{block}
-\begin{itemize}\setlength{\itemsep}{3pt}
-\item Passado: decisões fixas.
-\item Bloco atual: decisões inteiras.
-\item Futuro: relaxação temporária.
-\end{itemize}
-\column{.48\textwidth}
-\begin{block}{Fix-and-Optimize (FO)}
-Parte de uma solução viável.
-\end{block}
-\begin{itemize}\setlength{\itemsep}{3pt}
-\item Libera um bloco para revisão.
-\item Mantém as demais fixações.
-\item Aceita melhorias viáveis.
-\end{itemize}
-\end{columns}
+\respiro\raggedright
+\textbf{Produção, estoque e distribuição precisam ser planejados juntos.}
 \respiro
-\textbf{No estudo:} blocos de variáveis binárias; quantidades reotimizáveis. Um solver resolve os subproblemas.
-\separagrupos
-\textbf{Decisão que queremos orientar:} qual bloco revisar quando FO deixa de melhorar?
-\fonte{Amaral (2025), métodos RF/FO; variante operacional e pergunta deste projeto.}
+A atuação profissional motiva a escolha do domínio.\\
+O estudo proposto usa instâncias sintéticas.
+\fonte{Figura adaptada de Amaral (2025), Figura 2, p. 35, inspirada em Pinto e Santos (2022). Ícones redesenhados; transporte representa operadores e serviços, não roteirização de caminhões.}
 \end{frame}
-% 4 --- 75 segundos
-\begin{frame}{Da literatura ao recorte: orientar decisões da busca}
-\small
-\textbf{Da Ros et al. (2026):} LLMs podem gerar métodos ou orientar sua aplicação.
-\par\vspace{2mm}
-\begin{columns}[T,onlytextwidth]
-\column{.54\textwidth}
-\textbf{O que os trabalhos mostram}
-\column{.42\textwidth}
-\textbf{Relação com este projeto}
-\end{columns}
-\par\vspace{2mm}
-\linhareferencia{\textbf{EoH / ReEvo:} LLMs geram e evoluem código de heurísticas; há ganhos nos testes.}{Nosso foco é escolher entre ações já implementadas durante a busca.}
-\linhareferencia{\textbf{CIPHEUR (modo online):} a LLM usa indicadores e histórico para escolher uma intervenção registrada.}{Seleção por LLM já existe; queremos isolar o efeito da informação.}
-\linhareferencia[0mm]{\textbf{Raoofi et al.:} a LLM ajusta a busca; melhora a qualidade média, mas aumenta o tempo, sob igual número de iterações.}{Comparar sob tempo total igual e testar o valor adicional do histórico.}
-\fonte{Da Ros et al. (2026); Liu et al. (2024), EoH; Ye et al. (2024), ReEvo; Cheng et al. (2026), CIPHEUR, preprint; Raoofi et al. (2026). Resultados delimitados aos testes de cada artigo.}
-\end{frame}
-% 5 --- 65 segundos
-\begin{frame}{A lacuna escolhida: informação útil a que custo?}
-\textbf{Ponto em aberto em Raoofi:} falta isolar, por ablação, a contribuição dos blocos de informação fornecidos à LLM.
-\begin{block}{Nosso recorte em FO, no problema dos cartões}
-Acrescentar o histórico ao estado da busca melhora a recuperação o suficiente para compensar o tempo da consulta?
-\end{block}
-\respiro
-\textbf{Hipótese:} com margem de melhoria e tempo para intervir, a LLM com histórico supera o controle convencional selecionado na validação.
-\separagrupos
-\textbf{Contribuição esperada:} medir o efeito adicional do histórico e delimitar ganhos, perdas e custos, com ações e orçamento controlados.
-\fonte{Raoofi et al. (2026), limitações da avaliação. O recorte estado/histórico é uma proposta deste projeto; sua originalidade ainda precisa ser estabelecida.}
-\end{frame}
-% 6 --- 65 segundos
-\begin{frame}{Proposta: uma intervenção quando FO estagna}
+% 05 | 20 s
+\begin{frame}{Decisões, restrições e objetivo}
 \centering
-\begin{tikzpicture}[node distance=7mm and 7mm]
-\node[caixa] (rf) {RF constrói\\solução inicial};
-\node[caixa,right=of rf] (fo) {FO busca melhorias};
-\node[caixa,right=of fo] (cp) {Estagnação\\Salvar checkpoint};
-\node[caixa,below=of cp,fill=azul!12] (llm) {LLM escolhe\\uma ação do catálogo};
-\node[caixa,left=of llm] (exec) {Validar escolha\\Solver executa ação};
-\node[caixa,left=of exec] (fim) {Verificar solução\\FO continua};
-\draw[seta] (rf)--(fo);\draw[seta] (fo)--(cp);\draw[seta] (cp)--(llm);\draw[seta] (llm)--(exec);\draw[seta] (exec)--(fim);
+\begin{tikzpicture}
+\foreach \x in {0,4.85,9.7} \node[draw=verde!45,fill=azul!3,rounded corners=3pt,minimum width=4.5cm,minimum height=4.8cm] at (\x,0) {};
+\draw[seta,line width=1.2pt] (-.65,.6)--(-.65,1.12)--(-1,1.5);
+\draw[seta,line width=1.2pt] (-.65,1.12)--(-.25,1.5);
+\node[font=\Large\bfseries,verde] at (.55,1.12) {?};
+\draw[verde,thick] (3.95,.65)--(3.95,1.5) (5.75,.65)--(5.75,1.5);
+\draw[verde,thick] (4.2,1.08)--(4.65,.7)--(5.45,1.45);
+\draw[verde,thick] (9.7,1.1) circle (.5);\draw[verde] (9.7,1.1) circle (.25);
+\draw[seta] (10.45,1.75)--(9.7,1.1);
+\node[font=\bfseries,align=center] at (0,.05) {O que decidir?};
+\node[font=\bfseries,align=center] at (4.85,.05) {O que respeitar?};
+\node[font=\bfseries,align=center] at (9.7,.05) {O que buscamos?};
+\node[text width=3.95cm,align=center,anchor=north] at (0,-.5) {Dimensionar lotes: quanto produzir e em quais períodos.};
+\node[text width=3.95cm,align=center,anchor=north] at (4.85,-.5) {Capacidades, lotes mínimos e prazos.};
+\node[text width=3.95cm,align=center,anchor=north] at (9.7,-.5) {Maximizar receita menos custos e perdas por atraso.};
 \end{tikzpicture}
-\respiro
-\raggedright
-\textbf{Uma decisão de recuperação por execução.} RF inicializa a execução-base; os comparadores reutilizam cópias do checkpoint.
-\respiro
-\small O fluxo pressupõe RF viável e estagnação detectada; a figura resume o ramo com LLM.
+\fonte{Modelo integrado apresentado por Pinto (2022) e retomado por Amaral (2025).}
 \end{frame}
-% 7 --- 55 segundos
-\begin{frame}{O histórico é a informação que vamos variar}
+% 06 | 25 s
+\begin{frame}{Exemplo: o que precisamos planejar?}
+\small Um tipo de cartão, uma gráfica, uma região e um operador. Período = \textbf{dia}.\normalsize
+\respiro
+\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X*{4}{>{\centering\arraybackslash}p{1.85cm}}}
+\rowcolor{azul}\color{white}Informação / decisão &\color{white}Dia 1&\color{white}Dia 2&\color{white}Dia 3&\color{white}Dia 4\\
+\rowcolor{azul!4}Demanda a atender &40&60&0&80\\
+\rowcolor{decidir}\textbf{Preparar a produção?} &\textbf{?}&\textbf{?}&\textbf{?}&\textbf{?}\\
+\rowcolor{decidir}\textbf{Ativar o operador?} &\textbf{?}&\textbf{?}&\textbf{?}&\textbf{?}\\
+Produção (cartões) &?&?&?&?\\
+Estoque ao final do dia &?&?&?&?\\
+Envio (cartões) &?&?&?&?\\
+\end{tabularx}
+\respiro\small
+Capacidade: 100/dia. Lote mínimo: 40. Estoque inicial: zero. Atendimento no dia.
+\nota{Destaque: decisões binárias (sim/não). Quantidades também são calculadas pelo solver. Exemplo didático simplificado.}
+\end{frame}
+% 07 | 35 s
+\begin{frame}{Uma solução possível para os quatro dias}
+\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X*{4}{>{\centering\arraybackslash}p{1.85cm}}}
+\rowcolor{azul}\color{white}Informação / decisão &\color{white}Dia 1&\color{white}Dia 2&\color{white}Dia 3&\color{white}Dia 4\\
+\rowcolor{azul!4}Demanda a atender &40&60&0&80\\
+\rowcolor{decidir}\textbf{Preparar a produção?} &Sim&Não&Não&Sim\\
+\rowcolor{decidir}\textbf{Ativar o operador?} &Sim&Sim&Não&Sim\\
+Produção (cartões) &100&0&0&80\\
+Estoque ao final do dia &60&0&0&0\\
+Envio (cartões) &40&60&0&80\\
+\end{tabularx}
+\respiro
+\textbf{Dia 1:} produzir 100, enviar 40, guardar 60.\\[2mm]
+\textbf{Dia 2:} enviar os 60 do estoque, sem produzir.
+\nota{Solução possível sob as condições simplificadas; não é ótimo demonstrado. Encontrar a melhor exige comparar receitas, custos e perdas.}
+\end{frame}
+% 08 | 45 s
+\begin{frame}{Relax-and-Fix: construir a solução por blocos}
+\textbf{Exemplo: decidir as ativações do dia 2.}
+\respiro
+\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X*{4}{>{\centering\arraybackslash}p{1.85cm}}}
+\rowcolor{azul}\color{white}Informação / decisão &\color{white}Dia 1&\color{white}Dia 2&\color{white}Dia 3&\color{white}Dia 4\\
+Preparar a produção? &\celfixo&\celdecidir&\celrelaxado&\celrelaxado\\
+Ativar o operador? &\celfixo&\celdecidir&\celrelaxado&\celrelaxado\\
+Produção (cartões) &\celquant&\celquant&\celquant&\celquant\\
+\end{tabularx}
+\respiro
+\textbf{Fixo:} manter o valor escolhido.\quad
+\textbf{Relaxado:} permitir temporariamente valores entre 0 e 1.
+\respiro\textbf{Ao avançar para o dia 3:} dias 1--2 fixos; dia 3: decidir 0 ou 1; dia 4 relaxado.
+\fonte{Amaral (2025), RF. No projeto, apenas binárias são particionadas; quantidades preservam seus domínios. RF pode falhar em obter viabilidade.}
+\end{frame}
+% 09 | 30 s
+\begin{frame}{Fix-and-Optimize: melhorar uma solução viável}
+\textbf{Exemplo: reconsiderar as ativações do dia 2.}
+\respiro
+\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X*{4}{>{\centering\arraybackslash}p{1.85cm}}}
+\rowcolor{azul}\color{white}Informação / decisão &\color{white}Dia 1&\color{white}Dia 2&\color{white}Dia 3&\color{white}Dia 4\\
+Preparar a produção? &\celfixo&\lfo&\celfixo&\celfixo\\
+Ativar o operador? &\celfixo&\lfo&\celfixo&\celfixo\\
+Produção (cartões) &\celquant&\celquant&\celquant&\celquant\\
+\end{tabularx}
+\respiro
+\textbf{Liberar não é relaxar:} as ativações continuam sendo 0 ou 1.
+\respiro\textbf{O solver resolve o subproblema.} Quantidades reotimizáveis em todos os dias. Aceitar somente solução viável e melhor.
+\fonte{Amaral (2025), FO; variante operacional declarada no pré-projeto. O bloco liberado muda ao longo da busca.}
+\end{frame}
+% 10 | 30 s
+\begin{frame}{A LLM orienta a escolha da recuperação}
+\textbf{Estagnação:} uma rodada completa de FO sem melhoria acima da tolerância.
+\respiro
 \begin{columns}[T,onlytextwidth]
-\column{.48\textwidth}
-\begin{block}{Entrada}
-Descrição do problema; estado atual; catálogo de ações; orçamento restante.
-\par\medskip
-\textbf{Com histórico:} tentativas anteriores, tempos e ganhos.
+\column{.35\textwidth}
+\begin{block}{LLM}
+Recebe estado, informações disponíveis, catálogo e orçamento.
+\respiro
+\textbf{Qual bloco reconsiderar?}\par\hfill\tikz\draw[seta] (0,0)--(1.3,0);
 \end{block}
-\column{.48\textwidth}
-\begin{block}{Saída}
-A identificação de uma ação já implementada.
-\par\medskip
-Exemplos: deslocar uma janela de períodos ou revisar um grupo de cartões.
+\column{.61\textwidth}
+\begin{block}{Ação já implementada}
+Por exemplo: deslocar ou ampliar uma janela de dias.
 \end{block}
+\centering
+\begin{tikzpicture}
+\foreach \x/\dia in {0/1,1.9/2,3.8/3,5.7/4} \node[draw=verde,minimum width=1.7cm,minimum height=.8cm] at (\x,0) {Dia \dia};
+\draw[verde,line width=1.5pt,rounded corners] (.95,-.5) rectangle (4.7,.5);
+\end{tikzpicture}
 \end{columns}
-\separagrupos
-\textbf{A LLM escolhe; não gera código nem certifica viabilidade.}
 \respiro
-Resposta inválida ou falha: acionar a política convencional de contingência e contabilizar o custo.
+Validar escolha $\rightarrow$ solver executa $\rightarrow$ verificar solução $\rightarrow$ FO continua.
+\nota{Uma decisão de recuperação por execução a partir do checkpoint. Respostas inválidas acionam contingência. A LLM não calcula a solução nem certifica viabilidade.}
 \end{frame}
-% 8 --- 75 segundos
-\begin{frame}{Como comparar sem favorecer a LLM}
-\begin{columns}[T,onlytextwidth]
-\column{.48\textwidth}
-\textbf{Cinco estratégias}
-\begin{enumerate}\setlength{\itemsep}{3pt}
-\item FO sem intervenção.
-\item Ação fixa.
-\item Escolha aleatória.
-\item Controle adaptativo convencional.
-\item Escolha por LLM.
-\end{enumerate}
-\column{.48\textwidth}
-\textbf{Seis condições experimentais}\par
-\medskip
-Quatro convencionais + LLM com e sem histórico.
-\begin{block}{Controles comuns}
-Mesmo checkpoint e tempo total.\newline
-Catálogo comum às intervenções.\newline
-Sementes pareadas e repetições.
-\end{block}
-\end{columns}
-\separagrupos
-\textbf{Dois contrastes:} LLM com histórico vs. melhor convencional na validação; LLM com vs. sem histórico.
-\respiro
-\small Inferência, tentativas, validação e solver entram no orçamento.
-\end{frame}
-% 9 --- 50 segundos
-\begin{frame}{O que será medido}
-\textbf{Medida principal:} qualidade final da melhor solução viável.
-\respiro
-\textbf{Medidas adicionais:} proporção de retomadas, tempo até a primeira melhoria, respostas inválidas, tokens e custo monetário.
-\respiro
-\begin{block}{Aprendizado dos testes preliminares}
-Selecionar casos com margem de melhoria antes de comparar os controladores.
-\end{block}
-\end{frame}
-% 10 --- 50 segundos
-\begin{frame}{Três meses para produzir uma resposta delimitada}
-\begin{description}\setlength{\itemsep}{4pt}
-\item[Mês 1] Consolidar modelo e métodos, integrar LLM e fixar o protocolo após pilotos.
-\item[Mês 2] Executar comparações e a ablação do histórico.
-\item[Mês 3] Analisar ganhos e falhas; escrever e disponibilizar materiais.
-\end{description}
-\respiro
-\begin{block}{Resposta que o estudo deve entregar}
-Entender se o histórico ajuda a recuperar a busca e se o benefício compensa o custo --- inclusive se a resposta for negativa.
+% 11 | 25 s
+\begin{frame}{O ponto em aberto que motiva o recorte}
+\begin{block}{Raoofi et al.: informação e custo}
+Melhor qualidade média exigiu mais tempo. A contribuição isolada dos blocos de informação ficou para futuras ablações.
 \end{block}
 \respiro
-\textbf{Planejamento incremental:} a rápida evolução da IA motiva estudos curtos dentro da agenda de doutorado. Os resultados orientam os próximos passos e a atualização dos modelos e métodos.
+\textbf{Neste estudo:} avaliar a orientação durante a recuperação de FO e o efeito adicional do histórico, contabilizando o tempo total.
+\respiro
+\textbf{Contribuição esperada:} evidência sobre ganhos, perdas e custos nas condições avaliadas.
+\fonte{Raoofi et al. (2026), seções 5.3--5.6. O recorte é uma proposta deste projeto; não se afirma arquitetura inédita nem originalidade já comprovada.}
+\end{frame}
+% 12 | 30 s
+\begin{frame}{A questão maior e o objetivo deste estudo}
+\begin{block}{Questão que orienta a pesquisa}
+Quando uma LLM transforma informações da busca em escolhas úteis para uma heurística, compensando o custo dessa orientação?
+\end{block}
+\centering\color{verde}$\downarrow$\quad Neste projeto, investigaremos uma parte dessa questão.\color{azul}\raggedright
+\begin{block}{Objetivo do estudo de três meses}
+Avaliar o efeito da seleção por LLM e da inclusão do histórico na recuperação de estagnação em FO, comparando qualidade das soluções e custos com controles convencionais sob tempo total equivalente.
+\end{block}
+\nota{Ambiente experimental: dimensionamento integrado de lotes e distribuição de cartões.}
+\end{frame}
+% 13 | 25 s
+\begin{frame}{Hipótese de pesquisa}
+\begin{block}{Hipótese}
+A seleção de ações por uma LLM informada pelo \textbf{estado e pelo histórico da busca} produzirá, em média, \textbf{soluções viáveis melhores} que o controlador convencional escolhido na validação, sob o \textbf{mesmo tempo total de recuperação}.
+\end{block}
+\respiro
+Avaliaremos essa hipótese em situações com possibilidade de melhoria demonstrada e tempo suficiente para consultar a LLM e executar a intervenção.
+\nota{Hipótese a testar, não resultado obtido. Casos sem margem demonstrada serão relatados separadamente.}
+\end{frame}
+% 14 | 25 s
+\begin{frame}{Objetivos específicos}
+\begin{block}{Desempenho}
+Comparar qualidade e viabilidade; descrever a variação entre instâncias e estados de estagnação.
+\end{block}
+\begin{block}{Informação}
+Estimar o efeito adicional do histórico com a mesma LLM, com e sem essa informação.
+\end{block}
+\begin{block}{Custos e limites}
+Medir retomadas, tempo, respostas inválidas e custos; identificar ganhos, ausência de evidência ou perdas na amostra avaliada.
+\end{block}
+\end{frame}
+% 15 | 60 s
+\begin{frame}[t]{Proposta: o experimento completo}
+\vspace{4mm}\centering
+\begin{tikzpicture}\useasboundingbox (0,.55) rectangle (14,-5.8);\fluxo\end{tikzpicture}
+\end{frame}
+% 16 | 30 s
+\begin{frame}[t]{Quatro condições convencionais}
+\vspace{4mm}\centering
+\begin{tikzpicture}
+\useasboundingbox (0,.55) rectangle (14,-5.8);
+\begin{scope}[opacity=.16]\fluxo\end{scope}
+\node[no,text width=3.15cm,fill=decidir,line width=1.2pt] at (2,-2.85) {4 condições\\convencionais};
+\draw[seta,line width=1.2pt] (3.7,-2.85)--(4.65,-2.85);
+\node[anchor=north west,draw=verde,fill=white,rounded corners=3pt,inner sep=3mm,text width=8.35cm,align=left] at (4.65,.35) {\textbf{O que acontece após a estagnação?}\\[3mm]
+\textbf{Sem intervenção}\\FO continua sem ação adicional.\\[2mm]
+\textbf{Ação fixa}\\Aplicar uma ação predefinida.\\[2mm]
+\textbf{Escolha aleatória}\\Sortear uma ação do catálogo.\\[2mm]
+\textbf{Controle adaptativo}\\Escolher pelo desempenho observado das ações.\\[3mm]
+{\small Catálogo comum às intervenções; orçamento igual.}};
+\end{tikzpicture}
+\end{frame}
+% 17 | 60 s
+\begin{frame}{Três meses como primeiro passo da pesquisa}
+\small
+\textbf{Mês 1}\quad Consolidar métodos, integrar LLM e fixar protocolo após pilotos.\\[2mm]
+\textbf{Mês 2}\quad Executar comparações e ablação do histórico.\\[2mm]
+\textbf{Mês 3}\quad Analisar resultados e falhas; escrever e disponibilizar materiais.
+\normalsize\respiro
+\textbf{Por que esse recorte?} Controlar os efeitos, obter uma resposta viável e orientar os próximos estudos conforme a IA evolui.
+\respiro
+\textbf{Continuidade futura:} investigar se o efeito da orientação se mantém ou varia em outras heurísticas.
+\respiro
+\small Resultados dependem da LLM e das condições avaliadas. A configuração permanece fixa em cada campanha.
+\vfill\scriptsize IA auxiliou na organização, redação, adaptação gráfica e diagramação. O autor revisou o conteúdo e é responsável pela proposta.
 \end{frame}
 \end{document}

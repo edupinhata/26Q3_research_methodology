@@ -1,0 +1,384 @@
+APRESENTAÇÃO V2 — CONTEXTO E PLANEJAMENTO
+Registro da conversa de 02/12/2026.
+
+ESTADO DO TRABALHO
+Estamos planejando o novo fluxo em conjunto. Não alterar os slides, o roteiro, o PDF ou a versão no site até o usuário solicitar a aplicação das ideias. Este arquivo registra decisões e propostas; não é uma nova apresentação pronta.
+
+ESCOPO VIGENTE — FIDELIDADE AO TEXTO JÁ SUBMETIDO
+O usuário informou que o texto já foi submetido e não pode ser alterado para esta primeira apresentação. A decisão mais recente é manter objetivo, hipótese, objetivos específicos e experimento coerentes com esse texto.
+- Estudo de três meses: recuperação de estagnação em Fix-and-Optimize (FO), com RF na construção inicial, no problema integrado de cartões.
+- Avaliar o efeito da seleção por LLM e a contribuição adicional do histórico, com controles convencionais e tempo total equivalente.
+- Comparação entre diferentes heurísticas: somente possível desdobramento futuro, a mencionar no fechamento. Não é compromisso da campanha de três meses nem requisito para preparar esta apresentação.
+Esta decisão substitui a proposta anterior de incluir uma segunda heurística no estudo atual. A ideia foi preservada na seção de continuidade futura, não como escopo vigente.
+Continuamos apenas no planejamento: não alterar artigo, slides, roteiro, PDFs, código ou site.
+
+DIRECIONAMENTOS ACORDADOS
+- O foco científico é o uso de LLMs para orientar a resolução de problemas de otimização combinatória. O problema dos cartões é o estudo de caso.
+- A abertura deve introduzir esse contexto antes de apresentar o dimensionamento de lotes e a distribuição de cartões. Começar diretamente pelos cartões pode fazer o público interpretar o domínio de aplicação como o objetivo central.
+- Dez slides NÃO são mais uma restrição. Podemos aumentar a quantidade se isso tornar o fluxo e os grupos de informação mais claros.
+- O tempo-alvo continua sendo dez minutos; mais slides não autorizam aumentar a duração. O tempo precisa ser revisto quando o novo fluxo estiver definido e confirmado em ensaio.
+- Nos antecedentes, mostrar resultados concretos, além de explicar como cada trabalho utiliza a LLM.
+- Não é obrigatório apresentar percentuais. Um resultado pode ser uma capacidade demonstrada, um ganho de qualidade ou uma limitação observada.
+- Evitar a formulação vaga “melhorou”, sem esclarecer o que o trabalho conseguiu fazer. Distinguir descrição do método de evidência obtida.
+- Manter a tabela sintética e acessível; não transformar o slide em uma coleção de números difíceis de interpretar.
+
+TABELA APROVADA COMO BASE PARA OS ANTECEDENTES
+O usuário disse “Gostei dessa tabela” sobre a versão abaixo.
+
+| Estudo e uso da LLM | Principal resultado observado |
+| --- | --- |
+| EoH e ReEvo — geração e evolução de heurísticas. | Geraram heurísticas que superaram métodos de referência em parte dos testes. |
+| CIPHEUR — seleção de intervenções durante a busca. | A seleção por LLM produziu soluções ligeiramente melhores que o comparador no domínio avaliado. |
+| Raoofi — ajuste de parâmetros da busca. | A orientação por LLM melhorou a qualidade média das soluções, mas aumentou o tempo de execução. |
+
+Mensagem que a tabela deve responder: “O que já conseguiram fazer e o que aprenderam com isso?”
+A primeira coluna descreve o uso da LLM; a segunda comunica a evidência obtida. Exemplo: “usa LLM para selecionar intervenções” descreve o método; “essa seleção produziu soluções melhores nos testes” apresenta o resultado.
+A versão aprovada agrupa EoH e ReEvo para uma síntese qualitativa. Se forem usados resultados numéricos específicos, separar os estudos e identificar experimento, métrica e comparador; não combinar resultados de campanhas diferentes.
+
+LIMITES CIENTÍFICOS A PRESERVAR NA IMPLEMENTAÇÃO
+Esta tabela é uma síntese aprovada para o planejamento, não uma nova auditoria dos artigos. Ao preparar a v2, conferir as afirmações na auditoria existente e nos textos completos; não inferir contribuições a partir de abstracts.
+- EoH/ReEvo: distinguir geração/evolução prévia de heurísticas de consultas durante a execução da busca. Não pressupor ganhos uniformes ou que o tempo de execução inclua o custo de gerar a heurística.
+- CIPHEUR: a linha se refere ao modo online e ao domínio avaliado. Preservar a limitação da contabilização incompleta do custo de inferência.
+- Raoofi: a melhoria foi observada sob o mesmo número de iterações, com maior tempo. Não descrevê-la como vantagem sob tempo total equivalente. A referência de qualidade não é um ótimo comprovado.
+- As condições e limitações essenciais podem ser distribuídas entre tabela e fala, sem distorcer a evidência nem sobrecarregar o slide.
+
+QUESTÃO MAIS AMPLA E OBJETIVO DO ESTUDO — ENTENDIMENTO APROVADO
+A intenção científica é investigar a contribuição de LLMs para orientar heurísticas. A questão pode ser mais duradoura que o modelo escolhido, mas os resultados experimentais NÃO independem do modelo.
+
+Questão mais ampla, em formulação aprovada na conversa:
+“Queremos investigar quando uma LLM consegue transformar informações da busca em escolhas úteis para uma heurística e se os benefícios dessas escolhas compensam seu custo.”
+
+A pergunta da introdução do pré-projeto é:
+“Em quais condições e com base em quais informações da busca a orientação por LLM melhora o desempenho de heurísticas para otimização combinatória, considerando o custo dessa orientação?”
+
+Objetivo geral do texto submetido, referência para esta apresentação, conforme ../entrega/main.tex:
+“Avaliar, em uma campanha experimental delimitada no problema integrado de cartões, o efeito da seleção por LLM e da inclusão do histórico sobre a recuperação de estagnação em Fix-and-Optimize, comparando qualidade das soluções e custos sob orçamento de tempo equivalente.”
+
+Apresentar os níveis de forma explícita:
+- Agenda mais ampla: compreender em quais condições informações da busca permitem orientação útil por LLM, considerando o custo.
+- Estudo de três meses: avaliar a seleção por LLM e a contribuição adicional do histórico na recuperação de FO, com controles convencionais e tempo total equivalente. Não reduzir o objetivo apenas ao histórico; não acrescentar outra heurística ao experimento submetido.
+- Ambiente experimental: dimensionamento integrado de lotes de produção e distribuição de cartões. RF constrói a solução inicial e FO realiza o refinamento e a recuperação avaliados neste estudo.
+O estudo é um passo concreto da agenda de doutorado. Não promete responder por todas as LLMs, todos os problemas ou todas as condições de busca.
+
+DEPENDÊNCIA DO MODELO E DAS CONDIÇÕES
+Os resultados dependem da LLM e de sua versão/configuração, dos prompts e das informações fornecidas, das instâncias e do domínio, da heurística, do catálogo de ações, dos comparadores, do orçamento e das condições de execução. Uma LLM pode aproveitar o histórico; outra pode não o aproveitar ou consumir tempo demais.
+A generalidade do treinamento de uma LLM não estabelece, por si só, capacidade de orientar qualquer heurística. Não apresentar “motor estatístico generalista” como garantia de benefício, eficiência ou independência de modelo.
+Manter modelo e configuração fixos dentro da campanha, com registro suficiente para reprodução. Mudanças de modelo pertencem a novos estudos ou campanhas explicitamente delimitadas.
+
+DOIS TIPOS DE CONTRIBUIÇÃO
+1. Evidência empírica delimitada: nas condições testadas, a LLM ajudou, prejudicou ou não apresentou evidência suficiente de benefício na recuperação da heurística. Não generalizar automaticamente essa conclusão para outras LLMs ou domínios; ausência de evidência não prova equivalência.
+2. Contribuição metodológica esperada: um protocolo reutilizável para avaliar a orientação e separar o efeito da seleção por LLM do efeito adicional do histórico. No protocolo atual de FO, os contrastes são LLM com histórico versus o convencional selecionado na validação, e a mesma LLM com versus sem histórico. Uma eventual comparação futura entre heurísticas exigirá seu próprio protocolo; não modifica os contrastes do estudo submetido. Reutilizar o protocolo com outros modelos exige novas avaliações; não transfere automaticamente os resultados.
+
+QUALIDADE E EFICIÊNCIA
+Encontrar uma solução melhor e ser eficiente são questões distintas. A melhoria pode não compensar o tempo ou custo da orientação. A avaliação considera qualidade, tempo total (incluindo consultas) e custos de inferência; não promete vantagem da LLM.
+
+RELEVÂNCIA PARA O DOUTORADO
+Modelos podem mudar enquanto a questão científica e o método de avaliação continuam relevantes. Estudos curtos permitem atualizar escolhas técnicas entre campanhas e acumular evidências. O estudo de três meses fornece uma primeira resposta delimitada e orienta os próximos passos.
+Na apresentação v2, tornar visível a relação questão mais ampla → objetivo deste estudo → ambiente experimental, conforme a estrutura aprovada abaixo. A numeração final dos slides e os tempos ainda serão planejados; este registro não autoriza alterar a apresentação ou o texto do pré-projeto agora.
+
+LIGAÇÃO ENTRE QUESTÃO E OBJETIVO — ESTRUTURA APROVADA PARA A APRESENTAÇÃO
+Apresentar o objetivo do estudo ligado explicitamente à questão maior, após o público compreender o problema, RF/FO e a entrada da LLM. Reservar a justificativa do recorte para o fechamento, junto ao cronograma.
+
+No slide de objetivo, usar duas caixas conectadas:
+
+Caixa 1 — Questão que orienta a pesquisa
+“Quando uma LLM consegue transformar informações da busca em escolhas úteis para uma heurística, compensando o custo dessa orientação?”
+
+Conexão entre as caixas:
+“Neste projeto, investigaremos uma parte dessa questão.”
+
+Caixa 2 — Objetivo deste estudo (síntese coerente com o texto submetido)
+“Avaliar o efeito da seleção por LLM e da inclusão do histórico na recuperação de estagnação em Fix-and-Optimize, comparando qualidade das soluções e custos com controles convencionais sob tempo total equivalente.”
+Apresentar a seleção por LLM como foco da investigação e o histórico como fator adicional avaliado. Não incluir diferentes heurísticas como parte deste objetivo operacional.
+
+Identificar o dimensionamento integrado de lotes de produção e distribuição de cartões como ambiente experimental desse objetivo. As caixas comunicam a questão ampla e o recorte operacional; a formulação literal vigente no artigo está preservada na seção anterior. Não substituir a pergunta ampla apenas por uma avaliação de histórico nem prometer respondê-la integralmente com uma única campanha.
+
+HIPÓTESE E OBJETIVOS ESPECÍFICOS — COERENTES COM O TEXTO SUBMETIDO
+Apresentar esta parte após a ligação entre questão maior e objetivo do estudo. É permitido simplificar a linguagem e agrupar os itens visualmente, sem alterar o alcance científico do documento submetido.
+
+HIPÓTESE
+Formulação literal de referência em ../entrega/main.tex:
+“Em checkpoints com margem de melhoria demonstrada por uma solução viável melhor e orçamento suficiente para consulta e execução, a LLM informada pelo estado e pelo histórico produzirá, em média, soluções viáveis melhores que o controlador convencional escolhido na validação, sob tempo total equivalente.”
+
+Formulação acessível para a apresentação:
+“Em situações com margem de melhoria demonstrada e tempo suficiente para intervir, a seleção por LLM, informada pelo estado e pelo histórico, produzirá, em média, soluções viáveis melhores que o controlador convencional selecionado na validação, sob o mesmo tempo total de recuperação.”
+
+Destacar as condições sem enfraquecer ou ampliar a hipótese: margem demonstrada, orçamento para consulta e execução, qualidade média de soluções viáveis e comparador selecionado antes do teste. Não apresentar superioridade como resultado garantido ou válido para qualquer estado de busca.
+
+DOIS CONTRASTES PRINCIPAIS DENTRO DA COMPARAÇÃO DAS SEIS CONDIÇÕES
+- Principal: FO com seleção por LLM informada por estado e histórico versus FO com o controlador convencional selecionado na validação. Avalia a orientação por LLM nessa configuração.
+- Efeito adicional do histórico: a mesma LLM em FO com histórico versus sem histórico. É a ablação que estima a contribuição dessa informação; não substitui a hipótese principal.
+O histórico caracteriza a condição da LLM na hipótese submetida, mas não é o único foco da pesquisa. Não converter a hipótese em uma afirmação genérica sobre diferentes heurísticas.
+Todas as seis condições serão apresentadas e comparadas; os dois contrastes organizam a análise principal, e as demais comparações serão descritivas, conforme o texto submetido. Preservar o papel interpretativo de cada controle, detalhado no slide C planejado.
+
+OBJETIVOS ESPECÍFICOS — CINCO ITENS EM LINGUAGEM DE APRESENTAÇÃO
+1. Comparar qualidade e viabilidade das soluções obtidas com controladores por LLM e convencionais sob tempo total equivalente.
+2. Analisar a variação dos resultados entre as instâncias e os estados de estagnação avaliados, sem pretender isolar todos os fatores que explicam essa variação.
+3. Estimar a contribuição adicional do histórico, comparando a mesma LLM com e sem essa informação.
+4. Medir recuperação e custos: proporção de retomadas, tempo até a primeira melhoria, taxa de respostas inválidas e custos de inferência.
+5. Identificar, na amostra e no orçamento avaliados, ganhos, ausência de evidência ou perdas de desempenho frente aos comparadores.
+
+AGRUPAMENTO VISUAL PERMITIDO
+- Desempenho: objetivos 1 e 2.
+- Informação: objetivo 3.
+- Custos e limites: objetivos 4 e 5.
+Preservar os cinco significados, mesmo se organizados em três caixas. Variação entre instâncias/estados não significa comparação entre heurísticas.
+
+EXPERIMENTO A SER DEFENDIDO
+Manter as cinco estratégias e seis condições do texto: quatro controles convencionais em FO e duas condições da LLM (com/sem histórico). Usar cópias do mesmo checkpoint, catálogo comum às intervenções e tempo total equivalente. O custo comum de RF/FO até o checkpoint é informado separadamente. Não multiplicar a campanha por uma segunda heurística.
+Se não houver casos suficientes com margem de melhoria demonstrada, a hipótese não será considerada adequadamente avaliada; não presumir vantagem nem ampliar seletivamente a amostra.
+
+FECHAMENTO APROVADO — POR QUE COMEÇAR COM UM ESTUDO DELIMITADO?
+Retomar a relação entre o estudo e a agenda de doutorado junto ao cronograma. Apresentar os motivos nesta ordem:
+1. Separar os efeitos: controlar modelo, ações e orçamento no estudo de FO permite avaliar a seleção por LLM e a contribuição adicional do histórico.
+2. Obter uma resposta em três meses: executar uma comparação viável e analisável, com conclusões sustentadas pelas evidências.
+3. Evoluir com o tema: usar os resultados para orientar novos estudos e atualizar modelos e métodos entre campanhas.
+
+Dar prioridade à justificativa científica do controle experimental; prazo e evolução tecnológica vêm depois. Não justificar o recorte apenas pela rapidez das mudanças na IA, nem sugerir que a pergunta científica necessariamente se tornará obsoleta.
+
+Fala sugerida aprovada como base:
+“A questão mais ampla orienta a agenda de doutorado. Neste pré-projeto, escolhi uma parte que podemos investigar de forma controlada em três meses. Esse recorte permite produzir evidências sobre o efeito da orientação em FO, a contribuição adicional do histórico e os custos envolvidos. Como os modelos evoluem rapidamente, os resultados deste estudo orientarão os próximos passos, mantendo a continuidade da pesquisa.”
+
+Preservar a delimitação: os resultados dependerão do modelo e das condições avaliadas, inclusive se não houver evidência de vantagem da LLM. A configuração fica fixa durante a campanha; atualizações técnicas podem ocorrer entre estudos.
+Esta estrutura está aprovada para o planejamento. Não alterar slides, roteiro, PDFs ou site antes de solicitação de implementação.
+
+CONTINUIDADE FUTURA — COMPARAÇÃO ENTRE HEURÍSTICAS
+Status: possível desdobramento da agenda de doutorado, fora do objetivo e do cronograma experimental submetidos. Esta classificação substitui a decisão anterior de ampliar já o estudo atual.
+
+Fala sugerida para o fechamento:
+“Este primeiro estudo usa Fix-and-Optimize para avaliar a orientação em condições controladas. Um próximo passo será investigar se o benefício observado se mantém ou varia em outras heurísticas.”
+A continuidade pode investigar também ausência de benefício ou perdas; não pressupõe resultado positivo no primeiro estudo.
+
+Ideia preservada para um estudo posterior:
+- Manter FO como referência e escolher uma segunda heurística de refinamento, ainda a definir.
+- Dentro de cada método, comparar seleção por LLM com controles convencionais, usando o mesmo catálogo aplicável àquele método e tempo total equivalente.
+- Depois comparar como o efeito adicional da orientação varia entre métodos. Não confundir esse efeito com o ranking absoluto das heurísticas: um método pode ser melhor por si só sem obter benefício da LLM.
+- Investigar com/sem histórico dentro de cada método, se isso fizer parte do protocolo futuro.
+- Catálogos de métodos diferentes não precisam ser artificialmente idênticos. A seleção da segunda heurística, intervenções, estagnação, inicialização, orçamento, amostra e análise dependerão de novo planejamento.
+- RF é construtivo no desenho atual e não será automaticamente tratado como a segunda heurística de recuperação.
+- Não anunciar segunda heurística escolhida, implementada, avaliada ou prometida para os três meses. Duas heurísticas em um domínio também não garantiriam generalização universal.
+Esta seção serve para preservar a ideia, sem criar pendência de implementação para a primeira apresentação.
+
+FLUXO SUGERIDO NA CONVERSA — AINDA EM DISCUSSÃO
+Os itens abaixo são uma sequência de ideias, não uma divisão final de slides:
+1. Contexto: onde a LLM pode entrar nas decisões de uma heurística.
+2. Antecedentes e pergunta: o que os trabalhos já demonstraram e qual aspecto vamos investigar; usar a tabela aprovada como base.
+3. Estudo de caso: por que usar dimensionamento de lotes e distribuição de cartões.
+4. Base de solução: RF constrói; FO refina; a estagnação cria o momento da intervenção. Reutilizar as tabelas aprovadas para explicar o método submetido.
+5. Proposta: o que a LLM recebe e escolhe em FO; comparar os controladores e investigar a contribuição adicional do histórico.
+6. Objetivo do estudo ligado à questão maior: usar as duas caixas aprovadas, seguido da hipótese e dos objetivos específicos alinhados ao texto submetido. A distribuição final pelos slides ainda será detalhada.
+7. Metodologia: fluxograma horizontal do experimento → painel tipo popup das quatro condições convencionais → “Como comparar sem favorecer a LLM”, reformulado em três grupos de controle, comparação das seis condições e duas perguntas principais. Depois, métricas e planejamento de três meses.
+8. Fechamento: justificar o recorte pelo controle experimental, pela viabilidade em três meses e pela continuidade da agenda de doutorado, nessa ordem. Mencionar outras heurísticas somente como possível estudo futuro.
+
+ESTUDO DE CASO — DIVISÃO E FORMATO APROVADOS
+Após os antecedentes, dividir o conteúdo do atual slide 2 em dois slides, sem definir ainda seus números na v2:
+1. Cenário do problema: apresentar a figura pedidos → gráficas → transporte → clientes, acompanhando a ligação entre produção e distribuição. Preservar a atribuição da figura adaptada de Amaral.
+2. Decisões, restrições e objetivo: apresentar os três textos em três caixas lado a lado, com espaço entre elas. Cada caixa terá um ícone, um título e um corpo, conforme abaixo.
+
+| Ícone | Título da caixa | Corpo da caixa |
+| --- | --- | --- |
+| Caminho bifurcado com interrogação | O que decidir? | Dimensionar lotes: quanto produzir e em quais períodos. |
+| Limites demarcados com um sinal de verificação | O que respeitar? | Capacidades, lotes mínimos e prazos. |
+| Alvo com uma seta | O que buscamos? | Maximizar receita menos custos e perdas por atraso. |
+
+Usar ícones vetoriais simples, no mesmo estilo e nas cores da apresentação, desenhados em TikZ para manter a edição em LaTeX. A seta do alvo é parte do ícone.
+Não usar setas entre as caixas. A leitura da esquerda para a direita organiza três aspectos do mesmo problema, não etapas executadas separadamente.
+Esta decisão substitui as propostas anteriores de caixas empilhadas com setas e de ramificações saindo de “Dimensionar lotes”. O pedido final é apresentar os três textos como decisão, restrições e objetivo.
+Transição sugerida para RF/FO: agora que sabemos quais decisões compõem o problema e o que precisam respeitar, como construir uma solução viável e melhorá-la?
+Registrar somente o planejamento nesta etapa; não implementar ainda nos slides.
+
+TABELAS DO PROBLEMA, DA SOLUÇÃO E DOS MÉTODOS — SEQUÊNCIA APROVADA
+Dar significado às células antes de explicar RF e FO. Após a apresentação do cenário e dos três aspectos do problema, mostrar o que precisa ser decidido e depois uma solução concreta. Reutilizar a mesma organização visual para explicar RF, FO e a entrada da LLM. A distribuição final e os tempos por slide ainda precisam ser ajustados ao alvo de dez minutos.
+
+EXEMPLO DIDÁTICO SIMPLIFICADO
+- Um tipo de cartão, uma gráfica, uma região e um operador logístico.
+- Quatro períodos, identificados explicitamente como Dia 1, Dia 2, Dia 3 e Dia 4. Período é um intervalo do horizonte de planejamento; aqui escolhemos dias para o exemplo.
+- Capacidade produtiva de 100 cartões por dia; lote mínimo de 40 quando a produção é ativada; estoque inicial zero.
+- Demandas de 40, 60, 0 e 80 cartões, atendidas no próprio dia neste exemplo. Isso não elimina a possibilidade de postergação prevista no modelo completo.
+- Não há decisão sobre caminhões individuais. O modelo representa ativação de operadores logísticos e alocação de fluxos.
+- Exemplo criado para explicar o problema; não é resultado dos pilotos, solução extraída de Amaral nem validação de todas as restrições do modelo completo.
+
+1. TABELA DO PROBLEMA — O QUE PRECISAMOS PLANEJAR?
+Manter as linhas agrupadas por papel, com as duas decisões binárias juntas:
+
+| Papel | Informação ou decisão | Dia 1 | Dia 2 | Dia 3 | Dia 4 |
+| --- | --- | --- | --- | --- | --- |
+| Dado conhecido | Demanda a atender | 40 | 60 | 0 | 80 |
+| Decisão binária destacada — RF/FO | Preparar a produção? | ? | ? | ? | ? |
+| Decisão binária destacada — RF/FO | Ativar o operador logístico? | ? | ? | ? | ? |
+| Quantidade calculada pelo solver | Quantos cartões produzir? | ? | ? | ? | ? |
+| Quantidade calculada pelo solver | Quanto manter em estoque ao final do dia? | ? | ? | ? | ? |
+| Quantidade calculada pelo solver | Quantos cartões enviar? | ? | ? | ? | ? |
+
+Destaque visual aprovado:
+- Demanda em fundo neutro: informação conhecida.
+- As linhas “Preparar a produção?” e “Ativar o operador logístico?” recebem cor de destaque e borda. Sim = 1; Não = 0.
+- As quantidades recebem fundo mais discreto, mas continuam explicitamente identificadas como decisões calculadas pelo solver.
+- A coluna “Papel” documenta o agrupamento; na diagramação, pode ser representada por rótulos de grupo, sem repetir frases longas em cada linha.
+- Não dizer que apenas as linhas binárias são decididas pelo modelo. O destaque mostra onde RF/FO aplicam fixações, liberações e relaxações na variante do projeto.
+
+Fala-chave: “O solver determina todas essas decisões. Vamos acompanhar especialmente estas duas linhas: RF e FO controlam quais dessas decisões ficam fixas e quais podem ser reconsideradas. As quantidades continuam sendo recalculadas.”
+
+2. TABELA DE UMA SOLUÇÃO POSSÍVEL
+Preservar a ordem e os destaques das linhas para facilitar a comparação com a tabela anterior:
+
+| Informação ou decisão | Dia 1 | Dia 2 | Dia 3 | Dia 4 |
+| --- | --- | --- | --- | --- |
+| Demanda a atender — dado | 40 | 60 | 0 | 80 |
+| Preparar a produção? — binária | Sim | Não | Não | Sim |
+| Ativar o operador logístico? — binária | Sim | Sim | Não | Sim |
+| Quantos cartões produzir? | 100 | 0 | 0 | 80 |
+| Quanto manter em estoque ao final do dia? | 60 | 0 | 0 | 0 |
+| Quantos cartões enviar? | 40 | 60 | 0 | 80 |
+
+Fala: “No dia 1, produzimos 100 cartões, enviamos 40 e guardamos 60. No dia 2, não precisamos produzir: enviamos os 60 que estavam em estoque.”
+Evidenciar que ativar produção e ativar distribuição são decisões diferentes: no dia 2 há distribuição sem produção.
+Mensagem: “Esta é uma solução possível. Encontrar a melhor exige comparar receitas, custos e perdas.”
+O exemplo respeita capacidade, lote mínimo, balanço de estoque e atendimento apresentados. Não afirmar otimalidade ou viabilidade certificada no modelo completo; não foram especificados todos os custos e parâmetros desse modelo.
+
+3. RF — REUTILIZAR A TABELA PARA MOSTRAR COMO CONSTRUIR
+Exemplo do subproblema cujo bloco corrente é o dia 2:
+
+| Decisão acompanhada | Dia 1 | Dia 2 | Dia 3 | Dia 4 |
+| --- | --- | --- | --- | --- |
+| Preparar a produção? | Fixo | Decidir: 0 ou 1 | Relaxado | Relaxado |
+| Ativar o operador logístico? | Fixo | Decidir: 0 ou 1 | Relaxado | Relaxado |
+| Quantos cartões produzir? | Reotimizar | Reotimizar | Reotimizar | Reotimizar |
+
+Mostrar o avanço do bloco: na próxima etapa, as binárias dos dias 1 e 2 ficam fixas, as do dia 3 são decididas como 0 ou 1 e as do dia 4 permanecem relaxadas. O exemplo de solução anterior explica o formato de saída; não afirmar que RF necessariamente produzirá aqueles valores.
+Legenda com cores E rótulos:
+- Fixo: manter o valor já escolhido.
+- Decidir: o solver escolhe 0 ou 1.
+- Relaxado: permitir temporariamente valores entre 0 e 1; não significa uma preparação ou ativação física fracionária na solução final.
+- Reotimizar: recalcular quantidades respeitando seus domínios e as restrições.
+Na variante do projeto, RF particiona as binárias. Produção e estoque permanecem inteiros e reotimizáveis; os fluxos de distribuição são contínuos no modelo adotado. Não generalizar que todas as quantidades sejam inteiras, nem pintar todas as linhas como fixas ou relaxadas por dia.
+
+4. FO — REUTILIZAR A TABELA PARA MOSTRAR COMO MELHORAR
+Partir de uma solução completa e viável; por exemplo, destacar o dia 2 como bloco a reconsiderar:
+
+| Decisão acompanhada | Dia 1 | Dia 2 | Dia 3 | Dia 4 |
+| --- | --- | --- | --- | --- |
+| Preparar a produção? | Fixo | Reconsiderar: 0 ou 1 | Fixo | Fixo |
+| Ativar o operador logístico? | Fixo | Reconsiderar: 0 ou 1 | Fixo | Fixo |
+| Quantos cartões produzir? | Reotimizar | Reotimizar | Reotimizar | Reotimizar |
+
+Não há relaxação de binárias em FO. “Livre para reotimizar” não significa variável contínua: a decisão liberada continua binária. Quantidades continuam reotimizáveis em todos os dias. As restrições e o objetivo permanecem válidos; fixações/relaxações se referem às variáveis, não aos dias ou às equações em si.
+
+5. ENTRADA DA LLM — APONTAR PARA A ESCOLHA DO BLOCO
+Após explicar FO, mostrar a estagnação: uma rodada completa sem melhoria acima da tolerância.
+A LLM aparece fora da tabela, recebendo estado, histórico (na condição correspondente), catálogo e orçamento. Uma seta aponta para a janela de células binárias a reconsiderar: “Qual bloco reconsiderar?”.
+A LLM seleciona uma ação já implementada do catálogo, como deslocar ou ampliar a janela de dias. O solver resolve o subproblema e determina os valores das células; a solução é verificada e FO continua. A LLM não preenche diretamente as quantidades nem certifica viabilidade.
+O protocolo submetido prevê uma decisão de recuperação por execução a partir do checkpoint; não sugerir consultas em todo passo de RF/FO. A eventual adaptação a outra heurística pertence a um estudo futuro e não integra esta campanha.
+
+PROPOSTA EXPERIMENTAL — FLUXOGRAMA HORIZONTAL E DETALHE APROVADOS
+Posição no fluxo da apresentação: após objetivo, hipótese e objetivos específicos, abrindo a metodologia. A sequência aprovada tem três slides consecutivos: visão geral do experimento, detalhe das quatro condições convencionais e comparação controlada (“Como comparar sem favorecer a LLM”). Ainda sem definir números ou implementar os slides.
+
+SLIDE A — VISÃO GERAL DO EXPERIMENTO
+Aproveitar o formato horizontal. Os quatro primeiros quadros ficam lado a lado, na faixa superior:
+[Problema dos cartões] → [RF: solução inicial viável] → [FO: busca melhorias] → [Estagnação: salvar checkpoint]
+
+O quadro “Criar cópias do mesmo checkpoint” faz a transição da faixa superior para a ramificação abaixo. Evitar uma longa coluna vertical com todos os passos.
+Abaixo, distribuir três quadros lado a lado:
+[4 condições convencionais]   [LLM sem histórico]   [LLM com histórico]
+Esses três quadros representam seis condições, pois o primeiro agrupa quatro.
+
+Na faixa inferior, colocar os dois últimos quadros na horizontal para economizar altura:
+[Executar cada condição e continuar FO] → [Comparar qualidade, recuperação e custos]
+Os três ramos chegam ao procedimento de continuação e avaliação. A convergência é apenas uma simplificação gráfica: cada condição executa uma busca independente, sem misturar soluções nem transferir resultados entre ramos.
+
+DESTAQUES E PRECISÃO DO FLUXOGRAMA
+- Destacar as duas ocorrências de FO com a mesma cor: antes da intervenção, refina a solução inicial; depois, continua a busca em cada condição.
+- Agrupar visualmente a área experimental a partir das cópias do checkpoint com a indicação “Mesmo tempo total de recuperação”. Esse orçamento inclui consultas à LLM, preparação, seleção, tentativas, validação e solver, conforme o texto submetido. O custo comum de RF/FO até o checkpoint é informado separadamente.
+- O fluxo pressupõe que RF obteve solução viável e que FO atingiu o critério de estagnação. RF não é reiniciado para cada condição.
+- “Executar cada condição” inclui a continuação sem intervenção; não sugerir que todos os ramos necessariamente aplicam uma ação adicional.
+- Preservar o papel do solver e da validação; a LLM escolhe uma ação de catálogo, não resolve diretamente o modelo. Detalhes podem ficar na fala ou junto ao ramo da LLM, evitando excesso de caixas.
+
+Fala-chave:
+“A LLM não substitui FO. Ela escolhe uma ação de recuperação quando FO estagna. Depois, a busca continua e comparamos o resultado com outras formas de escolher essa intervenção.”
+
+SLIDE B — DETALHE DAS QUATRO CONDIÇÕES CONVENCIONAIS
+Repetir o mesmo fluxograma na mesma posição. Esmaecer o restante do desenho, destacar o quadro “4 condições convencionais” e ligar esse quadro a um painel ampliado, com aparência de popup.
+O painel deve apresentar as quatro opções com descrições curtas:
+
+| Condição | O que acontece após a estagnação |
+| --- | --- |
+| Sem intervenção | FO continua sem ação adicional de recuperação. |
+| Ação fixa | Aplica-se uma ação predefinida, independentemente do estado da busca. |
+| Escolha aleatória | Sorteia-se uma ação do catálogo. |
+| Controle adaptativo | Uma regra escolhe a ação com base no desempenho observado das ações. |
+
+Rodapé do painel:
+“As três condições com intervenção usam o mesmo catálogo disponível à LLM. Todas têm o mesmo orçamento de recuperação.”
+“Todas” inclui as quatro condições convencionais e as duas condições da LLM. Não atribuir escolha de ação do catálogo à continuação sem intervenção.
+
+O popup é uma composição gráfica em um segundo slide estático. Não depende de clique, interação ou animação; a troca de slides cria a sensação de abrir o detalhe e funciona no PDF. Manter o quadro selecionado reconhecível e o painel legível, com espaço entre as quatro opções.
+A nova sequência permanece dentro do planejamento de dez minutos; redistribuir tempos quando houver autorização para implementar. Não alterar slides, roteiro, PDFs ou site nesta etapa.
+
+SLIDE C — COMO COMPARAR SEM FAVORECER A LLM (REFORMULAÇÃO APROVADA)
+Posição: imediatamente após o fluxograma horizontal e o slide com painel tipo popup das quatro condições convencionais.
+Função: explicar o que torna a comparação justa e como interpretar os contrastes. O fluxograma apresenta como o experimento acontece; o painel explica as alternativas convencionais; este slide apresenta os controles e a diferença informacional investigada.
+Retirar a enumeração das cinco estratégias deste slide, pois as condições já terão sido explicadas. Não acrescentar um popup ou slide de detalhe exclusivo para as duas condições da LLM: elas já aparecem separadas no fluxograma, e a distinção com/sem histórico será explicada aqui.
+
+Organizar três grupos visuais:
+
+| Mesmo ponto de partida | Mesmo orçamento | Diferença controlada |
+| --- | --- | --- |
+| Cópias do mesmo checkpoint e catálogo comum às intervenções. | Tempo total de recuperação igual, incluindo consultas, validação e execução. | Mesma LLM e configuração; apenas uma condição recebe o histórico. |
+
+Na fala, esclarecer que o histórico reúne tentativas anteriores, seus tempos e ganhos; ambas as condições da LLM recebem o estado atual e as demais informações comuns. A mensagem adicional pode ter custo distinto, que entra no orçamento. “Mesma configuração” não significa mensagens idênticas: o histórico é a diferença deliberada.
+O catálogo é comum às condições com intervenção; a continuação sem intervenção não seleciona uma ação adicional. A contagem de tempo inclui preparação, seleção, inferência, tentativas, validação e solver, conforme o texto submetido; o custo comum até o checkpoint é informado separadamente.
+
+ABAIXO DOS TRÊS GRUPOS — SEIS CONDIÇÕES, DUAS PERGUNTAS PRINCIPAIS
+Substituir o destaque isolado “Dois contrastes” por duas camadas de mensagem:
+1. Comparar as seis condições: apresentar qualidade, recuperação e custos de todas — continuação de FO sem intervenção, ação fixa, escolha aleatória, controle adaptativo, LLM sem histórico e LLM com histórico.
+2. Responder a duas perguntas principais:
+   - A orientação por LLM oferece benefício frente a uma alternativa convencional competitiva? Contraste: LLM com histórico × controle convencional selecionado na validação.
+   - Qual é a contribuição adicional do histórico? Contraste: a mesma LLM com histórico × sem histórico.
+
+PAPEL DAS DEMAIS COMPARAÇÕES
+| Comparação | O que ajuda a entender |
+| --- | --- |
+| Com intervenção × sem intervenção | Intervir trouxe benefício além de simplesmente continuar FO? |
+| LLM × ação fixa | A escolha orientada trouxe benefício frente a aplicar sempre uma ação predefinida? |
+| LLM × escolha aleatória | A orientação trouxe benefício frente a sortear uma ação? |
+| LLM × controle adaptativo | A LLM trouxe benefício frente a uma regra que utiliza o desempenho observado? |
+
+Essas comparações ajudam a interpretar os resultados e têm importância científica; não isolam, sozinhas, todos os mecanismos que os produziram. Identificar sempre a condição da LLM comparada, sem misturar resultados com e sem histórico.
+Conforme o texto submetido, os dois contrastes predefinidos recebem a análise principal, com diferenças pareadas agregadas por instância, intervalos de confiança e tamanhos de efeito; as demais comparações são descritivas. “Todas as condições serão comparadas” não transforma todos os pares em hipóteses confirmatórias nem acrescenta uma bateria de testes ao protocolo.
+Apresentar todas as condições também quando os resultados não favorecerem a LLM. A prioridade analítica não significa omitir ou desvalorizar controles; evita escolher retrospectivamente apenas a comparação mais favorável.
+Manter a mesma LLM na ablação. O comparador convencional do contraste principal é escolhido na validação, antes do teste, não retrospectivamente pelos melhores resultados de teste.
+Na diagramação, manter clara a mensagem de duas camadas; os papéis dos controles podem ser retomados na fala ou no painel anterior, sem sobrecarregar o slide C com outra tabela extensa.
+
+Sementes pareadas e repetições podem aparecer em nota curta ou na fala, evitando sobrecarregar o slide. A análise continua coerente com o texto submetido, sem acrescentar comparação entre heurísticas à campanha.
+Esta reformulação foi aprovada apenas para o planejamento v2. Não alterar os slides, o roteiro, os PDFs ou o site nesta etapa.
+
+BASE PARA CONFERÊNCIA AO IMPLEMENTAR
+- ../guia-pessoal/main.tex: variáveis, distinção entre ativações e quantidades e domínio contínuo dos fluxos.
+- ../experiments/heuristics/src/model.py e heuristics.py: modelo e partições binárias da implementação.
+- ../experiments/reports/relatorio-experimentos.md: variante RF/FO documentada.
+- ../entrega/main.tex: protocolo proposto e limites das conclusões.
+A sequência está registrada para implementação posterior. Não alterar os slides, o roteiro, o PDF ou o site nesta etapa.
+
+SUGESTÕES AINDA NÃO FECHADAS
+- Abrir com decisões concretas da heurística (quais variáveis reconsiderar, qual região explorar e quando mudar de estratégia), reconhecendo que já há trabalhos que usam LLMs para orientar essas decisões.
+- Ainda falta decidir se a abertura terá esse foco direto ou primeiro mostrará um panorama dos diferentes usos de LLMs na otimização combinatória.
+- Usar Raoofi como ponte para a pergunta: quanto o histórico acrescenta e se o benefício permanece quando contabilizamos o tempo da consulta.
+- Se necessário, dividir os antecedentes em dois slides ou repetir a tabela em mais de um slide. A quantidade e a distribuição ainda não foram decididas.
+- Depois dos resultados, tornar explícita a ligação entre antecedentes, questão em aberto e contribuição proposta. Não afirmar que selecionar ações por LLM é uma arquitetura inédita.
+
+PREFERÊNCIAS VISUAIS JÁ ESTABELECIDAS
+- Separar os grupos com espaço, alinhamento e hierarquia visual; facilitar apontar uma informação durante a fala.
+- Preservar a legibilidade das fontes; usar a flexibilidade na quantidade de slides para evitar conteúdo comprimido.
+- Rodapé apenas com o número atual do slide, sem nome, rótulo ou total.
+- Título da apresentação igual ao do artigo: “Orientação de heurísticas por grandes modelos de linguagem em otimização combinatória: estudo de caso em produção e distribuição de cartões”.
+- Pilotos: na fala principal, manter apenas o aprendizado de selecionar casos com margem de melhoria antes de comparar os controladores.
+- Métricas: usar “proporção de retomadas” e “tempo até a primeira melhoria”.
+
+ARQUIVOS PARA RETOMAR O CONTEXTO
+Caminhos relativos a esta pasta:
+- main.tex e main.pdf: apresentação atual, ainda anterior à reorganização v2.
+- roteiro-10-minutos.txt: roteiro atual; revisar tempos e transições somente quando a nova estrutura for aplicada.
+- rastreabilidade-apresentacao.txt: fontes e limites das afirmações dos slides.
+- ../entrega/main.tex: texto atual do pré-projeto.
+- ../references/auditoria-rastreabilidade/auditoria-rastreabilidade.txt: evidências e localizadores dos artigos.
+- ../course-materials/contexto-instrucoes-preprojeto.md: requisitos da disciplina; os 15–20 minutos referem-se à banca inteira.

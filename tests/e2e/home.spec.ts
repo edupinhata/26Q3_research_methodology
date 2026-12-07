@@ -21,7 +21,7 @@ test("presents the course, deadline, progress, and published-content regions", a
     "max",
     "11",
   );
-  await expect(page.getByRole("link", { name: "Abrir apresentação em PDF · 10 slides", exact: true })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Abrir apresentação em PDF · 17 slides", exact: true })).toHaveAttribute(
     "href", "/26Q3_research_methodology/documents/works/apresentacao-pre-projeto.pdf",
   );
   const recentContent = page.getByRole("region", { name: "Conteúdo recente" });

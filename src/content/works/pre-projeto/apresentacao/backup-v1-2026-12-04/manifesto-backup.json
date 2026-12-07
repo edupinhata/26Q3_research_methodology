@@ -1,0 +1,12 @@
+{
+  "data": "2026-12-04",
+  "descricao": "Versão de dez slides preservada antes da implementação v2. O planejamento foi copiado apenas como contexto.",
+  "sha256": {
+    "main.tex": "71b37f8fc9b1954a9dc7b4f1afb9d21d0014b96defc398370bc5bcda7566b5bc",
+    "main.pdf": "395bbc81b0227669468a8a0a826f0984f054f9170e1d1f2fd9b877efc45ef228",
+    "roteiro-10-minutos.txt": "a53b28b2b2bebd5248bea98124cf38712a56918d7d384c39c35844408bf01565",
+    "rastreabilidade-apresentacao.txt": "0c6217b0a2d2447bd74a2b30fd2c2d3844dca7b7004de0b83ed30cd64ee0be16",
+    "LEIA-ME.txt": "fedafb8f38a30fe84eabcf365265979ca8f006e0cece3009cff5db813c3a0999",
+    "apresentacao-v2.txt": "79971a8318e2da2372892d114d0ee3ea8131bdb5ab0542737c9a040aef587140"
+  }
+}

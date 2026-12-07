@@ -1,0 +1,22 @@
+RASTREABILIDADE DA APRESENTAÇÃO — revisão de 02/12/2026
+
+Figura adaptada (slide 2)
+Amaral, seção 3.2, Figura 2, página impressa 35 / PDF 37, no arquivo ../references/auditoria-rastreabilidade/fontes/amaral.pdf. A própria legenda/texto atribui inspiração a Pinto e Santos (2022). Conferida visualmente no PDF completo. Pinto, Figura 10, impressa 36 / PDF 38, também foi inspecionada.
+Adaptações: canais de pedido e tipos agrupados em “Pedidos”; gráficas e operadores representados por ícones vetoriais originais; estoque, regiões e perguntas de decisão explicitados com base na descrição de Amaral, pp. 35–36. O desenho representa categorias de alternativas, não uma rede com uma única gráfica/operador. A janela de tempo foi expressa em palavras; não se reproduziu a Figura 3.
+
+Base RF/FO (slide 3)
+Amaral, seções 4.1–4.3, impressas 41–47. A escolha de blocos binários e quantidades reotimizáveis segue a variante declarada no pré-projeto, não uma afirmação de equivalência integral à implementação do autor.
+
+Síntese dos antecedentes (slide 4)
+Os localizadores de Da Ros, EoH, ReEvo e CIPHEUR constam da auditoria geral já existente. As afirmações foram mantidas no alcance dessa auditoria e do estado da arte da entrega: geração/evolução de código versus seleção de intervenções registradas. Não foram acrescentados números ou alegações de resultados universais. CIPHEUR é identificado como preprint.
+Raoofi, seções 5.1 e 5.3–5.4, páginas 12 e 15–17: orçamento por iterações, melhoria do gap médio frente ao ALNS adaptativo e aumento de tempo. Não é uma comparação sob igualdade de tempo, nem gap com ótimo provado.
+
+Ponto em aberto e contribuição proposta (slide 5)
+Raoofi, seção 5.6, página 19 / PDF 19: declara ausência de ablação controlada da interface e deixa para trabalho futuro ablação que isole a contribuição dos blocos. Seção 6, p. 21, reafirma a limitação de não realizar ablação individual dos blocos. Conferido novamente no texto completo local, não apenas no abstract.
+O contraste estado versus estado+histórico em FO é uma escolha deste projeto inspirada por essa limitação; não é atribuído literalmente a Raoofi. O slide distingue o ponto em aberto dos autores do recorte proposto e não afirma originalidade comprovada.
+
+Slides 6–10
+Método, hipótese, comparadores, métricas, condições de validade e cronograma derivados de ../entrega/main.tex. O aprendizado dos testes preliminares no slide 9 deriva de ../experiments/reports/relatorio-experimentos.md: selecionar casos com margem de melhoria antes de comparar os controladores. As contagens e os detalhes dos pilotos permanecem no relatório, sem exposição no slide ou na fala principal. Não se apresenta vantagem da LLM como resultado obtido.
+
+Verificação de produção
+Dez slides 16:9, fonte Beamer de 12 pt. Diagramas em TikZ, sem imagens externas e sem capturas das páginas das dissertações. Roteiro com tempos-alvo de 30, 70, 65, 75, 65, 65, 55, 75, 50 e 50 segundos (600 no total); duração sujeita a ensaio do apresentador.

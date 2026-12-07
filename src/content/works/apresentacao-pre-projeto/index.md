@@ -1,10 +1,12 @@
 ---
 title: "Apresentação — orientação de heurísticas por LLMs"
-description: "Pré-projeto em dez slides: recuperação de Fix-and-Optimize, contribuição do histórico e avaliação sob tempo total equivalente."
+description: "Pré-projeto em 17 slides: orientação por LLM, exemplos de RF/FO e avaliação da recuperação sob tempo total equivalente."
 publishedAt: "2026-12-02"
 tags: ["pré-projeto", "presentation", "otimização-combinatória", "LLM"]
 draft: false
 revisions:
+  - date: "2026-12-07"
+    description: "Apresentação v2 com 17 slides, exemplos em tabelas, hipótese em destaque e fluxo experimental reorganizado."
   - date: "2026-12-02"
     description: "Publicação da apresentação revisada do pré-projeto."
 type: "presentation"
@@ -19,15 +21,15 @@ sourcePdf: "apresentacao.pdf"
 
 ## Slides do pré-projeto
 
-[Abrir a apresentação em PDF](../../documents/works/apresentacao-pre-projeto.pdf) · 10 slides, com roteiro previsto para dez minutos.
+[Abrir a apresentação em PDF](../../documents/works/apresentacao-pre-projeto.pdf) · 17 slides, com nove minutos de fala planejada e um minuto de margem para uma exposição de até dez minutos.
 
 Quando vale consultar uma LLM para orientar uma heurística? A apresentação investiga essa questão no dimensionamento de lotes e na distribuição de cartões, com Relax-and-Fix na construção da solução inicial e Fix-and-Optimize no refinamento.
 
 ## Da literatura ao experimento
 
-Os slides conectam o problema, ilustrado por uma adaptação da figura de Amaral, aos trabalhos sobre orientação da busca por LLMs. O recorte proposto é avaliar se acrescentar o histórico ao estado da busca melhora a escolha de uma ação de recuperação o suficiente para compensar o tempo da consulta.
+A apresentação começa pelos usos e resultados de LLMs na orientação de heurísticas. Depois, uma adaptação da figura de Amaral e tabelas de um exemplo simplificado explicam o problema, RF e FO. O recorte proposto avalia o efeito da seleção por LLM e da inclusão do histórico sobre a recuperação de estagnação, considerando qualidade e custos.
 
-A avaliação compara controladores convencionais e uma LLM com e sem histórico, partindo do mesmo checkpoint, com catálogo comum às intervenções e orçamento total de recuperação equivalente. Os pilotos são apresentados como preparação do experimento, sem demonstração de vantagem da LLM.
+A avaliação compara controladores convencionais e uma LLM com e sem histórico, partindo do mesmo checkpoint, com catálogo comum às intervenções e orçamento total de recuperação equivalente. A hipótese e o fluxograma distinguem a avaliação planejada dos resultados já obtidos; os pilotos não demonstram vantagem da LLM.
 
 ## Plano de pesquisa
 

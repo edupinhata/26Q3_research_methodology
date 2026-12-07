@@ -1,11 +1,22 @@
-Apresentação do pré-projeto, revisão de 02/12/2026.
-main.tex: fonte Beamer editável, 16:9, dez slides.
-main.pdf: apresentação compilada e exportada.
-roteiro-10-minutos.txt: notas e transições; alvo de 600 segundos, a confirmar em ensaio.
-rastreabilidade-apresentacao.txt: origem da figura, localizadores e distinção entre antecedentes e proposta.
+APRESENTAÇÃO DO PRÉ-PROJETO — V2 — 07/12/2026
 
-Sequência: problema concreto → RF/FO → antecedentes → lacuna e contribuição → intervenção LLM → efeito do histórico → avaliação controlada → evidência e plano.
-Figura da cadeia adaptada de Amaral (Figura 2, p. 35), que se inspira em Pinto e Santos. Ícones e diagramas redesenhados em TikZ, editáveis e sem dependências de imagens externas.
-Compilar com Tectonic ou XeLaTeX. Estilo segue o uso de exemplos e diagramas da apresentação da Survey.
-O documento de entrega do pré-projeto não foi alterado. Referências completas em ../entrega/bibliografia.bib; auditoria geral preservada.
-IA auxiliou na organização, redação, adaptação gráfica e diagramação desta apresentação. Rever pessoalmente e ensaiar antes da exposição.
+main.tex: fonte Beamer editável, 16:9, 17 slides.
+main.pdf: PDF v2 compilado e exportado.
+roteiro-10-minutos.txt: fala sugerida e tempos por slide, fala de 540 s e margem de 60 s até dez minutos; confirmar em ensaio. Notas de apoio separadas.
+rastreabilidade-apresentacao.txt: fontes, localizadores, limites das evidências e distinção entre exemplos, antecedentes e proposta.
+apresentacao-v2.txt: decisões de planejamento, agora aplicadas; histórico preservado.
+backup-v1-2026-12-04/: versão anterior de dez slides, fonte/PDF/roteiro e documentos auxiliares preservados. manifesto-backup.json registra os hashes SHA-256.
+
+PARA COMPARAR
+Nova: main.pdf (17 slides).
+Anterior: backup-v1-2026-12-04/main.pdf (10 slides).
+A cópia para publicação no site foi atualizada para esta v2 em 07/12/2026, em ../apresentacao-pre-projeto/apresentacao.pdf a partir da pasta works. A implantação é feita pelo GitHub Pages após o push. O artigo submetido não foi alterado. Guias de banca anteriores foram preservados e podem citar a numeração v1.
+
+NOVO FLUXO
+LLM na orientação da busca → evidências dos antecedentes → problema dos cartões → decisões/restrições/objetivo → tabelas de problema e solução → RF/FO → entrada da LLM → lacuna → questão maior/objetivo → hipótese/metas → fluxo experimental → painel dos quatro controles → cronograma/agenda futura. A síntese da avaliação foi incorporada à fala do fluxograma.
+FO permanece a heurística da campanha de três meses; comparação entre heurísticas é continuidade futura. Todas as seis condições são avaliadas, com dois contrastes principais e as demais comparações descritivas.
+
+FIGURAS E EXEMPLOS
+Cadeia adaptada de Amaral (Figura 2, p. 35), inspirada em Pinto e Santos. Ícones, caixas, tabelas e fluxograma feitos em TikZ/LaTeX, sem imagens externas. Tabelas dos quatro dias são exemplos didáticos, não resultados dos artigos nem soluções ótimas comprovadas.
+Compilar main.tex com Tectonic. Manter auxiliares em pasta temporária. Referências completas em ../entrega/bibliografia.bib; fontes e localizadores na auditoria.
+IA auxiliou na organização, redação, adaptação gráfica e diagramação. Rever pessoalmente e ensaiar antes da exposição.
