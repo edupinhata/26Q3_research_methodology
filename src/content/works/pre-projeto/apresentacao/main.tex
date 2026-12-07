@@ -308,16 +308,39 @@ Medir retomadas, tempo, respostas inválidas e custos; identificar ganhos, ausê
 \end{frame}
 % 17 | 60 s
 \begin{frame}{Três meses como primeiro passo da pesquisa}
-\small
-\textbf{Mês 1}\quad Consolidar métodos, integrar LLM e fixar protocolo após pilotos.\\[2mm]
-\textbf{Mês 2}\quad Executar comparações e ablação do histórico.\\[2mm]
-\textbf{Mês 3}\quad Analisar resultados e falhas; escrever e disponibilizar materiais.
-\normalsize\respiro
-\textbf{Por que esse recorte?} Controlar os efeitos, obter uma resposta viável e orientar os próximos estudos conforme a IA evolui.
-\respiro
-\textbf{Continuidade futura:} investigar se o efeito da orientação se mantém ou varia em outras heurísticas.
-\respiro
-\small Resultados dependem da LLM e das condições avaliadas. A configuração permanece fixa em cada campanha.
+\centering
+\begin{tikzpicture}
+% Escala relativa em meses; sem datas de início presumidas.
+\fill[verde!12] (5.8,0) rectangle (13.9,.6);
+\foreach \x/\mes in {7.15/1,9.85/2,12.55/3}
+ \node[font=\small\bfseries] at (\x,.3) {Mês \mes};
+\foreach \x in {5.8,8.5,11.2,13.9}
+ \draw[azul!18] (\x,0)--(\x,-2.6);
+\foreach \y in {0,-.65,-1.3,-1.95,-2.6}
+ \draw[azul!15] (0,\y)--(13.9,\y);
+\node[anchor=west,text width=5.5cm,font=\small,align=left] at (0,-.325) {Métodos, integração e pilotos};
+\node[anchor=west,text width=5.5cm,font=\small,align=left] at (0,-.975) {Comparações e histórico};
+\node[anchor=west,text width=5.5cm,font=\small,align=left] at (0,-1.625) {Análise, relatório e materiais};
+\node[anchor=west,text width=5.5cm,font=\small,align=left] at (0,-2.275) {Leitura e escrita};
+\fill[verde,rounded corners=2pt] (5.9,-.49) rectangle (8.4,-.16);
+\fill[verde,rounded corners=2pt] (8.6,-1.14) rectangle (11.1,-.81);
+\fill[verde,rounded corners=2pt] (11.3,-1.79) rectangle (13.8,-1.46);
+\fill[verde!35,rounded corners=2pt] (5.9,-2.44) rectangle (13.8,-2.11);
+% Marco: protocolo congelado ao final dos pilotos, antes da campanha de teste.
+\filldraw[fill=azul,draw=white,line width=.6pt] (8.38,-.325)--(8.5,-.18)--(8.62,-.325)--(8.5,-.47)--cycle;
+\fill[azul] (.12,-2.96)--(.24,-2.82)--(.36,-2.96)--(.24,-3.1)--cycle;
+\node[anchor=west,font=\small] at (.5,-2.96) {Marco: protocolo fixado (fim do mês 1)};
+\node[anchor=east,font=\small] at (13.8,-2.96) {Configuração fixa na campanha.};
+\end{tikzpicture}
+\raggedright\respiro
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\textbf{Por que três meses?}\\[2mm]
+\small Controlar efeitos e obter uma resposta viável, acompanhando a evolução da IA.
+\column{.48\textwidth}
+\textbf{Continuidade}\\[2mm]
+\small Avaliar outras heurísticas. Resultados dependem da LLM e das condições testadas.
+\end{columns}
 \vfill\scriptsize IA auxiliou na organização, redação, adaptação gráfica e diagramação. O autor revisou o conteúdo e é responsável pela proposta.
 \end{frame}
 \end{document}
