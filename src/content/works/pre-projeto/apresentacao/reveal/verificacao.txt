@@ -1,0 +1,16 @@
+VERIFICAÇÃO — 07/12/2026
+
+17 slides e 17 notas de apresentador; sequência preservada.
+Revisão visual dos 17 slides em navegador; sem conteúdo cortado observado.
+RF: avanço, seleção de dia e reinício; FO: liberação sem relaxação.
+Fluxo: todas as etapas, limite final, Mostrar tudo, abertura do painel e fechamento por Esc.
+Navegação por seta e atalho ] conferidos.
+Interações conferidas após redimensionar a janela.
+Nenhum erro de console observado na revisão.
+Teste de partições RF/FO aprovado; pacote npm verificado por SHA-512.
+Roteiro preservado; duração real exige ensaio incluindo os cliques.
+
+ORIGINAIS PRESERVADOS (SHA-256)
+13f87443cda2be27a7b4bfbfda544955755febeed4a8524d828c35838022ed2b  ../main.tex
+514562f7cb07e98b26d1438d5b6ff687e098eb01cc4ed798d5af9adeb2c74032  ../main.pdf
+4783fdb00ad5721eeec715cfe76fdd3672da4b12c1abb46193b7a935e7994bea  ../roteiro-10-minutos.txt

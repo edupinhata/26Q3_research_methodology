@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pré-projeto de Eduardo Pinhata: versão interativa de 17 slides, com RF, FO e experimento de orientação por LLM.">
+<title>Pré-projeto — Eduardo Pinhata</title>
+<link rel="stylesheet" href="vendor/reveal/reset.css">
+<link rel="stylesheet" href="vendor/reveal/reveal.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section class="cover" data-slide="1" aria-label="Slide 1">
+<div class="slide-inner">
+<div class="content">
+<div class="cover-kicker">PRÉ-PROJETO · UFABC</div>
+<h1>Orientação de heurísticas por grandes modelos de linguagem em otimização combinatória: estudo de caso em produção e distribuição de cartões</h1>
+<div class="cover-author">
+<strong>Eduardo Pinhata</strong>
+<p>Orientador: Prof. Dr. Claudio Nogueira de Meneses</p>
+</div>
+<p class="small">UFABC — Metodologia de Pesquisa em Ciência da Computação<br>Dezembro de 2026</p>
+</div>
+</div>
+<aside class="notes">Título | 00:00–00:10 (10 s)<br>Vou apresentar uma proposta para investigar quando orientar uma heurística por uma LLM ajuda a obter soluções melhores, considerando também o custo dessa orientação.<br>
+</aside>
+</section>
+<section class="" data-slide="2" aria-label="Slide 2">
+<div class="slide-inner">
+<h2>LLMs podem orientar decisões durante a busca</h2>
+<div class="content">
+<div class="box">
+<h3>Uma heurística precisa escolher</h3>
+<p>Quais decisões reconsiderar? Qual região explorar? Quando mudar de estratégia?</p>
+</div>
+<div class="chain">
+<div>Informações<br>da busca</div>
+<span>→</span>
+<div>LLM seleciona<br>uma ação</div>
+<span>→</span>
+<div>Heurística executa<br>e avalia</div>
+</div>
+<p>
+<strong>Questão:</strong> as escolhas ajudam o suficiente para compensar o custo da orientação?</p>
+</div>
+<p class="source">Fonte: Da Ros et al. (2026), revisão dos usos de LLMs; foco deste projeto: seleção de ações.</p>
+</div>
+<aside class="notes">Contexto: decisões durante a busca | 00:10–00:35 (25 s)<br>Uma heurística precisa fazer escolhas durante a busca: quais decisões reconsiderar, onde concentrar esforço e quando mudar de estratégia. A ideia aqui é fornecer informações da busca a uma LLM e pedir que selecione uma ação já implementada. O interesse científico está em saber quando essa orientação compensa seu custo.<br>
+</aside>
+</section>
+<section class="" data-slide="3" aria-label="Slide 3">
+<div class="slide-inner">
+<h2>Antecedentes: o que já foi demonstrado</h2>
+<div class="content">
+<table class="studies">
+<thead>
+<tr>
+<th>Estudo e uso da LLM</th>
+<th>Principal resultado observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<strong>EoH e ReEvo</strong>
+<br>Geram e evoluem heurísticas.</td>
+<td>Geraram heurísticas que superaram métodos de referência em parte dos testes.</td>
+</tr>
+<tr>
+<td>
+<strong>CIPHEUR — modo online</strong>
+<br>Seleciona intervenções na busca.</td>
+<td>Soluções ligeiramente melhores que o comparador no domínio avaliado; custo de inferência incompleto.</td>
+</tr>
+<tr>
+<td>
+<strong>Raoofi et al.</strong>
+<br>Ajusta parâmetros da busca.</td>
+<td>Melhor qualidade média, mas maior tempo de execução, sob o mesmo número de iterações.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="source">Fonte: Liu et al. (2024); Ye et al. (2024); Cheng et al. (2026), preprint; Raoofi et al. (2026). Ganhos delimitados aos testes; geração prévia e orientação online têm custos distintos.</p>
+</div>
+<aside class="notes">Antecedentes e resultados | 00:35–01:20 (45 s)<br>Já existem resultados nessa direção. EoH e ReEvo usam LLMs para gerar e evoluir heurísticas, que superaram referências em parte dos testes. CIPHEUR seleciona intervenções durante a busca e obteve ganhos modestos no domínio avaliado, mas sem contabilização completa da inferência. Raoofi usa a LLM para ajustar parâmetros e encontrou melhor qualidade média, porém com mais tempo, sob o mesmo número de iterações. Portanto, qualidade e custo precisam ser analisados juntos; esses resultados não demonstram uma vantagem universal.<br>
+</aside>
+</section>
+<section class="" data-slide="4" aria-label="Slide 4">
+<div class="slide-inner">
+<h2>Estudo de caso: produção e distribuição de cartões</h2>
+<div class="content">
+<div class="supply">
+<div class="supply-card">
+<h3>Pedidos</h3>
+<svg class="icon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="22" width="76" height="50" rx="6"/>
+<path d="M12 38H88M23 57H43"/>
+</svg>
+<p>Demanda</p>
+</div>
+<span class="supply-arrow">→</span>
+<div class="supply-card">
+<h3>Gráficas</h3>
+<svg class="icon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 80V37L34 22V37L58 22V37H90V80ZM72 37V10H83V37M22 56H30V67H22ZM47 56H55V67H47ZM72 56H80V67H72Z"/>
+</svg>
+<p>Produzir / estocar</p>
+</div>
+<span class="supply-arrow">→</span>
+<div class="supply-card">
+<h3>Transporte</h3>
+<svg class="icon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 25H60V68H10ZM60 40H76L91 55V68H60"/>
+<circle cx="29" cy="72" r="9"/>
+<circle cx="76" cy="72" r="9"/>
+</svg>
+<p>Operador / serviço</p>
+</div>
+<span class="supply-arrow">→</span>
+<div class="supply-card">
+<h3>Clientes</h3>
+<svg class="icon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="50" cy="24" r="12"/>
+<path d="M32 80V52Q50 35 68 52V80M13 75V52M87 75V52"/>
+<circle cx="16" cy="34" r="9"/>
+<circle cx="84" cy="34" r="9"/>
+</svg>
+<p>Região / prazo</p>
+</div>
+</div>
+<p>
+<strong>Produção, estoque e distribuição precisam ser planejados juntos.</strong>
+</p>
+<p>A atuação profissional motiva a escolha do domínio.<br>O estudo proposto usa instâncias sintéticas.</p>
+</div>
+<p class="source">Fonte: Figura adaptada de Amaral (2025), Figura 2, p. 35, inspirada em Pinto e Santos (2022). Ícones redesenhados; transporte representa operadores e serviços, não roteirização de caminhões.</p>
+</div>
+<aside class="notes">Ambiente dos cartões | 01:20–01:40 (20 s)<br>O ambiente escolhido é o planejamento integrado de produção e distribuição de cartões. Pedidos precisam passar por gráficas e operadores até chegar aos clientes. Minha atuação profissional motiva esse domínio, mas a campanha de três meses utilizará instâncias sintéticas, sem depender de acesso a dados reais.<br>
+</aside>
+</section>
+<section class="" data-slide="5" aria-label="Slide 5">
+<div class="slide-inner">
+<h2>Decisões, restrições e objetivo</h2>
+<div class="content">
+<div class="three">
+<div class="decision-card">
+<svg class="icon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 84V48L15 27M34 48L58 22M12 41L15 27L29 29M42 22H58V38"/>
+<text x="70" y="72" stroke="none" fill="currentColor" font-size="48">?</text>
+</svg>
+<h3>O que decidir?</h3>
+<p>Dimensionar lotes: quanto produzir e em quais períodos.</p>
+</div>
+<div class="decision-card">
+<svg class="icon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 15V85M88 15V85M27 52L43 68L74 30"/>
+</svg>
+<h3>O que respeitar?</h3>
+<p>Capacidades, lotes mínimos e prazos.</p>
+</div>
+<div class="decision-card">
+<svg class="icon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="46" cy="55" r="33"/>
+<circle cx="46" cy="55" r="17"/>
+<path d="M46 55L88 13M73 13H88V28"/>
+</svg>
+<h3>O que buscamos?</h3>
+<p>Maximizar receita menos custos e perdas por atraso.</p>
+</div>
+</div>
+</div>
+<p class="source">Fonte: Modelo integrado apresentado por Pinto (2022) e retomado por Amaral (2025).</p>
+</div>
+<aside class="notes">Três perguntas do problema | 01:40–02:00 (20 s)<br>Podemos organizar o problema em três perguntas. O que decidir: quanto produzir e em quais períodos. O que respeitar: capacidades, lotes mínimos e prazos. E o que buscamos: maximizar a receita descontando custos e perdas por atraso. A distribuição faz parte desse planejamento integrado.<br>
+</aside>
+</section>
+<section class="" data-slide="6" aria-label="Slide 6">
+<div class="slide-inner">
+<h2>Exemplo: o que precisamos planejar?</h2>
+<div class="content">
+<p class="small">Um tipo de cartão, uma gráfica, uma região e um operador. Período = <strong>dia</strong>.</p>
+<table class="planning">
+<thead>
+<tr>
+<th>Informação / decisão</th>
+<th>Dia 1</th>
+<th>Dia 2</th>
+<th>Dia 3</th>
+<th>Dia 4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="">
+<th scope="row">Demanda a atender</th>
+<td>40</td>
+<td>60</td>
+<td>0</td>
+<td>80</td>
+</tr>
+<tr class="binary">
+<th scope="row">Preparar a produção?</th>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr class="binary">
+<th scope="row">Ativar o operador?</th>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr class="">
+<th scope="row">Produção (cartões)</th>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr class="">
+<th scope="row">Estoque ao final do dia</th>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr class="">
+<th scope="row">Envio (cartões)</th>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+</tbody>
+</table>
+<p class="small">Capacidade: 100/dia. Lote mínimo: 40, quando há produção. Estoque inicial: zero. Atendimento no dia.</p>
+</div>
+<p class="source">Destaque: decisões binárias (sim/não). Quantidades também são calculadas pelo solver. Exemplo didático simplificado.</p>
+</div>
+<aside class="notes">Tabela: decisões desconhecidas | 02:00–02:25 (25 s)<br>Para tornar isso concreto, cada coluna representa um dia. Simplifiquei para um tipo de cartão, uma gráfica, uma região e um operador. A demanda é conhecida. Precisamos decidir as ativações destacadas e também calcular produção, estoque e envio. As linhas em destaque são binárias: sim ou não.<br>
+</aside>
+</section>
+<section class="" data-slide="7" aria-label="Slide 7">
+<div class="slide-inner">
+<h2>Uma solução possível para os quatro dias</h2>
+<div class="content">
+<table class="planning">
+<thead>
+<tr>
+<th>Informação / decisão</th>
+<th>Dia 1</th>
+<th>Dia 2</th>
+<th>Dia 3</th>
+<th>Dia 4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="">
+<th scope="row">Demanda a atender</th>
+<td>40</td>
+<td>60</td>
+<td>0</td>
+<td>80</td>
+</tr>
+<tr class="binary">
+<th scope="row">Preparar a produção?</th>
+<td>Sim</td>
+<td>Não</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+<tr class="binary">
+<th scope="row">Ativar o operador?</th>
+<td>Sim</td>
+<td>Sim</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+<tr class="">
+<th scope="row">Produção (cartões)</th>
+<td>100</td>
+<td>0</td>
+<td>0</td>
+<td>80</td>
+</tr>
+<tr class="">
+<th scope="row">Estoque ao final do dia</th>
+<td>60</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="">
+<th scope="row">Envio (cartões)</th>
+<td>40</td>
+<td>60</td>
+<td>0</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+<p>
+<strong>Dia 1:</strong> produzir 100, enviar 40, guardar 60.<br>
+<strong>Dia 2:</strong> enviar os 60 do estoque, sem produzir.</p>
+</div>
+<p class="source">Solução possível sob as condições simplificadas; não é ótimo demonstrado. Encontrar a melhor exige comparar receitas, custos e perdas.</p>
+</div>
+<aside class="notes">Tabela: solução possível | 02:25–03:00 (35 s)<br>Aqui está uma solução possível sob as condições simplificadas. No primeiro dia, produzimos cem cartões, enviamos quarenta e guardamos sessenta. No segundo, usamos esse estoque sem produzir novamente. No quarto, produzimos e enviamos oitenta. Respeitamos capacidade de cem e lote mínimo de quarenta quando há produção. Isso mostra o que esperamos como saída, mas não prova que essa seja a melhor solução: faltaria comparar os custos e as alternativas.<br>
+</aside>
+</section>
+<section class="" data-slide="8" aria-label="Slide 8">
+<div class="slide-inner">
+<h2>Relax-and-Fix: construir a solução por blocos</h2>
+<div class="content">
+<div class="demo" data-demo="rf">
+<div class="demo-heading">
+<strong data-status aria-live="polite">
+</strong>
+<span class="tag">Exemplo didático</span>
+</div>
+<table class="planning">
+<thead>
+<tr>
+<th>Informação / decisão</th>
+<th>Dia 1</th>
+<th>Dia 2</th>
+<th>Dia 3</th>
+<th>Dia 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Preparar a produção?</th>
+<td data-day="1" data-state-cell>
+</td>
+<td data-day="2" data-state-cell>
+</td>
+<td data-day="3" data-state-cell>
+</td>
+<td data-day="4" data-state-cell>
+</td>
+</tr>
+<tr>
+<th scope="row">Ativar o operador?</th>
+<td data-day="1" data-state-cell>
+</td>
+<td data-day="2" data-state-cell>
+</td>
+<td data-day="3" data-state-cell>
+</td>
+<td data-day="4" data-state-cell>
+</td>
+</tr>
+<tr>
+<th scope="row">Produção (cartões)</th>
+<td class="quantity">Reotimizar</td>
+<td class="quantity">Reotimizar</td>
+<td class="quantity">Reotimizar</td>
+<td class="quantity">Reotimizar</td>
+</tr>
+</tbody>
+</table>
+<div class="demo-controls" aria-label="Controlar demonstração RF">
+<button data-action="prev" aria-label="Dia anterior">← Anterior</button>
+<div class="day-buttons">
+<button data-select-day="1" aria-label="Selecionar dia 1">1</button>
+<button data-select-day="2" aria-label="Selecionar dia 2">2</button>
+<button data-select-day="3" aria-label="Selecionar dia 3">3</button>
+<button data-select-day="4" aria-label="Selecionar dia 4">4</button>
+</div>
+<button data-action="next">Próximo →</button>
+<button class="quiet" data-action="reset">Reiniciar</button>
+</div>
+</div>
+<div class="explanation">
+<p>
+<strong>Fixo:</strong> manter o valor escolhido. <strong>Relaxado:</strong> permitir temporariamente valores entre 0 e 1.</p>
+<p data-rf-explanation>Ao avançar para o dia 3: dias 1–2 fixos; dia 3: decidir 0 ou 1; dia 4 relaxado.</p>
+</div>
+</div>
+<p class="source">Fonte: Amaral (2025), RF. No projeto, apenas binárias são particionadas; quantidades preservam seus domínios. RF pode falhar em obter viabilidade.</p>
+</div>
+<aside class="notes">RF: construir por blocos | 03:00–03:45 (45 s)<br>Relax-and-Fix procura construir uma solução por etapas. Nesta variante, dividimos as decisões binárias em blocos de dias. No exemplo, as ativações do primeiro dia já estão fixas. No segundo, precisam ser zero ou um. Nos dias futuros, permitimos temporariamente valores entre zero e um para simplificar o subproblema. Depois fixamos o bloco decidido e avançamos. As quantidades continuam reotimizáveis em seus domínios. Essa divisão pode facilitar a construção, mas RF pode falhar em encontrar uma solução viável.<br>
+</aside>
+</section>
+<section class="" data-slide="9" aria-label="Slide 9">
+<div class="slide-inner">
+<h2>Fix-and-Optimize: melhorar uma solução viável</h2>
+<div class="content">
+<div class="demo" data-demo="fo">
+<div class="demo-heading">
+<strong data-status aria-live="polite">
+</strong>
+<span class="tag">Exemplo didático</span>
+</div>
+<table class="planning">
+<thead>
+<tr>
+<th>Informação / decisão</th>
+<th>Dia 1</th>
+<th>Dia 2</th>
+<th>Dia 3</th>
+<th>Dia 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Preparar a produção?</th>
+<td data-day="1" data-state-cell>
+</td>
+<td data-day="2" data-state-cell>
+</td>
+<td data-day="3" data-state-cell>
+</td>
+<td data-day="4" data-state-cell>
+</td>
+</tr>
+<tr>
+<th scope="row">Ativar o operador?</th>
+<td data-day="1" data-state-cell>
+</td>
+<td data-day="2" data-state-cell>
+</td>
+<td data-day="3" data-state-cell>
+</td>
+<td data-day="4" data-state-cell>
+</td>
+</tr>
+<tr>
+<th scope="row">Produção (cartões)</th>
+<td class="quantity">Reotimizar</td>
+<td class="quantity">Reotimizar</td>
+<td class="quantity">Reotimizar</td>
+<td class="quantity">Reotimizar</td>
+</tr>
+</tbody>
+</table>
+<div class="demo-controls" aria-label="Controlar demonstração FO">
+<button data-action="prev" aria-label="Dia anterior">← Anterior</button>
+<div class="day-buttons">
+<button data-select-day="1" aria-label="Selecionar dia 1">1</button>
+<button data-select-day="2" aria-label="Selecionar dia 2">2</button>
+<button data-select-day="3" aria-label="Selecionar dia 3">3</button>
+<button data-select-day="4" aria-label="Selecionar dia 4">4</button>
+</div>
+<button data-action="next">Próximo →</button>
+<button class="quiet" data-action="reset">Reiniciar</button>
+</div>
+</div>
+<div class="explanation">
+<p>
+<strong>Liberar não é relaxar:</strong> as ativações continuam sendo 0 ou 1.</p>
+<p>
+<strong>O solver resolve o subproblema.</strong> Quantidades reotimizáveis em todos os dias. Aceitar somente solução viável e melhor.</p>
+</div>
+</div>
+<p class="source">Fonte: Amaral (2025), FO; variante operacional declarada no pré-projeto. O bloco liberado muda ao longo da busca.</p>
+</div>
+<aside class="notes">FO: melhorar por blocos | 03:45–04:15 (30 s)<br>Fix-and-Optimize começa com uma solução completa e viável. Liberamos um bloco de decisões binárias, mantendo as outras fixas. No exemplo, reconsideramos o segundo dia. Liberar não significa relaxar: as ativações continuam sendo zero ou um. O solver também pode reajustar quantidades. Aceitamos apenas uma solução viável e melhor, e repetimos com outros blocos.<br>
+</aside>
+</section>
+<section class="" data-slide="10" aria-label="Slide 10">
+<div class="slide-inner">
+<h2>A LLM orienta a escolha da recuperação</h2>
+<div class="content">
+<p>
+<strong>Estagnação:</strong> uma rodada completa de FO sem melhoria acima da tolerância.</p>
+<div class="two llm-layout">
+<div class="box">
+<h3>LLM</h3>
+<p>Recebe estado, informações disponíveis, catálogo e orçamento.<br>
+<br>
+<strong>Qual bloco reconsiderar? →</strong>
+</p>
+</div>
+<div>
+<div class="box">
+<h3>Ação já implementada</h3>
+<p>Por exemplo: deslocar ou ampliar uma janela de dias.</p>
+</div>
+<div class="window">
+<span class="">Dia 1</span>
+<span class="selected">Dia 2</span>
+<span class="selected">Dia 3</span>
+<span class="">Dia 4</span>
+</div>
+</div>
+</div>
+<p class="process-line">Validar escolha → solver executa → verificar solução → FO continua.</p>
+</div>
+<p class="source">Uma decisão de recuperação por execução a partir do checkpoint. Respostas inválidas acionam contingência. A LLM não calcula a solução nem certifica viabilidade.</p>
+</div>
+<aside class="notes">Entrada da LLM | 04:15–04:45 (30 s)<br>A LLM entra quando uma rodada completa de FO termina sem melhoria acima da tolerância. Recebe informações da busca e escolhe uma ação de um catálogo fixo, como deslocar ou ampliar uma janela. Ela não preenche a solução: o solver executa o subproblema e verificamos o resultado. Cada execução terá uma decisão de recuperação e depois continuará FO.<br>
+</aside>
+</section>
+<section class="" data-slide="11" aria-label="Slide 11">
+<div class="slide-inner">
+<h2>O ponto em aberto que motiva o recorte</h2>
+<div class="content">
+<div class="box">
+<h3>Raoofi et al.: informação e custo</h3>
+<p>Melhor qualidade média exigiu mais tempo. A contribuição isolada dos blocos de informação ficou para futuras ablações.</p>
+</div>
+<p>
+<strong>Neste estudo:</strong> avaliar a orientação durante a recuperação de FO e o efeito adicional do histórico, contabilizando o tempo total.</p>
+<p>
+<strong>Contribuição esperada:</strong> evidência sobre ganhos, perdas e custos nas condições avaliadas.</p>
+</div>
+<p class="source">Fonte: Raoofi et al. (2026), seções 5.3–5.6. O recorte é uma proposta deste projeto; não se afirma arquitetura inédita nem originalidade já comprovada.</p>
+</div>
+<aside class="notes">Lacuna e contribuição | 04:45–05:10 (25 s)<br>Raoofi aponta que não isolou a contribuição dos diferentes blocos de informação fornecidos à LLM. Além disso, a melhoria observada consumiu mais tempo. Nosso recorte é estudar orientação na recuperação de FO, separando o efeito adicional do histórico e contabilizando o tempo total. A contribuição esperada é evidência experimental sobre benefícios e limites.<br>
+</aside>
+</section>
+<section class="" data-slide="12" aria-label="Slide 12">
+<div class="slide-inner">
+<h2>A questão maior e o objetivo deste estudo</h2>
+<div class="content">
+<div class="box">
+<h3>Questão que orienta a pesquisa</h3>
+<p>Quando uma LLM transforma informações da busca em escolhas úteis para uma heurística, compensando o custo dessa orientação?</p>
+</div>
+<p class="bridge">↓ Neste projeto, investigaremos uma parte dessa questão.</p>
+<div class="box">
+<h3>Objetivo do estudo de três meses</h3>
+<p>Avaliar o efeito da seleção por LLM e da inclusão do histórico na recuperação de estagnação em FO, comparando qualidade das soluções e custos com controles convencionais sob tempo total equivalente.</p>
+</div>
+</div>
+<p class="source">Ambiente experimental: dimensionamento integrado de lotes e distribuição de cartões.</p>
+</div>
+<aside class="notes">Questão maior e objetivo | 05:10–05:40 (30 s)<br>A questão maior é quando uma LLM consegue transformar informações da busca em escolhas úteis, compensando seu custo. O estudo de três meses investiga uma parte dessa questão: o efeito da seleção por LLM e da inclusão do histórico na recuperação de estagnação em FO. Os cartões fornecem o ambiente experimental para comparar qualidade e custo com controles convencionais.<br>
+</aside>
+</section>
+<section class="" data-slide="13" aria-label="Slide 13">
+<div class="slide-inner">
+<h2>Hipótese de pesquisa</h2>
+<div class="content">
+<div class="box">
+<h3>Hipótese</h3>
+<p>A seleção de ações por uma LLM informada pelo <strong>estado e pelo histórico da busca</strong> produzirá, em média, <strong>soluções viáveis melhores</strong> que o controlador convencional escolhido na validação, sob o <strong>mesmo tempo total de recuperação</strong>.</p>
+</div>
+<p>Avaliaremos essa hipótese em situações com possibilidade de melhoria demonstrada e tempo suficiente para consultar a LLM e executar a intervenção.</p>
+</div>
+<p class="source">Hipótese a testar, não resultado obtido. Casos sem margem demonstrada serão relatados separadamente.</p>
+</div>
+<aside class="notes">Hipótese de pesquisa | 05:40–06:05 (25 s)<br>A hipótese é que a LLM informada pelo estado e pelo histórico selecione ações que produzam, em média, soluções viáveis melhores que o controlador convencional escolhido na validação, sob o mesmo tempo total de recuperação. Avaliaremos isso quando houver possibilidade de melhoria demonstrada e tempo suficiente para consultar a LLM e executar a intervenção.<br>
+</aside>
+</section>
+<section class="" data-slide="14" aria-label="Slide 14">
+<div class="slide-inner">
+<h2>Objetivos específicos</h2>
+<div class="content">
+<div class="box">
+<h3>Desempenho</h3>
+<p>Comparar qualidade e viabilidade; descrever a variação entre instâncias e estados de estagnação.</p>
+</div>
+<div class="box">
+<h3>Informação</h3>
+<p>Estimar o efeito adicional do histórico com a mesma LLM, com e sem essa informação.</p>
+</div>
+<div class="box">
+<h3>Custos e limites</h3>
+<p>Medir retomadas, tempo, respostas inválidas e custos; identificar ganhos, ausência de evidência ou perdas na amostra avaliada.</p>
+</div>
+</div>
+</div>
+<aside class="notes">Objetivos específicos | 06:05–06:30 (25 s)<br>Os objetivos específicos se organizam em três grupos. Desempenho: comparar qualidade, viabilidade e variação entre casos. Informação: estimar o efeito adicional do histórico. Custos e limites: medir retomadas, tempo, respostas inválidas e inferência, identificando ganhos, ausência de evidência ou perdas. Isso mantém o estudo delimitado e permite resultados úteis mesmo sem vantagem da LLM.<br>
+</aside>
+</section>
+<section class="flow-slide" data-slide="15" aria-label="Slide 15">
+<div class="slide-inner">
+<h2>Proposta: o experimento completo</h2>
+<div class="content">
+<div class="flow interactive-flow">
+<svg class="connectors" viewBox="0 0 1120 500" aria-hidden="true">
+<defs>
+<marker id="arrowTrue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10Z" fill="#167D8D"/>
+</marker>
+</defs>
+<path d="M240 60H300" marker-end="url(#arrowTrue)"/>
+<path d="M520 60H580" marker-end="url(#arrowTrue)"/>
+<path d="M800 60H860" marker-end="url(#arrowTrue)"/>
+<path d="M970 100V120H900V140" marker-end="url(#arrowTrue)"/>
+<path d="M900 220V245H160V270" marker-end="url(#arrowTrue)"/>
+<path d="M900 245H560V270" marker-end="url(#arrowTrue)"/>
+<path d="M900 245H960V270" marker-end="url(#arrowTrue)"/>
+<path d="M160 350V375H480V405" marker-end="url(#arrowTrue)"/>
+<path d="M560 350V375H480" marker-end="url(#arrowTrue)"/>
+<path d="M960 350V375H480" marker-end="url(#arrowTrue)"/>
+<path d="M660 445H740" marker-end="url(#arrowTrue)"/>
+</svg>
+<div class="flow-node " data-stage="0" style="left:20px;top:20px;width:220px" >Problema<br>dos cartões</div>
+<div class="flow-node " data-stage="1" style="left:300px;top:20px;width:220px" >RF: solução<br>inicial viável</div>
+<div class="flow-node " data-stage="2" style="left:580px;top:20px;width:220px" >FO: busca<br>melhorias</div>
+<div class="flow-node " data-stage="3" style="left:860px;top:20px;width:220px" >Estagnação:<br>checkpoint</div>
+<div class="flow-node " data-stage="4" style="left:720px;top:140px;width:360px" >Criar cópias do mesmo checkpoint</div>
+<button class="flow-node flow-open" data-stage="5" style="left:20px;top:270px;width:280px" aria-haspopup="dialog" aria-label="Abrir as quatro condições convencionais">4 condições<br>convencionais</button>
+<div class="flow-node " data-stage="5" style="left:420px;top:270px;width:280px" >LLM<br>sem histórico</div>
+<div class="flow-node " data-stage="5" style="left:820px;top:270px;width:280px" >LLM<br>com histórico</div>
+<div class="flow-node " data-stage="6" style="left:300px;top:405px;width:360px" >Executar cada condição<br>e continuar FO</div>
+<div class="flow-node " data-stage="7" style="left:740px;top:405px;width:360px" >Comparar qualidade,<br>recuperação e custos</div>
+</div>
+<div class="flow-toolbar">
+<button data-flow-prev>← Etapa anterior</button>
+<span data-flow-status aria-live="polite">Visão completa</span>
+<button data-flow-next>Próxima etapa →</button>
+<button class="quiet" data-flow-all>Mostrar tudo</button>
+</div>
+</div>
+<p class="source">Mesmo tempo total de recuperação; execuções independentes.</p>
+</div>
+<aside class="notes">Fluxograma do experimento | 06:30–07:30 (60 s)<br>O fluxo começa pelo problema. RF procura uma solução inicial viável; FO tenta melhorá-la até atingir o critério de estagnação. Nesse ponto salvamos o estado completo da busca, o checkpoint, e criamos cópias iguais. Cada cópia segue uma das quatro condições convencionais ou uma das duas condições de LLM. Depois da decisão, FO continua em cada execução independente. Compararemos as seis condições pela qualidade da melhor solução viável ao final do mesmo tempo total, incluindo a consulta à LLM e a execução. Queremos verificar se a orientação ajuda e se acrescentar histórico traz benefício. Na comparação do histórico, mantemos a mesma LLM e configuração. Também mediremos proporção de retomadas, tempo até a primeira melhoria e custos.<br>
+</aside>
+</section>
+<section class="panel-slide" data-slide="16" aria-label="Slide 16">
+<div class="slide-inner">
+<h2>Quatro condições convencionais</h2>
+<div class="content">
+<div class="panel-scene">
+<div class="flow background-flow">
+<svg class="connectors" viewBox="0 0 1120 500" aria-hidden="true">
+<defs>
+<marker id="arrowFalse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10Z" fill="#167D8D"/>
+</marker>
+</defs>
+<path d="M240 60H300" marker-end="url(#arrowFalse)"/>
+<path d="M520 60H580" marker-end="url(#arrowFalse)"/>
+<path d="M800 60H860" marker-end="url(#arrowFalse)"/>
+<path d="M970 100V120H900V140" marker-end="url(#arrowFalse)"/>
+<path d="M900 220V245H160V270" marker-end="url(#arrowFalse)"/>
+<path d="M900 245H560V270" marker-end="url(#arrowFalse)"/>
+<path d="M900 245H960V270" marker-end="url(#arrowFalse)"/>
+<path d="M160 350V375H480V405" marker-end="url(#arrowFalse)"/>
+<path d="M560 350V375H480" marker-end="url(#arrowFalse)"/>
+<path d="M960 350V375H480" marker-end="url(#arrowFalse)"/>
+<path d="M660 445H740" marker-end="url(#arrowFalse)"/>
+</svg>
+<div class="flow-node " data-stage="0" style="left:20px;top:20px;width:220px" >Problema<br>dos cartões</div>
+<div class="flow-node " data-stage="1" style="left:300px;top:20px;width:220px" >RF: solução<br>inicial viável</div>
+<div class="flow-node " data-stage="2" style="left:580px;top:20px;width:220px" >FO: busca<br>melhorias</div>
+<div class="flow-node " data-stage="3" style="left:860px;top:20px;width:220px" >Estagnação:<br>checkpoint</div>
+<div class="flow-node " data-stage="4" style="left:720px;top:140px;width:360px" >Criar cópias do mesmo checkpoint</div>
+<div class="flow-node " data-stage="5" style="left:20px;top:270px;width:280px" >4 condições<br>convencionais</div>
+<div class="flow-node " data-stage="5" style="left:420px;top:270px;width:280px" >LLM<br>sem histórico</div>
+<div class="flow-node " data-stage="5" style="left:820px;top:270px;width:280px" >LLM<br>com histórico</div>
+<div class="flow-node " data-stage="6" style="left:300px;top:405px;width:360px" >Executar cada condição<br>e continuar FO</div>
+<div class="flow-node " data-stage="7" style="left:740px;top:405px;width:360px" >Comparar qualidade,<br>recuperação e custos</div>
+</div>
+<div class="selected-node">4 condições<br>convencionais <span>→</span>
+</div>
+<div class="conditions-panel">
+<h3>O que acontece após a estagnação?</h3>
+<dl class="conditions">
+<div>
+<dt>Sem intervenção</dt>
+<dd>FO continua sem ação adicional.</dd>
+</div>
+<div>
+<dt>Ação fixa</dt>
+<dd>Aplicar uma ação predefinida.</dd>
+</div>
+<div>
+<dt>Escolha aleatória</dt>
+<dd>Sortear uma ação do catálogo.</dd>
+</div>
+<div>
+<dt>Controle adaptativo</dt>
+<dd>Escolher pelo desempenho observado das ações.</dd>
+</div>
+</dl>
+<p class="small">Catálogo comum às intervenções; orçamento igual.</p>
+</div>
+</div>
+</div>
+</div>
+<aside class="notes">Painel: quatro controles | 07:30–08:00 (30 s)<br>Este painel amplia as quatro condições convencionais. A primeira continua FO sem intervenção adicional. A segunda usa uma ação fixa; a terceira sorteia uma ação; a quarta escolhe conforme o desempenho observado das ações, usando o histórico disponível antes do checkpoint. As intervenções compartilham o catálogo. Todas as condições recebem o mesmo orçamento de recuperação.<br>
+</aside>
+</section>
+<section class="" data-slide="17" aria-label="Slide 17">
+<div class="slide-inner">
+<h2>Três meses como primeiro passo da pesquisa</h2>
+<div class="content">
+<div class="gantt">
+<div class="gantt-head">
+<span>
+</span>
+<b>Mês 1</b>
+<b>Mês 2</b>
+<b>Mês 3</b>
+</div>
+<div class="gantt-row">
+<span>Métodos, integração e pilotos</span>
+<div class="gantt-track">
+<span class="bar " style="left:0.0%;width:33.333333333333336%" aria-label="Métodos, integração e pilotos: mês 1">
+</span>
+<span class="milestone" title="Protocolo fixado ao fim do mês 1">
+</span>
+</div>
+</div>
+<div class="gantt-row">
+<span>Comparações e histórico</span>
+<div class="gantt-track">
+<span class="bar " style="left:33.333333333333336%;width:33.333333333333336%" aria-label="Comparações e histórico: mês 2">
+</span>
+</div>
+</div>
+<div class="gantt-row">
+<span>Análise, relatório e materiais</span>
+<div class="gantt-track">
+<span class="bar " style="left:66.66666666666667%;width:33.333333333333336%" aria-label="Análise, relatório e materiais: mês 3">
+</span>
+</div>
+</div>
+<div class="gantt-row">
+<span>Leitura e escrita</span>
+<div class="gantt-track">
+<span class="bar ongoing" style="left:0%;width:100%" aria-label="Leitura e escrita: meses 1 a 3">
+</span>
+</div>
+</div>
+</div>
+<div class="milestone-legend">
+<span>◆ Marco: protocolo fixado (fim do mês 1)</span>
+<span>Configuração fixa na campanha.</span>
+</div>
+<div class="two closing">
+<div>
+<h3>Por que três meses?</h3>
+<p>Controlar efeitos e obter uma resposta viável, acompanhando a evolução da IA.</p>
+</div>
+<div>
+<h3>Continuidade</h3>
+<p>Avaliar outras heurísticas. Resultados dependem da LLM e das condições testadas.</p>
+</div>
+</div>
+</div>
+<p class="source">IA auxiliou na organização, redação, adaptação gráfica e diagramação. O autor revisou o conteúdo e é responsável pela proposta.</p>
+</div>
+<aside class="notes">Cronograma e agenda maior | 08:00–09:00 (60 s)<br>No primeiro mês, consolidamos os métodos, integramos a LLM e usamos pilotos para fixar o protocolo. No segundo, executamos as comparações e a ablação do histórico. No terceiro, analisamos resultados e falhas e escrevemos o relatório. Esse recorte permite controlar os efeitos e produzir uma resposta viável. Também evita depender de uma configuração tecnológica planejada rigidamente para quatro anos: a IA evolui rapidamente. A questão científica mais ampla permanece e pode orientar uma sequência de estudos, inclusive com outras heurísticas. Isso é continuidade futura, não compromisso desta campanha. As conclusões serão condicionadas à LLM, às instâncias e ao orçamento avaliados; resultados negativos também ajudam a identificar quando a orientação não compensa.<br>
+<br>NOTAS DE APOIO — FORA DA FALA CRONOMETRADA<br>
+<br>- Os antigos slides 17–19 foram retirados em 07/12/2026. O cronograma passou de 20 para 17. A síntese de avaliação acompanha a fala do fluxograma (slide 15), sem texto adicional no slide.<br>- Protocolo preservado: sementes pareadas, repetições, separação por instância-base entre desenvolvimento/validação/teste e congelamento antes do teste. Custo comum de RF/FO anterior ao checkpoint relatado à parte.<br>- Duas comparações principais: LLM com histórico versus convencional escolhido na validação; mesma LLM com versus sem histórico. Demais comparações descritivas.<br>- Os pilotos não demonstram vantagem da LLM. Seu aprendizado foi buscar casos com margem de melhoria; métricas adicionais incluem inválidas, tokens e custo monetário.<br>- Tabelas dos slides 6–9: exemplo didático construído para esta apresentação; não é resultado de Pinto/Amaral nem solução ótima certificada. Os números são quantidades abstratas de cartões, sem alegação de capacidade industrial real.<br>- Slide 6: lote mínimo de 40 somente quando se produz. Exemplo assume envio/atendimento no próprio dia. No problema completo existem modalidades de transporte, prazos e perdas por atraso.<br>- RF/FO: apenas binárias são particionadas nesta variante; quantidades preservam os domínios do modelo. RF é executado na construção inicial de cada instância/semente, antes das cópias; não é reexecutado a cada condição de recuperação.<br>- Checkpoint: estado preservado da busca, incluindo solução, indicadores e histórico anterior. Usa-se o primeiro que satisfizer o critério fixado, sem seleção pelo ganho posterior da LLM.<br>- Margem de melhoria: demonstrada por uma solução viável melhor encontrada por execução de referência limitada. Essa solução não é revelada aos controladores. Sem margem demonstrada, relatar à parte; sem casos suficientes, considerar a hipótese não avaliada adequadamente.<br>- História adicional pode aumentar tokens e latência: esse custo entra no orçamento. Comparador convencional é escolhido na validação, não a posteriori no teste.<br>- Não são seis heurísticas: são seis condições de recuperação sobre o mesmo FO. Cinco estratégias, sendo LLM avaliada com duas versões de informação.<br>- Respostas inválidas acionam a contingência definida no protocolo e são registradas; não se executa código gerado pela LLM.<br>- Não converter ausência de evidência em prova de equivalência. Diferenças pareadas serão agregadas por instância, com intervalos de confiança e tamanhos de efeito.<br>- Apresentação não modifica o texto submetido. Guias de banca anteriores podem usar a numeração v1; consultar a rastreabilidade v2 para localizar os tópicos.<br>
+<br>Contagem automatizada da fala sugerida: 1048 palavras. Tempo planejado: 540 s; margem de 60 s até dez minutos.<br>
+</aside>
+</section>
+</div>
+</div>
+<div class="deck-tools">
+<a class="pdf-compare" href="../main.pdf" target="_blank" rel="noopener" aria-label="Abrir PDF para comparação">PDF</a>
+<button id="help-open" aria-label="Abrir instruções e atalhos" aria-haspopup="dialog">?</button>
+</div>
+<dialog id="conditions-dialog" aria-labelledby="conditions-title">
+<button class="dialog-close" aria-label="Fechar condições">×</button>
+<h3 id="conditions-title">O que acontece após a estagnação?</h3>
+<dl class="conditions">
+<div>
+<dt>Sem intervenção</dt>
+<dd>FO continua sem ação adicional.</dd>
+</div>
+<div>
+<dt>Ação fixa</dt>
+<dd>Aplicar uma ação predefinida.</dd>
+</div>
+<div>
+<dt>Escolha aleatória</dt>
+<dd>Sortear uma ação do catálogo.</dd>
+</div>
+<div>
+<dt>Controle adaptativo</dt>
+<dd>Escolher pelo desempenho observado das ações.</dd>
+</div>
+</dl>
+<p class="small">Catálogo comum às intervenções; orçamento igual.</p>
+</dialog>
+<dialog id="help-dialog" aria-labelledby="help-title">
+<button class="dialog-close" aria-label="Fechar ajuda">×</button>
+<h3 id="help-title">Apresentação interativa</h3>
+<p>
+<b>← / →</b> navegam pelos slides. <b>Esc</b> abre a visão geral; <b>F</b>, tela cheia; <b>S</b>, notas do apresentador.</p>
+<p>Nos slides 8 e 9, use os botões para mudar o dia. No slide 15, avance pelas etapas ou clique nas condições convencionais. <b>[ / ]</b> recuam/avançam a demonstração do slide atual.</p>
+<p>As interações ilustram o método; não executam solver nem consultam uma LLM. O roteiro original está nas notas.</p>
+<p>
+<a href="../main.pdf" target="_blank" rel="noopener">Comparar com o PDF original</a>
+</p>
+</dialog>
+<noscript>
+<p>Ative JavaScript para navegar e usar as interações. O conteúdo permanece disponível abaixo.</p>
+</noscript>
+<script src="vendor/reveal/reveal.js">
+</script>
+<script src="vendor/reveal/notes.js">
+</script>
+<script src="interactions.js">
+</script>
+<script src="app.js">
+</script>
+</body>
+</html>

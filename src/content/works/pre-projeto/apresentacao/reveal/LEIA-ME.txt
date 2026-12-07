@@ -1,0 +1,56 @@
+APRESENTAÇÃO INTERATIVA — REVEAL.JS
+Eduardo Pinhata · 07/12/2026
+
+ABRIR
+Abra index.html no navegador. A biblioteca e os estilos estão incluídos nesta pasta; a apresentação não precisa de internet.
+Para notas do apresentador, prefira um servidor local. Na pasta apresentacao, execute:
+  python3 -m http.server 8765 --bind 127.0.0.1
+Depois abra http://127.0.0.1:8765/reveal/
+
+CONTROLES
+Setas esquerda/direita: navegar entre os 17 slides.
+F: tela cheia. Esc: visão geral. S: notas do apresentador (o navegador pode pedir permissão para abrir a janela).
+Botão ?: instruções e link para o PDF original.
+Slides 8 e 9: Anterior/Próximo, seleção direta do dia e Reiniciar.
+Slide 15: percorrer oito etapas, voltar ou Mostrar tudo. Clique em “4 condições convencionais” para abrir o painel; Esc fecha e devolve o foco.
+Teclas [ e ]: recuar/avançar a demonstração no slide 8, 9 ou 15.
+As demonstrações começam no dia 2, como no PDF. Reiniciar restaura esse estado.
+Em uma tela estreita, a apresentação conserva a proporção 16:9. Prefira a orientação horizontal ou tela cheia para leitura.
+
+CONTEÚDO E COMPARAÇÃO
+Mantidos os 17 slides, a sequência, os resultados e ressalvas, a hipótese, as seis condições, o cronograma em Gantt, a identificação e as fontes da apresentação atual.
+O roteiro original foi incorporado nas notas de cada slide. As notas de apoio estão no último slide. A meta original de fala é 9 minutos com 1 minuto de margem; os cliques precisam ser incluídos no ensaio. Não é necessário percorrer todos os estados.
+LaTeX: ../main.tex
+PDF: ../main.pdf
+Roteiro original: ../roteiro-10-minutos.txt
+Esses três arquivos não foram alterados. O PDF publicado no site continua preservado para comparação.
+
+PUBLICAÇÃO NO SITE
+A página inicial e a página da apresentação oferecem links para as duas versões.
+Durante npm run build, scripts/publish-reveal.mjs publica somente os arquivos de execução em dist/slides/pre-projeto/ e adapta o link do PDF. Não editar dist/.
+URL: https://edupinhata.github.io/26Q3_research_methodology/slides/pre-projeto/
+
+INTERAÇÕES DIDÁTICAS
+RF: dias anteriores fixos, dia selecionado inteiro, dias futuros relaxados. Quantidades reotimizáveis nos domínios do modelo. Avançar o desenho não demonstra viabilidade.
+FO: apenas o dia selecionado é liberado; todas as ativações continuam inteiras. Não há variáveis binárias relaxadas. Quantidades podem ser reotimizadas em todos os dias.
+Fluxograma: foco visual por etapa; quatro controles convencionais e duas condições de informação para a LLM. As execuções são independentes, com o mesmo tempo total de recuperação.
+A apresentação não executa solver, não consulta uma LLM e não gera resultados experimentais.
+
+EDITAR
+index.html: texto, tabelas, diagramas vetoriais, Gantt e notas.
+styles.css: diagramação, cores e tipografia.
+interactions.js: regras de partição RF/FO, separadas para teste.
+app.js: navegação, controles, painel e inicialização do Reveal.js.
+vendor/reveal/: biblioteca oficial e licença MIT; não editar para mudanças de conteúdo.
+conteudo-origem.json: identificação dos arquivos de origem.
+verificacao.txt: conferências realizadas e hashes dos originais.
+
+DEPENDÊNCIA FIXADA
+Reveal.js 6.0.2 — https://revealjs.com/ — https://www.npmjs.com/package/reveal.js
+Distribuição: https://registry.npmjs.org/reveal.js/-/reveal.js-6.0.2.tgz
+Integridade npm: sha512-JYIg5D9aoxoaLeb84O+OvAwsKWdIavVgEDScxtYEXFCT6t6TQrhNtSgogcjdCpdLsWglhJn3zyE3fUOwiH5KEg==
+Biblioteca obtida com npm pack --ignore-scripts. Nenhuma dependência do projeto maior foi modificada.
+
+TESTAR
+Na pasta reveal, execute: node tests/partitions.cjs
+A revisão visual e os testes de interação no navegador complementam esse teste das regras RF/FO.

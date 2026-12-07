@@ -1,0 +1,8 @@
+{
+  "source": "../main.tex",
+  "speaker_notes": "../roteiro-10-minutos.txt",
+  "slides": 17,
+  "date": "2026-12-07",
+  "reveal_version": "6.0.2",
+  "policy": "LaTeX e PDF preservados; interações apenas didáticas."
+}

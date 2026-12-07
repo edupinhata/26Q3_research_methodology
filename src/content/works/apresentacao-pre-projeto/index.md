@@ -6,7 +6,7 @@ tags: ["pré-projeto", "presentation", "otimização-combinatória", "LLM"]
 draft: false
 revisions:
   - date: "2026-12-07"
-    description: "Apresentação v2 com 17 slides, exemplos em tabelas, hipótese em destaque e fluxo experimental reorganizado."
+    description: "Versão interativa em Reveal.js com tabelas de RF/FO e fluxograma navegável; PDF preservado para comparação."
   - date: "2026-12-02"
     description: "Publicação da apresentação revisada do pré-projeto."
 type: "presentation"
@@ -14,16 +14,20 @@ status: "completed"
 dueAt: "2026-12-09T23:59:00-03:00"
 courseWeek: 13
 featured: true
-aiUsage: "IA auxiliou na organização, redação, adaptação da figura de Amaral e diagramação em LaTeX. O autor revisou o conteúdo, as referências e as decisões da proposta."
+aiUsage: "IA auxiliou na organização, redação, adaptação da figura de Amaral e diagramação em LaTeX e adaptação interativa em Reveal.js. O autor revisou o conteúdo, as referências e as decisões da proposta."
 artifact: "/documents/works/apresentacao-pre-projeto.pdf"
 sourcePdf: "apresentacao.pdf"
 ---
 
 ## Slides do pré-projeto
 
-[Abrir a apresentação em PDF](../../documents/works/apresentacao-pre-projeto.pdf) · 17 slides, com nove minutos de fala planejada e um minuto de margem para uma exposição de até dez minutos.
+[Abrir a versão interativa em Reveal.js](../../slides/pre-projeto/) · [Abrir o PDF para comparação](../../documents/works/apresentacao-pre-projeto.pdf)
+
+As duas versões mantêm o conteúdo e a sequência de 17 slides, com nove minutos de fala planejada e um minuto de margem para uma exposição de até dez minutos.
 
 Quando vale consultar uma LLM para orientar uma heurística? A apresentação investiga essa questão no dimensionamento de lotes e na distribuição de cartões, com Relax-and-Fix na construção da solução inicial e Fix-and-Optimize no refinamento.
+
+Na versão interativa, avance pelos dias na tabela de Relax-and-Fix, mova o bloco liberado em Fix-and-Optimize e percorra as etapas do fluxograma. O quadro das quatro condições convencionais abre um painel de explicação. As interações são didáticas: não executam um solver nem consultam uma LLM. O roteiro de fala está nas notas do apresentador.
 
 ## Da literatura ao experimento
 
